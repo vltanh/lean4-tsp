@@ -1,0 +1,96 @@
+\section{Cubic bipartite graphs}\label{sec:upper}
+For a graph $G$ let $\pc(G)$ be its minimum path partition size
+and $\gap(G)$ the minimum number of consecutive nonedges in a
+cyclic vertex order. Thus $C(H)=\gap(L(H))$ and
+$P(H)=\pc(L(H))-1$. If $\fvs$ denotes minimum feedback vertex
+set size, then
+\[
+          \fvs(L(H))=|E(H)|-|V(H)|+\pc(H).
+\]
+Indeed the surviving edges in $H$ must form a linear forest.
+The distinction between $\pc(H)$ and $\pc(L(H))$ matters.
+For a star with four leaves they are three and one.
+
+Munaro~\cite[Theorems 24--26]{Munaro} proved NP-completeness of
+feedback vertex set for line graphs of planar cubic bipartite graphs,
+a constant gap on the larger class of line graphs of subcubic
+triangle-free graphs, and a $3/2$ algorithm for 4-regular
+$(K_4,\text{claw},\text{diamond})$-free graphs. He asked for
+approximation hardness on line graphs of cubic bipartite graphs.
+The first result gives hardness at the absolute lower bound.
+The next construction gives a stronger numerical ratio.
+
+\begin{theorem}[Attaining the lower bound]\label{thm:perfect}
+For every $0<c<1/(8\cdot1396640)$, on connected cubic bipartite
+graphs $J$ of order $N$ it is NP-hard to distinguish Hamiltonicity
+from $\pc(J)\ge 1+cN$. Consequently it is NP-hard to distinguish
+$\fvs(L(J))=N/2+1$ from $\fvs(L(J))\ge N/2+1+cN$.
+\end{theorem}
+\sketch{thm:perfect}
+Join the entrance and exit of a directed vertex by a six-vertex
+gate. An exchange forces all gates to be used in full without
+increasing the number of paths. The directed partition number is
+therefore preserved. The feedback vertex formula is proved in
+Lemma~\ref{lem:fvs}.
+
+\begin{theorem}\label{thm:lift}
+For each subcubic graph $G$ on $n\ge3$ vertices, one can construct in
+linear time a simple cubic bipartite graph $B(G)$ on $38n$ vertices with
+\[
+ \pc(B(G))=\pc(G),\qquad \gap(B(G))=\gap(G).
+\]
+Connectivity is preserved. The path and cycle conversions are constructive.
+\end{theorem}
+\sketch{thm:lift}
+Give a vertex two sets of three ports, one for entering and one
+for leaving. Color balance and three gates in the middle ensure
+that every extra passage through the replacement consumes path ends.
+This lets us prune repeated occurrences without increasing the
+number of paths.
+
+\begin{theorem}[Cubic bipartite graphs]\label{thm:main2}
+Let $H$ range over connected cubic bipartite graphs on $N$ vertices.
+\begin{enumerate}
+\item Approximating $\fvs(L(H))$ within any fixed factor less than
+$1+1/12768$ is NP-hard. Some constant gap persists for each fixed lower
+bound on the girth of $H$.
+\item There is a polynomial-time algorithm giving at most
+$\lfloor N/10\rfloor$ paths for $N\ge20$ and at most $\lceil N/10\rceil$
+for all $N$. It gives a $6/5$-approximation for $\fvs(L(H))$.
+\item On the supports $E(H)$, tours and open orders admit a
+$1+(2^{1/p}-1)/15$ approximation in polynomial time.
+\end{enumerate}
+\end{theorem}
+\sketch{algorithm}
+\hyperref[proof:thm:main2]{Part 1} applies Theorem~\ref{thm:lift}
+to the subcubic gap of Karpinski and Schmied. The construction
+in Lemma~\ref{lem:girth} increases the girth.
+For parts 2 and 3 start with a square-free 2-factor. Pairing its
+cycles covers each pair by one path. A maximum matching may leave
+many six-cycles exposed at one center. Cut the center at adjacent
+attachment vertices when the remaining centers can still find
+distinct partners. When this fails, Hall's theorem locates the
+obstruction and supplies the missing vertices in the count.
+
+Yu~\cite{Yu} proved the ceiling bound for 2-connected cubic graphs.
+Our contribution here is a polynomial construction for bipartite
+graphs with the floor bound above. For comparison the recent
+preprint of Zhong~\cite{Zhong} gives $11/10+\eps$ for unrestricted
+$(1,2)$-TSP. Short cycles can be excluded in the following variant.
+
+\begin{theorem}\label{thm:high}
+Let $g\ge6$ be an even integer. Given a connected bridgeless simple cubic graph on $N$
+vertices of girth at least $g$ and a 2-factor, one can find in
+polynomial time a path partition of size at most
+$\lceil N/(2g-2)\rceil$. The floor holds for $N\ge(g-1)^2$.
+\end{theorem}
+\sketch{thm:high}
+Now maximum matching alone suffices. A component left with an
+unpaired cycle either contains enough vertices or sends enough
+edges to the centers. A nonbacktracking walk count excludes the
+only remaining range of sizes.
+
+For connected cubic bipartite supports and fixed even $g\ge6$
+this gives $1+\tw/(3g-3)$ for ordering and $1+1/(g-1)$ for feedback
+vertex set. Thus the guaranteed loss tends to zero as the girth grows.
+Every fixed lower bound on girth still allows a constant gap.

@@ -1,0 +1,27 @@
+\begin{tikzpicture}[x=.86cm,y=.84cm,every node/.style={font=\small},
+ pt/.style={circle,draw=ink,very thick,inner sep=0pt,minimum size=4.4mm,fill=white},
+ gate/.style={draw=ink,rounded corners=2pt,fill=ink!6,minimum width=13mm,minimum height=6.3mm}]
+\begin{scope}
+\foreach \x in {0,...,7} {
+ \node[pt] (p\x) at (\x,0) {\scriptsize\x};
+}
+\foreach \i/\j in {0/1,1/2,2/3,3/4,4/5,5/6,6/7}
+  \draw (p\i)--(p\j);
+\draw[ink,thick] (p0) to[bend left=28] (p5);
+\draw[ink,thick] (p1) to[bend right=28] (p6);
+\foreach \x in {0,2,4} \draw[rust,very thick] (p\x)--++(0,-.53);
+\node at (-1.05,0){$P$};
+\node[anchor=west,align=left,font=\footnotesize] at (7.55,0){ports\\$0,2,4$};
+\end{scope}
+\begin{scope}[shift={(-.4,-2.4)}]
+\foreach \x/\a in {0/a,2.6/b,5.2/c,7.8/d}
+ \node[pt] (\a) at (\x,0) {$\a$};
+\foreach \x/\a/\b in {1.3/a/b,3.9/b/c,6.5/c/d}{
+ \node[gate] (g) at (\x,0) {$K_{3,3}{-}e$};
+ \draw (\a)--(g)--(\b);
+}
+\foreach \a/\s/\x in {a/P_3/-0.53,a/P_7/.53,b/Q_7/2.6,c/P_7/5.2,d/Q_7/7.27,d/Q_3/8.33}{
+ \draw (\a)--(\x,-.57) node[below] {$\s$};
+}
+\end{scope}
+\end{tikzpicture}

@@ -1,0 +1,282 @@
+\section{Constructing a short path partition}\label{app:upper}
+
+\phantomsection\label{proof:algorithm} We prove Theorem~\ref{thm:main2}(2)--(3). Let $H$ be a connected cubic
+bipartite graph of order $N$. Kano, Lee and Suzuki~\cite{KLS} proved
+that it has a spanning 2-factor $F$ with no 4-cycle. One may use their
+induction or the polynomial-time square-free 2-matching algorithm
+of Hartvigsen~\cite{Hart}. Every cycle of $F$ has even length at
+least six. The remaining edges form a perfect matching $M$.
+
+Form a simple connected graph $Q$ on the cycles of $F$, joining two
+when an edge of $M$ joins them. Keep the actual matching edges as
+well. Two factor cycles adjacent in $Q$ can be covered together by one path.
+Choose a joining edge, open both cycles at its ends, and use it to
+concatenate the resulting paths. Here and below a cycle of $F$ is
+identified with its vertex of $Q$ when convenient.
+
+\subsection{The initial matching}
+Use the Gallai--Edmonds decomposition~\cite{LP} of $Q$. Let $D$ be
+the vertices missed by at least one maximum matching, $A$ their
+neighbors outside $D$, and $C$ the remainder. We use three facts.
+\begin{enumerate}
+\item $Q[C]$ has a perfect matching.
+\item Each component of $Q[D]$ is factor-critical. Deleting any one
+of its vertices leaves a graph with a perfect matching.
+\item There is a matching from $A$ into distinct components of $Q[D]$.
+\end{enumerate}
+These sets can be computed, for instance, by testing the matching
+number after each single deletion. Pair the cycles of $C$ immediately.
+Each resulting path covers at least twelve vertices.
+
+Call the cycles in $A$ \emph{centers}. Write $\mathcal R$ for the
+components of $Q[D]$. For $R\in\mathcal R$, let $r_R$ be its order
+in $Q$ and let $w_R$ be the number of original vertices in its cycles.
+We can cover them with
+\[
+ b_R=(r_R+1)/2\quad\text{paths}.
+\]
+Indeed we expose one cycle and pair the rest. We may prescribe any
+one matching edge to a center and open the exposed cycle at the
+endpoint of that edge, making one path ready to attach there.
+The extra number of vertices needed to average ten per path is
+bounded by
+\begin{equation}\label{eq:demand}
+ d_R=\max\{0,10b_R-w_R\}\le \max\{0,5-r_R\}\le4.
+\end{equation}
+The only way to require four is a single six-cycle. In all other
+cases the requirement is at most two.
+
+If $A$ is empty, connectivity leaves either the perfectly matched
+case or one factor-critical component. In the latter case open one
+cycle and pair the rest. For $r_R\ge5$ the desired floor follows
+from~\eqref{eq:demand}. For $r_R=1,3$ the one or two paths suffice
+for the ceiling and also for the floor if $N\ge20$. Henceforth
+$A$ is nonempty. Each $R$ has at least two edges of $M$ to centers.
+Indeed it is a proper union of even cycles with no neighbors outside
+$A$ in the other parts, and its nonempty edge boundary has even size.
+
+\subsection{Using adjacent contacts}
+
+A \emph{contact} is a vertex on a center whose matching edge goes to
+an available component $R$. Label the contact by $R$. We keep a set
+$U$ of centers which still need one attachment, initially $A$, and
+a family $\mathcal T$ of available components, initially $\mathcal R$.
+The invariant is Hall's inequality
+\begin{equation}\label{eq:hall}
+ |\Gamma(S)|\ge |S|\quad (S\subseteq U),
+\end{equation}
+where $\Gamma(S)\subseteq\mathcal T$ consists of all current labels
+at $S$. A center that has been cut leaves $U$, but remains available
+for further cuts. A center that is finished leaves the procedure.
+Repeat the following operations, always giving the first priority.
+
+\medskip
+\noindent\textbf{1. Finish a set of centers.}
+First seek a nonempty $S\subseteq U$ with $|\Gamma(S)|=|S|$. If there is none, seek a set with
+$|S|\ge2$ and $|\Gamma(S)|=|S|+1$. For either choice match $S$ to distinct members of
+$\Gamma(S)$. Open each center at its assigned contact and join it
+to the corresponding exposed path. Any extra component uses its own
+$b_R$ paths. Finish $S$ and remove $\Gamma(S)$.
+
+In the second case, applying strict
+Hall to $S\cup S'$ for a nonempty remaining $S'$ gives at least
+$|S'|$ neighbors outside $\Gamma(S)$. With surplus zero the original
+weak inequality suffices. Since $4|\Gamma(S)|\le6|S|$, the centers
+cover all the requirements in~\eqref{eq:demand}. The number of paths
+used is exactly $\sum_{R\in\Gamma(S)} b_R$.
+
+\medskip
+\noindent\textbf{2. Insert a six-cycle.}
+Suppose adjacent contacts on an unfinished center lead to a component
+consisting of a single six-cycle with just two edges leaving it.
+The induced graph on its vertices is $K_{3,3}$ minus the edge between
+the two attachment vertices. Indeed its bipartition has sizes three
+and three, and the degree sum inside is sixteen. Replace the edge
+between the contacts by a spanning path through this six-cycle, using
+the two joining edges. Remove its label. No new path is needed.
+Strict Hall before the operation guarantees~\eqref{eq:hall} afterwards.
+
+\medskip
+\noindent\textbf{3. Cut at two different labels.}
+For adjacent contacts on an unfinished center $Z$ with distinct
+labels $R,R'$, remove both labels and remove $Z$ from $U$ if present,
+provided~\eqref{eq:hall} still holds. Cut the edge between the two
+contacts and attach the two exposed paths there, one at either end
+of the cut. Record this cut even if $Z$ has already been cut elsewhere.
+
+Only original edges of the center between still available contacts are
+considered. In particular, all the edges used in insertions and cuts
+are vertex-disjoint on each center. After $t\ge1$ cuts the center,
+including any insertions, consists of $t$ segments. Each has an exposed
+path at both ends, all from distinct components. The result uses $t$
+paths in place of the $2t$ exposed paths. The other paired cycles in
+those components are unaffected. Thus each cut saves one path compared
+with counting the $b_R$ of the consumed labels. Its two labels together
+need at most eight vertices by~\eqref{eq:demand}, so these savings pay
+their entire requirements. All original vertices of a cut center
+remain available for the count below.
+
+\begin{figure}[ht]
+\centering
+\input{figures/cuts}
+\caption{On the left two cuts join four exposed paths into two.
+On the right a proposed cut at $Z$ would leave $Y$ with no available
+neighbor. Such obstructions occur in disjoint pairs of labels.}
+\end{figure}
+
+\subsection{Why the remaining requirements fit}
+When no operation applies, use~\eqref{eq:hall} to assign every
+remaining uncut center to a distinct available component. Attach it
+as in operation 1. For counting, keep the labels just before this last
+assignment. The remaining components use $\sum_{R\in\mathcal T}b_R$
+paths including these centers. We show that their requirements can be
+paid from the original vertices of the unfinished centers. This will
+give at least ten vertices per path overall.
+
+Suppose two distinct remaining labels $R,R'$ occur consecutively on a
+center $Z$. Cutting there failed the Hall test. Some nonempty
+$S\subseteq U\setminus\{Z\}$ therefore had at most $|S|+1$ neighbors
+before the test. Operation 1 is unavailable, so $S=\{Y\}$ and its
+neighborhood is exactly $\{R,R'\}$. Call $Y$ the witness of that pair.
+Two different witnesses cannot share even one label, since their
+union would have at most three neighbors and operation 1 would apply.
+In particular the witness is unique. No witness has adjacent contacts
+with two different remaining labels. Such an adjacency would require
+a second witness for its own pair.
+
+For each witnessed pair reserve six vertices of its witness. The two
+requirements total at most eight. Charge at most one further unit to
+each of the two adjacent contacts at one occurrence of the pair
+elsewhere. None of these contacts lies on a witness. No other remaining
+label occurs on a witness.
+
+For every label outside these pairs, distribute its requirement equally
+over its contacts. All its original contacts are still present. Finishing
+a center removed all of its then available neighbors, and neither
+a cut nor an insertion used a contact of a surviving label. A charge
+can exceed one only for a six-cycle with exactly two outside edges.
+Both such contacts receive two. Neither can be next to another
+remaining contact. An equal neighbor would permit insertion, and a
+different one would put the label in a witnessed pair.
+
+On every center other than a witness we thus have a cyclic array
+of charges at most one, except for entries of two with both neighbors
+zero. Its sum is at most its length. For example, divide the cycle
+into adjacent pairs, each of sum at most two. This accounts for all
+requirements using disjoint budgets. Together with the finished sets
+and cut savings this proves $10\pc(H)\le N$ in this case, with the
+same bound for the constructed partition.
+
+\subsection{Implementation and approximation ratios}
+All operations run in polynomial time. To find a nonempty set of
+minimum Hall surplus, force each possible single center in turn.
+To test sets of size at least two, force each pair. Use a directed
+network with unit arcs from the source to $U$, unit arcs from labels
+to the sink, and arcs of capacity $1+|U|+|\mathcal T|$ from centers
+to their labels. Give the forcing source arcs the same large capacity.
+A minimum cut has value $|U|+\min_S(|\Gamma(S)|-|S|)$ with the
+prescribed centers in $S$. Each step consumes a label. The other
+tests and constructions use ordinary matching.
+
+By Lemma~\ref{lem:fvs} the resulting deletion set has size at most
+$N/2+\lceil N/10\rceil$, against an optimum at least $N/2+1$,
+giving $6/5$. If only the line graph is supplied, its triangles are
+precisely the stars of the cubic bipartite root. Each vertex lies
+in two of them, so the root can be reconstructed directly.
+
+For $N\ge20$ the vertex partition gives at most $N/10$ lists of
+edges by the insertion argument in Lemma~\ref{lem:three}.
+There are $m=3N/2$ edges. A tour has at most $m/15$ breaks and an
+open order at most $m/15-1$. Comparing with the respective lower
+bounds $m$ and $m-1$ in~\eqref{eq:metric} proves
+Theorem~\ref{thm:main2}(3). Enumerate smaller instances. The same
+vertex partition gives an $11/10$ approximation for $(1,2)$-TSP
+whose short graph is itself connected cubic bipartite.
+
+
+\subsection{A stronger bound at large girth}
+
+The same decomposition gives a shorter argument and a stronger
+estimate when short cycles are absent. The argument also works for nonbipartite graphs when a 2-factor is given and the graph has no bridges.
+
+\begin{proof}[Proof of Theorem~\ref{thm:high}]\leavevmode\phantomsection\label{proof:thm:high}
+Use the initial decomposition above with the given factor. Now
+a matched pair covers at least $2g$ vertices. If there are no centers
+and a single odd component of $r$ cycles, $(r+1)/2$ paths suffice.
+Since $N\ge gr$, the ceiling follows. For $r\ge g-1$ we have
+$gr\ge(g-1)(r+1)$, and for $r<g-1$ the size assumption suffices
+for the floor.
+
+Otherwise match each center to a different component of $Q[D]$ and
+attach as before. There is no need for cuts or insertions. For each
+such component $R$, put $r=r_R$, $w=w_R$ and let $b$ count its
+matching edges to centers. These are the only edges leaving its
+vertices. It suffices to show
+\begin{equation}\label{eq:g}
+                    w+b\ \ge\ (g-1)(r+1).
+\end{equation}
+Indeed the sum of $b$ over components is at most the total length of
+the centers, and $R$ contributes $(r+1)/2$ paths. Each component
+in this argument has at least two edges leaving it because the graph has
+no bridge.
+
+For $r=1$, a chord of the cycle forces $w\ge2g-2$, by adding the
+lengths of the two resulting cycles. Without a chord $b=w$. Suppose
+then that $r\ge3$ and~\eqref{eq:g} fails. Write $w=rg+s$. Integrality gives
+\[
+ s+b\le g-r-2,\qquad r\le g-4,\qquad s\le g-7.
+\]
+There are no chords. Between any two factor cycles there are at most
+two matching edges. Indeed, for three such edges take the three
+pairwise shorter arc distances between their ends on each cycle.
+On either cycle their sum is at most its length, by comparing with
+the three successive arcs. For each pair the two distances sum to at
+least $g-2$. This would give $3(g-2)\le 2g+s$, a contradiction.
+
+Thus $b\ge rg-4\binom r2=r(g-2r+2)$. For $3\le r\le g/2$
+this is at least $g$, by concavity. Hence $r>g/2$, which together
+with $r\le g-4$ and odd $r$ forces $g\ge12$.
+In particular $w>g^2/2$ and $b<g/2$.
+
+We record the counting detail that excludes this last range.
+The graph induced by the $w$ vertices has $b$ vertices of degree
+two and the others of degree three. Start with a uniformly random
+directed edge of this graph and take a walk that, at each step,
+chooses uniformly among edges other than the reverse of the previous
+one. The current directed edge stays uniform, since each directed
+edge has $\deg(v)-1$ predecessors at its tail $v$, each contributing
+the same fraction $1/(\deg(v)-1)$. The probability of a degree-two
+head is therefore $2b/(3w-b)$. For a fixed initial edge the number of
+possible continuations of length $i$ is the expectation of the product
+of the $i$ branching factors along the random continuation, by
+cancellation with its sampling probability. If $j$ of those factors
+are one, this product is $2^i2^{-j}\ge 2^i(1-j/2)$.
+Averaging over the initial edge, the mean count is at least
+\[
+ 2^i\left(1-\frac{ib}{3w-b}\right)\ge \frac56\,2^i
+ \qquad(0\le i<g/2),
+\]
+since $b/(3w-b)<1/(3g-1)$. Growing from the two orientations of
+one edge out to depth $g/2-1$ produces distinct vertices, as any
+collision would make a cycle of length less than $g$. Hence
+\[
+ w\ \ge\ \frac53(2^{g/2}-1)>g(g-4)+1\ \ge\ w.
+\]
+The strict inequality holds at $g=12$ and persists in steps of two
+since the middle exponential more than doubles and the quadratic
+less than doubles. The last comparison follows from $w=rg+s$,
+$s\le g-r-4$ and $r\le g-4$.
+
+This proves~\eqref{eq:g}. The algorithm may equivalently take any
+maximum matching of $Q$ and open the remaining cycles separately.
+Indeed the matching constructed from the decomposition is maximum
+by Gallai--Edmonds, and the path count is $|V(Q)|$ minus its size.
+\end{proof}
+
+For connected cubic bipartite support graphs of girth at least $g$,
+this gives the factor $1+\tw/(3g-3)$ for both types of order, for
+each fixed even $g\ge6$. Use the same edge lists and solve the
+bounded small orders directly. The corresponding feedback vertex
+set factor is $1+1/(g-1)$. Thus a constant lower bound on girth
+allows a constant hardness gap, whereas the approximation loss
+tends to zero with increasing girth.

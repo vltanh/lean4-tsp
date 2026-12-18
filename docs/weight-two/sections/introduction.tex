@@ -1,0 +1,115 @@
+\section{Introduction}
+
+A table has two columns and no repeated row. Each value occurs
+four times in its column. If the graph of pairs is connected, we can list the rows so that
+every step, even the last step back to the first, changes just one
+field. Take its Euler circuit, using a separate set of values for each column.
+
+Now remove one row. Cutting the circuit there gives a best possible
+open order of the remaining rows. Closing that order may change both
+fields at once. \emph{Can a different order avoid that last extra
+change?} We prove that this is NP-complete even when the original
+circuit is supplied. The corresponding question for an open order
+first becomes hard with four odd frequencies.
+
+\subsection*{From pairs to tours}
+Let $H$ be a finite simple graph on the symbols in use. The $m$ distinct
+pairs to order are its edges. A \emph{break} occurs when consecutive
+pairs are disjoint. Write $C(H)$ and $P(H)$ for the minimum numbers of
+breaks in a cyclic and a linear order, respectively. Endpoints of a
+linear order are free. We assume $m\ge3$ unless indicated otherwise.
+A bipartite $H$ gives the two-column problem. General $H$ gives
+unordered pairs. Both also have a geometric interpretation.
+
+For a pair $e$ let $x_e$ be its binary incidence vector, of weight two.
+The frequency of a coordinate is its degree in $H$. For fixed
+$1\le p<\infty$ and $e\ne f$,
+\begin{equation}\label{eq:metric}
+ \frac{\|x_e-x_f\|_p}{2^{1/p}}=1+\tw\,{\bf1}_{e\cap f=\varnothing},
+ \qquad \tw=2^{1/p}-1 .
+\end{equation}
+After this normalization the traveling salesman problem (TSP)
+has optimum $m+\tw C(H)$ and its open version has optimum
+$m-1+\tw P(H)$. The dimension can grow. This includes ordinary
+Hamming and Euclidean distance.
+
+\subsection*{Two classifications}
+Suppose the positive frequencies belong to a fixed nonempty finite
+set $D$. For a connected graph let $2k$ count its odd degrees.
+The last column concerns exact optimization parameterized by $k$.
+The middle column concerns approximation without any bound on $k$.
+
+\smallskip
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Allowed frequencies & Unrestricted $k$ & Few odd frequencies\\
+\midrule
+All even or all at most two & Linear time & Linear time\\
+Odd $\ge3$, no even $\ge4$ & Constant gap & $2^{O_D(k)}m^{O(1)}$\\
+Some odd and some even $\ge4$ & Constant gap & Hard at $1$ (open $2$)\\
+\bottomrule
+\end{tabular*}
+
+\medskip
+In a constant-gap case, even deciding between no breaks and a
+linear number of breaks is NP-hard. The numbers in the last cell are values of $k$. All hardness entries already
+hold for connected bipartite graphs of any prescribed constant
+minimum girth. In the bottom row we obtain the full range of the
+elementary Euler bound, from zero to $k$, for every $k\ge1$.
+The distinction between the last two rows is significant. Frequency
+three alone permits a small exact instance when $k$ is small.
+Allowing frequency four as well lets an arbitrarily large system of
+constraints survive with just two odd frequencies.
+
+\subsection*{Beyond ordering pairs}
+A path partition of a graph covers its vertices by disjoint paths.
+We allow single vertices and extra edges between vertices on a path.
+Deleting vertices from a line graph to destroy all cycles amounts to
+finding a minimum path partition of the original graph.
+We construct a cubic bipartite replacement preserving the minimum
+number of paths exactly, and give an algorithm using at most
+$\lfloor N/10\rfloor$ paths on connected cubic bipartite graphs of
+order $N\ge20$. This yields both a hardness threshold and a $6/5$
+approximation on the line graphs in a conjecture of Munaro~\cite{Munaro}.
+The same paths order the edges and give a $16/15$ approximation
+for the two-column run count when every frequency is three.
+
+\subsection*{Prior work}
+Trevisan~\cite[full version, Section 3.1]{Trevisan} raised the
+possibility of a polynomial algorithm for Hamming TSP at weight
+at most two. Exact hardness is implicit in work on line graphs.
+Their vertices are edges of the original graph, adjacent when they
+meet. Harary and Nash-Williams~\cite{HN} related Hamiltonian cycles
+in line graphs to dominating closed trails. Bertossi~\cite{Bertossi}
+and Lai and Wei~\cite{Lai} studied the path problem. Detti and
+Meloni~\cite{DM} use trail systems for open orders.
+Munaro~\cite[Theorems 30, 31 and 33]{Munaro} proves hardness on
+sparse line graphs. In particular, testing the shortest possible
+step already encodes Hamiltonicity. One break alone changes the
+relative cost by only $O(1/m)$.
+
+Archetti, Bertazzi and Speranza~\cite{ABS} established hardness of
+TSP reoptimization after deleting a city. Our deletion instances
+start with a regular bipartite graph, have explicit Euler orders
+before and after deletion, and use the unweighted distances
+in~\eqref{eq:metric}. Bern\'ath and Kir\'aly~\cite[Theorem 1]{BK}
+proved hardness of deleting an $s$--$t$ path while keeping the graph
+connected at maximum degree four and later at maximum degree
+three~\cite[Theorem 6]{BK3}. Bern\'ath and Kami\'nski~\cite{BK2}
+proved hardness of finding a nonseparating cycle in an Eulerian
+graph. We use the variable cycles of this line of work, enforcing
+exact frequencies and counting both ends
+of each trail, including trails that stop inside a connection.
+This is what permits a sharp conclusion for every $k$.
+
+For the relative gap we use the directed path cover promise of
+Bosboom et al.~\cite{B}. For the better numerical thresholds we
+use the $(1,2)$-TSP bounds of Karpinski and Schmied~\cite{KS},
+following the hardness theory of Papadimitriou and Yannakakis~\cite{PY}.
+These reductions are independent of the parity reduction for
+unrestricted metrics. The companion manuscript~\cite{Companion}
+also uses the directed promise and treats the triangle case of
+half-integral supports. We include the common normalization to
+make the dependence clear. The results on few odd degrees, the
+frequency classifications, and the path partition algorithm below
+do not require any claim from that manuscript.

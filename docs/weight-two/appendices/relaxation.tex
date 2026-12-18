@@ -1,0 +1,127 @@
+\section{A supplied half-integral optimum}\label{app:lp}
+
+The subtour relaxation on a complete graph minimizes $c\cdot x$ over
+\[
+ 0\le x_e\le1,\qquad
+ x(\delta(v))=2,\qquad x(\delta(S))\ge2
+ \quad(\varnothing\ne S\subsetneq V).
+\]
+Here $\delta(S)$ is the set of edges with just one endpoint in $S$.
+Karlin, Klein and Oveis Gharan~\cite{KKO} studied the approximation
+of tours when this relaxation has a half-integral optimum. We can
+supply such an optimum in a particularly simple form. Theorem~\ref{thm:lp}
+concerns approximation relative to an optimal tour. It makes
+no claim about a worst-case integrality gap.
+
+\begin{lemma}\label{lem:uniform}
+For a connected $d$-regular bipartite graph $H$, $d\ge3$, the
+uniform point of Section~\ref{sec:lp} is optimal.
+\end{lemma}
+\begin{proof}
+Deleting a vertex $v$ leaves $H$ connected. Indeed, for each resulting
+component all edges to $v$ leave the same color class. Subtraction
+of the two degree sums shows their number is a positive multiple of
+$d$, so there is room for just one component. Any nontrivial
+partition of the edges of $H$ must therefore split at least two
+stars. Otherwise deleting the sole split vertex leaves a connected
+graph in which all vertices have the same incident color of edge,
+forcing its star also to be unsplit. Each split star contributes
+at least $d-1$ distinct crossing short pairs. This proves the cut
+constraints. Degrees equal two, since each edge meets $2(d-1)$
+others, and only cheapest pairs are used.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{thm:lp}]\leavevmode\phantomsection\label{proof:thm:lp}
+Start with the connected subcubic source $G$, put $B=B(G)$ and use
+the edge vectors of $\sub B$. The short graph is the triangle
+replacement of $B$. It has $3\cdot38n=114n$ vertices.
+Lemma~\ref{lem:three} and Theorem~\ref{thm:lift} preserve the cyclic
+break count, so Lemma~\ref{lem:gap} gives the threshold.
+
+Give each edge between triangles value one, each edge in a triangle
+value $1/2$, and all remaining pairs zero. The degree constraints
+hold. The connected cubic bipartite graph $B$ has no bridge. Indeed,
+in one shore of a putative bridge cut, subtracting the two color-class
+degree sums would give $\pm1$, although the difference is divisible
+by three.
+
+A cut splitting no triangle therefore crosses at least two matching
+edges. A cut splitting at least two triangles gets one unit per
+split triangle. If exactly one triangle is split, the cut crosses at
+least one matching edge. Otherwise, deleting its vertex from $B$
+would separate the neighbors on opposite shores. A cut vertex in
+a connected cubic graph forces a bridge, since some component has
+just one edge back. This proves feasibility. Every feasible vector
+has total edge mass $114n$, so use of only short pairs is optimal.
+In a convex decomposition, all zeros and ones are fixed in each
+summand. The three residual degree equations on each triangle then
+force the three halves. Thus the supplied optimum is extreme.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:nonunique}]\leavevmode\phantomsection\label{proof:prop:nonunique}
+Every optimum uses only short pairs, since the given point attains
+the degree lower bound. Write $1-z_i$ for the matching value at
+port $i$, so the two ends of a matching edge use the same variable.
+At a triangle with ports $i,j,k$ the degree equations give
+\begin{equation}\label{eq:local}
+              x_{ij}=\tfrac12(1+z_i+z_j-z_k).
+\end{equation}
+In particular the contribution of a triangle split at its lone
+port $i$ is $1+z_i$. Contracting the triangles gives a connected
+bridgeless cubic multigraph $B$ by feasibility at $z=0$.
+
+We claim that the box constraints on all entries and the cut
+inequalities of $B$ with weights $1-z$ suffice. A cut splitting
+at least two triangles already has weight at least two. If just
+one triangle is split at $i$ and the matching edge at $i$ crosses,
+together they contribute two. Otherwise move $i$ across the cut.
+Both sides stay nonempty because the mate of $i$ stays behind and
+the other two ports lie across. This removes $1+z_i$ and adds
+$1-z_i$, so the original cut has at least the weight of a cut of
+$B$. This proves the claim.
+
+Every edge belonging to a two-edge cut has $z=0$. On the $b$
+others choose the variables independently in $[0,1/3]$.
+Equation~\eqref{eq:local} stays in $[0,1]$ and every cut of size
+at least three retains weight at least two. Thus the projection
+contains a $b$-dimensional box, and injectivity of the projection
+gives equality of dimensions. To see $b>0$, if two-edge cuts exist
+choose an inclusion-minimal side $S$ of one. No two-edge cut
+$\delta(T)$ can split $S$. Otherwise choose the side $T$ excluding
+some vertex outside $S$. Then
+\[
+ |\delta(S\cap T)|+|\delta(S\cup T)|
+ \le |\delta(S)|+|\delta(T)|=4 .
+\]
+Both terms are at least two, contradicting minimality. The induced
+graph on $S$ has $(3|S|-2)/2$ edges, all counted by $b$.
+
+Finally suppose $B$ is 3-edge-connected. For any even subgraph
+put $z=1/2$ on its edges and zero elsewhere. At each vertex zero
+or two edges are selected, so~\eqref{eq:local} is half-integral
+and in range. A cut of size three meets the subgraph evenly, hence
+in at most two edges. Larger cuts keep at least half their size.
+Each choice therefore gives a different optimal point. Prescribe
+the selected edges off a spanning tree arbitrarily and correct
+parities uniquely along the tree from the leaves. This gives
+$2^{|E(B)|-|V(B)|+1}=2^{N/2+1}$ choices.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:unique}]\leavevmode\phantomsection\label{proof:cor:unique}
+Replicate each coordinate of an original vertex of $B$ exactly $k$
+times and each subdivision coordinate $k+1$ times. All rows now have
+weight $2k+1$. In units of $(2k)^{1/p}$ the matching, triangle and
+remaining lengths are respectively
+\[
+ 1,\quad (1+1/k)^{1/p},\quad (2+1/k)^{1/p}.
+\]
+Among feasible points of the same total mass, the supplied point
+maximizes mass on the cheapest class and uses none of the most
+expensive class. Equality forces all matching edges and no expensive
+edge. The triangle equations give uniqueness. Each tour's new
+normalized length lies between its old normalized length and
+$(1+1/k)^{1/p}$ times that length. Fix $k$ so this multiplier is
+below the threshold of Theorem~\ref{thm:lp} and divide that threshold
+by the multiplier. The resulting factor is still greater than one.
+\end{proof}

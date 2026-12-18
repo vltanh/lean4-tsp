@@ -1,0 +1,84 @@
+\section{Ordering for compression}\label{app:comp}
+
+Let $A$ be the binary matrix with one row per edge and one column
+per vertex of a simple graph $H$. Put $N=|V(H)|$ and $m=|E(H)|$.
+Count a block of ones as a maximal nonempty string of ones in one
+coordinate of a linear order. A run counts either symbol. The
+distinction matters when passing between approximation ratios.
+
+Haddadi~\cite{Haddadi} studied the hardness of consecutive block
+minimization. Dobler and N\"ollenburg~\cite[Theorem 1]{DN} used the
+edge-by-vertex matrix of a cubic graph to establish NP-completeness
+for ordering its columns. Row reordering for run-length compression
+and the Hamming formulation are discussed by Lemire, Kaser and
+Gutarra~\cite{LKG}. We distinguish reordering either axis of the same
+matrix from reordering a table with just two categorical fields.
+
+\begin{proposition}\label{prop:compression}
+For $m\ge3$ the following are exact optimal costs.
+\[
+\begin{array}{ll}
+\toprule
+ \text{Objective}&\text{Minimum}\\
+\midrule
+ \text{One-blocks after ordering rows of } A & m+\pc(L(H))\\
+ \text{One-blocks after ordering columns of } A &2m-N+\pc(H)\\
+ \text{Binary runs after ordering rows of } A & N+2m-4+2\pc(L(H))\\
+ \text{Two-field runs on bipartite edge pairs}&m+\pc(L(H))\\
+\bottomrule
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+Adjacent rows sharing a coordinate save one of the original $2m$
+blocks. At most $m-\pc(L(H))$ such savings are possible, with
+equality by~\eqref{eq:jump}. Adjacent columns save one block
+exactly when the corresponding vertices are adjacent, giving
+$N-\pc(H)$ savings. Binary runs count $N$ initial runs and the
+Hamming distance at each step. On a bipartite graph put one endpoint
+in each of two columns according to its side. The cost is two initial
+runs plus one per transition with a common endpoint and two per
+disjoint transition. These calculations also hold order by order
+with the number of pieces obtained by splitting at nonedges.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:comp}]\leavevmode\phantomsection\label{proof:cor:comp}
+First form $B(G)$. Apply
+Lemma~\ref{lem:three}, choosing $K_{2,3}$ or the graph of
+Lemma~\ref{lem:girth}. Both path counts are $\pc(G)$ for the very
+same matrix. All baselines are fixed multiples of $n$ up to constants.
+Splitting an order and projecting gives the extraction required in
+Lemma~\ref{lem:gap}. For $K_{2,3}$ the two-field cost is
+$285n+\pc(G)$, giving the stated constant.
+
+For the approximation, process each connected component of the
+bipartite graph of values separately. For $N\ge20$ the edge lists
+of Section~\ref{sec:upper} give at most $m/15$ paths. For smaller
+components find an optimal order by enumeration. The minimum in
+the last row of the table is additive across components since path
+partition number is additive. Concatenation gives the claimed ratio.
+\end{proof}
+
+\subsection*{Length-two probes}
+Buzatu, Micl\u au\c s and Popa~\cite[Theorems 8 and 9]{BMP} prove
+approximation hardness for binary probes of unbounded length and exact
+hardness for length-two probes in one-dimensional asynchronous border
+minimization. Their length-two encoding also transfers the constant
+gap here. In a fixed placement the probes are aligned by inserting gaps.
+A column of the alignment carries just one letter among all nongaps.
+The border counts adjacent pairs with one gap and one letter, summed
+over columns. The optimum for a fixed linear order equals the sum of
+the insertion--deletion distances of consecutive probes
+\cite[Lemma 1]{BMP}. Indeed each neighboring alignment gives a lower
+bound. Successively merge optimal pair alignments on the common probe,
+padding old rows with all-gap columns when needed. This preserves all
+previous pair costs.
+
+Encode the edge $(u,v)$ of the two-field table as the probe $uv$
+using disjoint alphabets for the two fields. Two distinct probes have
+a longest common subsequence of length one or zero according as their
+edges meet or are disjoint. The optimum is
+$2(m-2+\pc(L(H)))$. Thus the same strict lower threshold
+$1+1/191520$ holds with probes of length two and every symbol used
+exactly three times. For connected roots the open-order algorithm
+gives $16/15$ as well. The alphabet grows with the number of probes.

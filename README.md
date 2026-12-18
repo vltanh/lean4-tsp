@@ -16,6 +16,12 @@ The mixed construction proves the gap for $68/67\approx1.014925$. The metric gap
 
 *Each orange tip represents a literal occurrence. Matching the teal sockets joins the blocks into a variable graph. From left to right, the cost in vertices per occurrence is $4$, $13/4$, and $10/3$.*
 
+## Weight-two TSP with few odd frequencies
+
+[Paper](docs/weight-two/main.pdf) · [Source and checks](docs/weight-two/) · [Literature review](docs/weight-two/novelty.md)
+
+Delete one pair from a connected four-regular bipartite graph. An Euler trail orders the remaining pairs so that consecutive pairs meet. Deciding whether some order also works cyclically is NP-complete. The separate manuscript classifies allowed frequencies, proves sharp additive bounds and addresses approximation of feedback vertex set in line graphs of cubic bipartite graphs. Its proofs are on paper, with Python checks.
+
 ## Definitions
 
 Label each edge and port by a bit. A vertex is **mixed** if it sees both bits. A labeling is **even** if every vertex sees an even number of ones. If $d$ of the $2K$ ports carry a one, rounding to the majority changes $\min(d,2K-d)$ occurrences. The key inequality is

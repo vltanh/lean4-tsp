@@ -1,0 +1,44 @@
+\section{Open questions and verification}
+The additive bound is sharp even when the fraction of odd vertices
+tends to zero. The construction uses a two-edge cut at each gate.
+Proposition~\ref{prop:cut} shows that three-edge connectivity
+rules out the full Euler loss. How large can the loss be as a
+function of $k$ on 3-edge-connected bipartite graphs? Another
+question is whether a bound on the number of two-edge cuts, together
+with $k$, suffices for an exact fixed-parameter algorithm.
+
+The numerical gap for cubic bipartite supports remains wide.
+What is the largest asymptotic ratio of path partition number to
+order in this class? Can one improve the ordering bound directly,
+using trails that visit only a vertex cover? Finally,
+Proposition~\ref{prop:nonunique} rules out uniqueness for a specific
+type of half-integral certificate at equal short costs. Can a
+different support enforce a unique fractional optimum in a hard
+family of unweighted weight-two instances?
+
+\subsection*{Scope of the checks}
+The proofs use the cited hardness and algorithmic theorems.
+The accompanying Python programs check examples of the reductions,
+exact optima on small instances, and the coverage, adjacency and size
+of the constructed path partitions. The Lean library for the separate
+parity reduction does not formalize this paper.
+
+\begin{table}[ht]
+\centering
+\caption{Finite checks. Trials may contain isomorphic inputs.}\label{tab:checks}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+Test & Count\\
+\midrule
+Formula graphs with degree and connectivity checks & 54 \\
+Assignments checked for parity and connectivity & 432 \\
+Traversals of the alternating path & 100 \\
+Chain reductions compared with exact optima & 23 \\
+Subcubic inputs with partition conversions & 111 \\
+Trials of the cubic bipartite partition algorithm & 1,350 \\
+High-girth partition trials & 25 \\
+Box and even-subgraph points checked by minimum cut & 52 \\
+\bottomrule
+\end{tabular*}
+\end{table}

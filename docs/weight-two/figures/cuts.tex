@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=.71cm,y=.62cm,every node/.style={font=\small}]
+\foreach \x/\y/\n in {0/0/0,1/0/1,2/0/2,3/0/3,3/-1.4/4,2/-1.4/5,1/-1.4/6,0/-1.4/7}{
+ \coordinate (p\n) at (\x,\y);
+}
+\draw[ink,very thick] (p1)--(p2)--(p3)--(p4)--(p5);
+\draw[ink,very thick] (p6)--(p7)--(p0);
+\draw[rust,thick,dashed] (p0)--(p1) (p5)--(p6);
+\foreach \x/\y/\s in {0/.92/R,1/.92/S,2/-2.32/T,1/-2.32/U}{
+ \node[draw,rounded corners=2pt,inner sep=2pt,fill=ink!5] at (\x,\y) {$\s$};}
+\draw (0,0)--(0,.59) (1,0)--(1,.59) (2,-1.4)--(2,-1.99) (1,-1.4)--(1,-1.99);
+\foreach \n in {0,...,7} \fill[ink] (p\n) circle (2.2pt);
+\begin{scope}[shift={(6,0)}]
+\node[draw,circle,inner sep=2pt] (z) at (1.5,1.0){$Z$};
+\node[draw,circle,inner sep=2pt] (y) at (1.5,-2.4){$Y$};
+\node[draw,rounded corners=2pt,fill=ink!5] (r) at (.2,-.7){$R$};
+\node[draw,rounded corners=2pt,fill=ink!5] (s) at (2.8,-.7){$S$};
+\draw[rust,thick,dashed] (r)--(z)--(s);
+\draw[ink,thick] (r)--(y)--(s);
+\end{scope}
+\end{tikzpicture}

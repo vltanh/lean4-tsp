@@ -1,0 +1,24 @@
+\begin{tikzpicture}[font=\small,x=1cm,y=.73cm]
+\foreach \i in {0,...,12}{
+  \coordinate (a\i) at ({.32*\i},1);
+  \coordinate (b\i) at ({.32*\i},-1);
+}
+\foreach \i in {0,...,12}{
+  \pgfmathtruncatemacro{\j}{mod(\i+1,13)}
+  \pgfmathtruncatemacro{\k}{mod(\i+2,13)}
+  \draw[ink,thick] (a\i)--(b\j);
+  \draw[rust,dashed] (a\i)--(b\k);
+}
+\foreach \i in {0,...,12}{
+  \fill[ink] (a\i) circle(1.8pt);
+  \draw[ink,fill=white,thick] (b\i) circle(1.8pt);
+}
+\node[above] at (a0) {$s$};
+\node[below] at (b0) {$t$};
+\foreach \y in {-1.25,0,1.25}{
+  \node[draw=ink,rounded corners,fill=ink!4,inner sep=4pt] (gate) at (7.5,\y) {$K_{4,4}-e$};
+  \draw[ink,thick] (5.5,0)--(gate.west) (gate.east)--(9.5,0);
+}
+\fill[ink] (5.5,0) circle(2pt) node[left] {$s$};
+\draw[ink,thick,fill=white] (9.5,0) circle(2pt) node[right] {$t$};
+\end{tikzpicture}

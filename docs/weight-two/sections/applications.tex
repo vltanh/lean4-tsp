@@ -1,0 +1,109 @@
+\section{Explicit gaps and supplied optima}\label{sec:lp}
+
+The perfect-completeness promise of Theorem~\ref{thm:main}
+uses a small unspecified fraction. A different source gives
+better numerical bounds without requiring a break-free tour
+in the positive case. A strict threshold $R$ means NP-hardness
+for each fixed approximation factor below $R$.
+
+\begin{corollary}\label{cor:constants}
+For tours and open orders the following are strict hardness thresholds.
+The first column describes the support graph.
+\[
+\begin{array}{ll}
+\toprule
+ \text{Restriction}&\text{Threshold}\\
+\midrule
+ \text{Bipartite, degrees three versus one or two}
+       & 1+\tw/2016\\
+ \text{Bipartite, degrees three versus two}&1+\tw/3420\\
+ \text{Cubic}& 1+\tw/5130\\
+ \text{Cubic bipartite}&1+\tw/191520\\
+\bottomrule
+\end{array}
+\]
+\end{corollary}
+\sketch{cor:constants}
+The first two rows use a triangle per vertex. For the other two,
+a graph with three attachments and a spanning path between any
+two of them makes both the vertex and edge partition numbers
+equal to the source partition number. The larger denominator in
+the last row includes the cost of imposing bipartiteness.
+
+\subsection*{A certificate from the subtour relaxation}
+The subtour relaxation assigns each pair a value in $[0,1]$,
+requires degree two at every city and at least two units across
+each proper nonempty cut, and minimizes total weighted length.
+For a connected $d$-regular bipartite root with $d\ge3$,
+the uniform value $1/(d-1)$ on short pairs, zero elsewhere, is
+optimal (Lemma~\ref{lem:uniform}). Thus the regular hard cases of
+Theorem~\ref{thm:main} already allow an explicit certificate of the
+lower bound. At degree three this solution is half-integral.
+For an extreme point we use a different construction.
+
+\begin{theorem}\label{thm:lp}
+For any fixed $1\le p<\infty$, on distinct weight-two binary points
+of frequencies two and three, tour approximation within any fixed
+factor below $1+\tw/76608$ is NP-hard even given an optimal extreme
+subtour solution whose positive edges consist of a perfect matching
+of value one and disjoint triangles of value one half. Its support
+is exactly the graph of short pairs.
+\end{theorem}
+\sketch{thm:lp}
+Subdivide the edges of $B(G)$ once. A short pair now either belongs
+to a triangle at an old vertex or links two triangles across a
+subdivision. Cut constraints follow from the absence of bridges,
+and the triangle degree equations imply extremality.
+
+\begin{proposition}[Dimension of the optimal face]\label{prop:nonunique}
+Suppose the short pairs consist exactly of disjoint triangles and
+a perfect matching between them, supporting a feasible subtour
+point with triangle values one half and matching values one.
+Contract the triangles to a cubic multigraph $B$. Let $b$ count
+the edges of $B$ lying in no two-edge cut. The optimal face has
+dimension exactly $b$, and $b>0$. If $B$ is 3-edge-connected on
+$N$ vertices, the dimension is $3N/2$ and there are at least
+$2^{N/2+1}$ distinct half-integral optima.
+\end{proposition}
+\sketch{prop:nonunique}
+Matching values determine the triangle values. A cut splitting one
+triangle can be checked by moving the lone port across it. This
+leaves only cuts of $B$. The matching edges in two-edge cuts are
+fixed and all others vary independently in a small box. Even edge
+sets give the half-integral family.
+
+\begin{corollary}\label{cor:unique}
+There is a constant gap even if the supplied solution is required to
+be unique, allowing a fixed larger binary weight and keeping every
+coordinate frequency at most three.
+\end{corollary}
+\sketch{cor:unique}
+Repeat the original and subdivision coordinates with multiplicities
+differing by one. This breaks the cost tie while losing arbitrarily
+little in the approximation threshold.
+
+\subsection*{Runs and blocks}\label{sec:comp}
+A run is a maximal consecutive string of equal entries in a column.
+For $m$ distinct two-column rows the minimum total number of runs
+is $m+1+P(H)$. Thus at four occurrences per value an Euler order
+always attains $m+1$ on a connected table. After deleting two rows
+with distinct endpoints, testing whether $m+1$ is still attainable
+is NP-complete by Corollary~\ref{cor:delete}, with $m$ now the
+remaining row count.
+
+\begin{corollary}\label{cor:comp}
+On binary incidence matrices with two ones per row and three per
+column, approximation within some fixed factor greater than one is
+NP-hard for minimizing one-blocks by row or column ordering and for minimizing binary runs by row ordering. This holds even
+for cubic bipartite roots of any fixed prescribed minimum girth.
+For tables of distinct pairs in two categorical columns with each
+value occurring exactly three times in its column, approximating
+the total run count within any fixed factor below $1+1/191520$
+is NP-hard. On these tables the problem admits a $16/15$ approximation.
+\end{corollary}
+\sketch{cor:comp}
+The same replacement makes both path partition numbers agree.
+Counting adjacencies then gives the costs in
+Proposition~\ref{prop:compression}. Encoding the two columns with
+disjoint alphabets also gives a constant gap for asynchronous
+border minimization with probes of length two.
