@@ -1,0 +1,85 @@
+\section{From the directed gap to the cubic gap}\label{hard}
+
+The proof of Theorem~\ref{base} uses one hardness input.
+
+\begin{theorem}[Bosboom et al.\ {\cite[Definition 9 and Theorem 2]{B}}]\label{input}
+For every fixed \(0<\alpha<\source\) it is NP-hard, on digraphs of
+order \(n\ge2\), indegree and outdegree at most two with a unique source and a unique
+sink, to distinguish
+\[
+       p(D)=1\qquad\text{from}\qquad p(D)\ge 1+\alpha(n-1).
+\]
+\end{theorem}
+
+Indeed, the maximum number of arcs in a path cover is \(n-p(D)\).
+Loops and duplicate arcs may be erased since they do not affect path
+covers. We describe the treatment of degenerate inputs below.
+
+\begin{proof}[Proof of Theorem~\ref{base}]\leavevmode\phantomsection\label{proof:base}
+Normalize the source instance while remembering its original order
+\(n\). At each step check that every vertex is reachable from the
+specified source and reaches the specified sink. If either test fails
+then no Hamiltonian path with these endpoints exists. If the source
+equals the sink and more than one vertex remains, this also means
+failure. Stop successfully at a single vertex. Otherwise do the
+following whenever possible.
+\begin{enumerate}
+\item If \(u\) has only one outgoing arc \(uv\), delete every other arc into
+\(v\). If \(v\) has only one incoming arc \(uv\), delete every other arc
+out of \(u\). Only perform deletions that change the graph.
+\item If \(uv\) is the sole outgoing arc of \(u\) and sole incoming arc of
+\(v\), contract the ordered pair \(u,v\) and discard loops and duplicates.
+Update the endpoints by their images.
+\end{enumerate}
+A Hamiltonian path must use the indicated forced arc, so these
+operations preserve positive instances. Deletion cannot decrease
+\(p\). A path cover after a contraction expands to one of the previous
+graph by replacing the new vertex with \(u,v\) in this order. All
+incoming arcs from outside arrive at \(u\), and all outgoing ones depart
+from \(v\). Thus the path count cannot decrease under contraction either.
+The degree bounds persist, and a surviving source and sink retain
+indegree and outdegree zero, respectively. Each step removes an arc
+or a vertex.
+
+At a nontrivial fixed point \(D'\) of order \(r\le n\), every positive
+indegree and outdegree equals two. In \(H\) the only degree-two vertices
+are the \(k-2\) interior vertices per chain and \(A,Z\). In particular
+\(d=(k-2)r+2\). Equation~\eqref{size} gives
+\begin{equation}\label{sizes}
+ N=16r+26\quad(k=3),\qquad N=142r+138\quad(k=4).
+\end{equation}
+By Proposition~\ref{transfer}, in the negative case
+\begin{equation}\label{negative}
+        q(G)\ge p(D')-1\ge p(D)-1\ge\alpha(n-1).
+\end{equation}
+
+For either size bound \(N\le Cn+c\), fix \(\delta<\source/C\) and choose
+\(C\delta<\alpha<\source\). Then \(\alpha(n-1)\ge\delta(Cn+c)\) for
+all sufficiently large \(n\). Bounded smaller inputs can be decided
+by exhaustive search. For an early decision, apply the construction
+of Section~\ref{completion} directly to the single arc \(s\to t\) for
+a positive answer and to the four-vertex diamond
+\(s\to u,s\to v,u\to t,v\to t\) for a negative answer. These graphs
+meet the reachability conditions, and the diamond has no spanning
+directed path. The negative output has at least one jump and fewer
+than \(1200\) vertices, which suffices for the stated constants.
+\end{proof}
+
+\taghead{A smaller bipartite constant}
+Brinkmann, Goedgebeur and McKay \cite[proof of Lemma 2.2]{BGM} report
+that in the 3-connected cubic bipartite class forbidden edges first
+occur at order \(34\), below the first non-Hamiltonian order. Using that
+published enumeration, choose such a host, delete an endpoint of its
+forbidden edge, and use the resulting graph as \(F\). Any Hamiltonian
+cycle witnesses the ordinary terminal pair. This changes \(142r+138\)
+to \(70r+66\), so \(C=70\) suffices for the bipartite row. One can find
+the fixed host by finite enumeration independent of the input. The explicit witness avoids this extra dependence on a
+published enumeration.
+
+\begin{proof}[Proof of Theorem~\ref{dich}]\leavevmode\phantomsection\label{proof:dich}
+Lemma~\ref{switch} gives the algorithm for squares.
+Theorem~\ref{base} gives hardness of \(q=0\) versus
+\(q\ge\gamma n\) on simple 3-connected cubic graphs for every
+\(0<\gamma<\source/16\). Apply Theorem~\ref{universal} with
+\(\gamma=\const_k\delta\).
+\end{proof}

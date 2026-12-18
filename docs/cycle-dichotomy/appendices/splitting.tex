@@ -1,0 +1,49 @@
+\section{Splitting preserves the path-cover number}\label{append}
+We give the normalization argument for the splitting step of
+\cite{Yam,Gold}. It allows arbitrary degrees and arbitrary splits
+of length at least three.
+
+A path cover partitions the vertices into simple paths, with singletons
+allowed. For a digraph the paths must respect orientation. Let \(p\) be
+the minimum number of paths. For a simple loopless digraph \(D\) on \(n\)
+vertices and \(k\ge3\), form \(B_k(D)\) by replacing each vertex \(v\) with
+an undirected path of \(k\) vertices from \(I_v\) to \(O_v\). Call its edges
+\emph{internal}. Each arc \(uv\) gives an \emph{external} edge \(O_u I_v\).
+Call \(I_v\) and \(O_v\) the input and output ports of \(v\).
+
+\begin{lemma}\label{exact}
+For every \(D\) and \(k\ge3\),
+\(p(B_k(D))=p(D)\). A path cover of \(B_k(D)\) can be converted in
+polynomial time to one of \(D\) with no more paths.
+\end{lemma}
+
+\begin{proof}
+A directed path cover expands directly. Conversely, view a cover
+of \(B_k(D)\) as a spanning linear forest. We restore missing internal
+edges one at a time, deleting only external edges and never increasing
+the number of paths.
+
+Let \(xy\) be a missing internal edge. Since \(k\ge3\), at least
+one end, say \(x\), lies strictly inside its chain. It has forest
+degree at most one. If \(y\) has degree two in the forest, it is
+a port and both its selected edges are external.
+
+First suppose \(x,y\) are on different paths. If \(y\) has
+degree two, remove either incident forest edge at \(y\).
+Now insert \(xy\). This joins two paths and compensates for any
+deletion.
+
+If \(x,y\) are on the same path, inserting \(xy\) creates a
+unique cycle. When \(y\) previously had degree two, delete the
+old edge of the cycle at \(y\), which is external. Otherwise
+delete any external edge of the cycle. One exists because the
+internal edges alone are disjoint chains. In either case the
+result is again acyclic of maximum degree two, with the same
+number of edges as before this step.
+
+After at most \((k-1)n\) steps all chains are intact.
+Contract them. The remaining edges form paths, and each vertex
+has at most one incoming and at most one outgoing arc. The paths
+therefore have consistent orientations. We have obtained a
+directed cover with no more paths, in polynomial time.
+\end{proof}

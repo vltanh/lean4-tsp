@@ -1,0 +1,84 @@
+\section{Squares and tight cuts}\label{lpsection}
+\subsection*{Keeping the matching}
+Suppose the support is connected and let \(b\) count the vertices
+on cycles of \(F\) of length other than four. Call these vertices
+exceptional. We can leave all \(b\) of them as path ends and use
+every matching edge.
+
+\begin{lemma}\label{switch}
+In polynomial time one can find a Hamiltonian cycle containing
+\(M\) if \(b=0\), and a spanning collection of \(b/2\) disjoint
+paths containing \(M\) otherwise.
+\end{lemma}
+
+\sketch{switch}
+Use alternate edges at squares and no edges of the other cycles.
+Every exceptional vertex now has degree one. A switch at a square
+absorbs a cycle into another component. Connectivity guarantees
+a switch as long as a proper cycle component remains.
+
+\subsection*{A common certificate}
+For costs on the complete graph on \(V(G)\) the subtour relaxation
+minimizes \(c\cdot x\) subject to
+\begin{equation}\label{lp}
+ x(\cd v)=2,\quad x(\cd S)\ge2\quad
+ (\varnothing\ne S\subsetneq V(G)),\qquad 0\le x_e\le1 .
+\end{equation}
+Here \(\cd S\) is the edge boundary and \(x(U)=\sum_{e\in U}x_e\).
+Every feasible vector has total mass \(N\).
+
+\begin{lemma}\label{matching}
+Let \(G\) be a simple 3-edge-connected cubic graph, and let \(M\) be a
+perfect matching. The vector
+\[
+ x_e=\begin{cases}1&e\in M,\\
+ 1/2&e\in E(G)\setminus M,\\0&e\notin E(G)
+ \end{cases}
+\]
+is feasible in \eqref{lp} and optimal of value \(N\) for \(d_{12}\) and \(d_G\).
+\end{lemma}
+
+\sketch{matching}
+Only a cut of three edges could weigh less than two. Such a cut
+has an odd number of matching edges.
+
+\subsection*{How even cycles become extreme}
+Inside a convex decomposition of the indicated vector, the zero and
+unit coordinates remain fixed. On each fractional cycle the deviations
+from \(1/2\) alternate by the degree equations. They vanish on an odd
+cycle. An even cycle has one possible parameter \(t\), with successive
+deviations \(t,-t,t,-t,\ldots\).
+
+The alternating perturbation is familiar from the study of
+subtour vertices \cite[proof of Theorem 2.12]{BEM}. Here it reduces
+extremality to a signed graph test \cite[Section IV.B]{Zas}.
+
+\begin{proposition}\label{rank}
+For the vector of Lemma~\ref{matching}, form a signed graph with
+one node per even cycle. Restrict each tight cut equation to the
+alternating deviations. Discard zero rows, mark nodes with a unary
+equation, and add a signed edge for each binary equation \(t_i=\pm t_j\).
+The vector is extreme if and only if every component has a mark or a
+cycle whose edge signs multiply to \(-1\).
+\end{proposition}
+
+\sketch{rank}
+At most four fractional edges cross a tight cut, and each cycle
+crosses an even number of times. A surviving binary equation
+therefore fixes one parameter up to the sign of the other.
+
+The only cuts needed in our constructions have a particularly simple
+form. Suppose \(uv\) and \(wz\) are fractional edges on different cycles
+and two matching edges join the two pairs of endpoints. The set
+\(S=\{u,v,w,z\}\) has cut value two. For any point \(y\) in a proper convex decomposition of \(x\),
+the degree equations and the two fixed unit edges give
+\begin{equation}\label{pair}
+               y_{uv}+y_{wz}=1 .
+\end{equation}
+We call this a pair equation. For example, arrange any odd number
+\(m\ge3\) of squares in a ring. In each square use two opposite edges
+as the left and right pairs. Match the right pair to the next left
+pair. The values on opposite edges agree, so the pair equations
+alternate around the odd ring and force \(1/2\). This gives arbitrarily
+large extreme square examples. Contracting the squares gives a doubled cycle, so their
+supports are 3-connected by the cut argument in Section~\ref{connect} below.

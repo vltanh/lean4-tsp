@@ -1,0 +1,83 @@
+\section{Projecting paths and preserving connectivity}\label{app:replace}
+
+\begin{proof}[Proof of Lemma~\ref{local}]\leavevmode\phantomsection\label{proof:local}
+For a cyclic order in the old graph, use the prescribed ports for
+each step along an old edge between blocks. Assign any jump incidences to unused ports at the
+corresponding vertex. At a single vertex use a spanning path. At
+a matched pair traversed along \(uv\) use a spanning path across the
+two sides. If \(uv\) is unused, there are two order incidences at each
+endpoint and we use the two-path cover. Reconnecting in the original
+order produces no additional jump.
+
+Conversely take an order in the expanded graph. With no jumps, each
+block is visited by one or two paths of the permitted type and projects
+directly. Otherwise delete the jumps to leave a spanning linear forest.
+Project one block at a time. View a selected attachment as a short
+stub. Inside a block every component is a path, possibly a singleton.
+Let \(r,s,t\) count paths with two, one and zero stubs, respectively.
+The original deficit (sum of two minus selected degree, counting stubs)
+inside the block is \(s+2t\). Dropping a stub costs one unit of deficit
+at its outside end. A path with two stubs is a \emph{through path}.
+A pairing is \emph{local} if each pair stays on one side of \(uv\).
+
+At a single vertex keep the two stubs of a through path if present,
+and otherwise at most one stub, keeping one whenever possible.
+In the latter case the deficit including lost stubs is \(s\) for \(s>0\)
+and two for \(s=0\). In the former case it is \(s\).
+
+For a matched pair, two through paths paired locally as \(ab\mid cd\)
+project onto \(u,v\) separately. In all other cases use the following
+rules.
+\begin{itemize}
+\item If a through path crosses sides, keep its two stubs joined via
+\(uv\) and drop the others. This costs \(s\) when \(r=1\). When \(r=2\) it
+costs two, and \(t\ge1\) because a spanning crossed pairing is forbidden.
+\item If there is just one through path and it is local, realize it
+on its own vertex. Keep one of the other stubs if available on the
+other vertex, without using \(uv\). For \(s>0\) the cost is \(s\).
+For \(s=0\) the cost is two, and \(t\ge1\) because a spanning local path
+is forbidden.
+\item With no through path use \(uv\) and retain one stub if available.
+The cost is \(s\) for \(s>0\) and two otherwise. If \(r=s=0\),
+then \(t\ge1\) since the block is nonempty.
+\end{itemize}
+In every case the deficit cannot increase. Every retained connection
+between two outside stubs was already present inside the block.
+Any cycle after projection could therefore be lifted back to a cycle
+before projection, which is impossible. The final forest has at most
+as many paths as the original number of jumps. Join them cyclically.
+All choices are constructive given the local witnessing paths.
+\end{proof}
+
+\subsection{Connectivity}\label{connect}
+We use three elementary cut arguments.
+\begin{enumerate}
+\item If all matching edges leave their fractional cycles, contract
+each cycle. If the resulting multigraph is 3-edge-connected and
+remains connected on deleting any one contracted vertex, then the
+original graph is 3-edge-connected. Indeed a cut of size at most
+two can split just one cycle if it splits any. Its two crossings
+are then on that cycle, and the rest is connected, forcing every
+vertex of the split cycle to the same side. The same proof permits
+one additional uncontracted vertex.
+\item Subdivide two distinct edges once each and join the two new
+vertices. This preserves 3-edge-connectivity. A cut splitting old
+vertices has at least its old size, and one or two new vertices
+alone have at least three edges leaving. We call the new edge a rung.
+\item For a block, join all terminals to one new hub. Suppose this
+augmented graph is 3-edge-connected and the block itself is connected
+and bridgeless. The graph obtained by replacing vertices of a
+3-edge-connected cubic graph, or matched pairs as above, is
+3-edge-connected. To see this, contract the blocks. In the pair case
+the quotient is 4-regular and 4-edge-connected, since it is obtained
+by contracting the matching and all its cuts are even. In either
+case deleting one quotient vertex leaves a connected graph, by
+counting the cut edges required by each component. A cut of size
+at most two could split only one block and would use both its edges
+inside it. All exterior vertices and terminals must be on the same
+side, contradicting the augmented graph's connectivity.
+\end{enumerate}
+For a three-terminal block the augmented condition already implies
+bridgelessness inside. A bridge would leave a part with at most one
+terminal. In simple cubic graphs 3-edge-connectivity implies
+3-connectivity, as shown in Appendix~\ref{completion}.

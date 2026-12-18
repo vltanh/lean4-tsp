@@ -1,0 +1,84 @@
+\section{Transferring cyclic orders}\label{sec:transfer}\label{blocks}
+For \(k=3\) replace every vertex by a triangle. A tour entering at
+one corner can leave at either other corner after visiting all three.
+An order with jumps may split a triangle into several paths.
+We must be able to contract these paths without paying extra jumps.
+
+\subsection*{One vertex or two}
+Call an available attachment at a vertex a \emph{port}.
+A three-port replacement with all other degrees three has odd
+order, since the sum of its degrees is three times its order minus
+three. If its cycles are internal, they cannot all have even length.
+We therefore also allow a replacement for two adjacent vertices.
+
+A block has distinct degree-two terminals, one attachment at each,
+and is cubic elsewhere. We use two kinds.
+\begin{enumerate}
+\item A three-terminal block replaces a vertex. Every terminal pair
+must be joined by a spanning path.
+\item A four-terminal block replaces the two endpoints \(u,v\) of a
+matching edge. Terminals \(a,b\) represent the other two incidences at
+\(u\), and \(c,d\) those at \(v\). A spanning path must exist precisely for
+the four pairs across \(\{a,b\}\mid\{c,d\}\). A cover by two disjoint
+paths with all four terminals as ends must exist precisely for the
+pairing \(ab\mid cd\).
+\end{enumerate}
+In the second case we replace all edges of a perfect matching at once.
+The four external attachments of a block lead to other blocks.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.95\linewidth]{pair.pdf}
+\caption{The three hexagons of \(R\) replace \(u,v\). The four
+dashed edges attach in the order indicated. Crossings without a
+dot are not vertices.}\label{fig:R}
+\end{figure}
+
+\begin{lemma}\label{local}
+These replacements preserve \(q\) exactly.
+\end{lemma}
+
+\sketch{local}
+If the order uses \(uv\), it needs one path crossing from one side
+to the other. Otherwise it needs the two paths paired locally.
+For the reverse direction delete all jumps. Each remaining path
+contributes two missing incidences, counting a singleton twice.
+We can project the paths through a block without increasing the
+total number of missing incidences. In particular, if two paths
+cross sides, they cannot cover the block. The remaining piece pays
+for dropping two incidences.
+
+\subsection*{What the replacements must do}
+For odd \(k\ge5\) start with three pentagons. In each pentagon
+one edge occurs in all three required paths. Subdividing those
+edges twice and matching the new vertices between pentagons
+lengthens all three cycles while retaining the paths.
+
+For even \(k\) use a perfect matching in the input to group vertices
+in pairs. The matching in the output will be different.
+Figure~\ref{fig:R} shows the graph \(R\) of order 18. Inserting
+three squares gives the graph \(R^+\) of order 30. Both have the
+required one-path and two-path traversals
+(Lemma~\ref{profiles}).
+
+A separate three-terminal block contains a path and two hexagons.
+The path takes the place of a vertex on a cycle. Two equations
+of type~\eqref{pair} force the hexagons to have value \(1/2\),
+and a third fixes the cycle through the path. At length six we
+make these substitutions in the squares of \(R^+\), which become
+hexagons. Starting at length eight we can work directly on \(R\).
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.84\linewidth]{cuts.pdf}
+\caption{Two tight cuts determine the values on two hexagons.
+Only the four matching edges between the hexagons are shown.
+The distinguished edges have the same parity on \(A\) and
+opposite parities on \(B\).}\label{fig:cuts}
+\end{figure}
+
+Why are two equations enough to fix both hexagons? On the upper
+cycle of Figure~\ref{fig:cuts} the two indicated edges have the
+same value \(x\). On the lower one they have values \(y,1-y\).
+The left cut gives \(x+y=1\). The right cut gives \(x+(1-y)=1\),
+so \(x=y\). Both values must be \(1/2\).
+Appendix~\ref{uniform} gives the edge lists and the paths.

@@ -1,0 +1,34 @@
+\Needspace{28\baselineskip}
+\section{Approximation factors and a unique LP optimum}
+
+\begin{proof}[Proof of Corollary~\ref{scale}]\leavevmode\phantomsection\label{proof:scale}
+There are \(h=N/k\) fractional cycles. Delete one edge of each and
+join the resulting paths cyclically, at cost at most \(N+h\) under
+\(d_{12}\). For \(d_G\) keep all the cycles, contract them to choose a
+spanning tree, and double the \(h-1\) corresponding links. An Euler
+tour followed by shortcutting costs at most \(N+2(h-1)\). Both optima
+are at least \(N\). For hardness,
+\(\lambda_k\le6k\) and \(c<\source/96\). Use Theorem~\ref{dich} with
+\(c/k<\delta<\source/(16\lambda_k)\) and apply \eqref{metric}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{unique}]\leavevmode\phantomsection\label{proof:unique}
+Use the disjoint collection \(\mathcal S\) of tight four-vertex shores
+in Theorem~\ref{universal}, empty for odd \(k\). For every pair \(e\)
+let \(r_e\) be the number of these shores it crosses, at most two by
+disjointness. Matching edges have \(r_e=0\). Give matching edges length
+\(L\) and fractional edges length \(L+1+r_e\). Direct edges keep their
+lengths under shortest paths, and nonedges \(U\) have distances
+\(d_e\ge2L\). For every feasible \(y\),
+\[
+ d\cdot y=(L+1)N-y(M)+\sum_{S\in\mathcal S}y(\cd S)
+     +\sum_{e\in U}(d_e-L-1-r_e)y_e .
+\]
+The last coefficients are positive. Our point attains the lower
+bound \((L+1)N-N/2+2|\mathcal S|\). Equality fixes all matching edges
+to one, all nonedges to zero, and all chosen cuts to two. These are
+exactly the conditions used with the degree equations to force the
+point. On a positive input some tour costs at most \((L+3)N\), whereas every negative
+tour costs at least \(L(1+\delta)N\). Choose \(\rho-1<\delta<\source/(16\const_k)\) and then
+\(L\) so that \(L(1+\delta)>\rho(L+3)\).
+\end{proof}

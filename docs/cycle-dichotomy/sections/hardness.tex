@@ -1,0 +1,85 @@
+\section{From paths to a gap in Hamiltonicity}\label{sec:hard}
+Let \(p(D)\) be the minimum number of vertex-disjoint directed
+paths covering the vertices of a digraph \(D\). Singletons count
+as paths. On suitable bounded-degree inputs of order \(n\),
+Bosboom et al.\ \cite{B} give a gap between one path and at least
+\(1+\alpha(n-1)\) paths for any fixed \(0<\alpha<\source\).
+We need a cycle in the positive case and a simple 3-connected
+cubic graph in both cases.
+
+\Needspace{14\baselineskip}
+\begin{theorem}\label{base}
+On simple 3-connected cubic graphs of order \(N\) the distinction
+\(q=0\) versus \(q\ge\gamma N\) is NP-hard for every fixed
+\(0<\gamma<\source/16\). On the bipartite subclass it is NP-hard
+for every fixed \(0<\gamma<\source/142\).
+\end{theorem}
+
+\sketch{base}
+Split each directed vertex into a path with separate input and
+output ports. Complete the graph to a cubic graph along an added
+path between the sink and the source. Each extra link goes to a
+copy of a graph with a forbidden terminal. Using that link in a
+path cover leaves a missing incidence in the copy. This gives
+\[
+             p(D)-1\le q(G)\le p(D)
+\]
+for the normalized digraph \(D\) and its completion \(G\).
+If \(p(D)=1\), the added path closes a Hamiltonian cycle.
+The sizes after normalization give the two constants.
+
+\subsection*{Earlier path-cover reductions}
+Li et al.\ \cite[Lemma 4.3]{Li} state the one-path versus linear
+gap for general undirected graphs. Adding a universal vertex
+closes a spanning path, and removing that vertex from a cyclic
+order with \(j\) jumps leaves at most \(j+1\) paths. This simple
+construction loses the degree bound.
+
+Yamanaka et al.\ \cite[Appendix A, Theorem 9]{Yam} use four-vertex
+paths for a bipartite reduction on restricted degree pairs. Their
+proof increases the optimum number of selected edges by exactly
+\(3n\), preserving the number of paths. Goldreich
+\cite[proof of Theorem 4]{Gold} uses the three-vertex form in a
+testing reduction. Appendix~\ref{append} gives a direct exchange
+argument for arbitrary chain lengths at least three.
+The extra work in Appendix~\ref{completion} is to impose regularity
+and connectivity while losing at most one path in the projection.
+We use forbidden edges as studied by Brinkmann, Goedgebeur and
+McKay \cite{BGM}.
+
+\Needspace{16\baselineskip}
+\subsection*{How many vertices outside squares matter?}
+Lemma~\ref{switch} gives an upper bound even if the fractional
+cycles have several lengths. We can match its dependence on \(b\)
+with just one length in addition to four.
+
+\begin{theorem}[Exceptional vertices]\label{mixed}
+Let a connected simple cubic graph have a specified perfect matching
+and let \(b\) vertices lie on nonsquare cycles of its complement.
+One can find a cyclic ordering with at most \(b/2\) jumps in polynomial
+time. Fix \(k\ge3\), \(k\ne4\), and \(\delta\) as in Theorem~\ref{dich}.
+For \(b>0\) it is NP-hard to distinguish \(q=0\) from \(q\ge\delta b\).
+This holds even when the set of cycle lengths is exactly \(\{4,k\}\),
+the cycles are induced, the support is 3-connected and the indicated
+point is extreme. One may require \(b\le N^\epsilon\) for any fixed
+\(0<\epsilon<1\).
+\end{theorem}
+
+\sketch{mixed}
+Insert a chain of squares inside each of certain three-terminal
+blocks. The three spanning paths still exist and the equations
+fixing the fractional edges propagate along the chain. The number
+of jumps and the number \(b\) of exceptional vertices stay fixed as
+the chain grows. Thus the gap is additive in \(b\), and its ratio
+to the total order may tend to zero.
+
+\begin{corollary}
+Unless \(\mathrm{P}=\mathrm{NP}\) there is no polynomial algorithm on
+these mixed supports that guarantees \(o(b)\) jumps whenever
+the support is Hamiltonian, even for \(b\le N^\epsilon\) as above.
+\end{corollary}
+\begin{proof}
+Run the algorithm and count the jumps. On sufficiently large positive
+instances its output falls below the negative threshold. The remaining
+bounded source sizes can be decided directly.
+\end{proof}

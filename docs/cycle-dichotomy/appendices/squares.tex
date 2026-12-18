@@ -1,0 +1,40 @@
+\section{Switches and alternating perturbations}
+
+\begin{proof}[Proof of Lemma~\ref{switch}]\leavevmode\phantomsection\label{proof:switch}
+Keep all matching edges. At every square select either alternating
+matching and at other cycles select no fractional edges. The resulting
+components are paths with endpoints among the \(b\) exceptional vertices
+and cycles consisting of square vertices. Whenever the selected edges
+at a square belong to two different components, one of them a cycle,
+switch to the other alternating matching. This merges the cycle with
+the other component. If a cycle component is proper and no such switch
+is available, every square it meets lies entirely in it, and no matching
+edge leaves it. This contradicts connectivity of the support. For
+\(b=0\) the process leaves a Hamiltonian cycle. For \(b>0\) it leaves
+\(b/2\) paths, which can be joined cyclically with at most \(b/2\) jumps.
+Each switch reduces the number of components, and both the
+components and an available switch can be found by scanning the graph.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{matching}]\leavevmode\phantomsection\label{proof:matching}
+The degrees hold. A cut with at least four graph edges has weight at
+least two. A three-edge cut has an odd shore by cubicity, so at least
+one matching edge crosses and the weight is again at least two.
+All distances are at least one and the vector is supported on unit
+edges, proving optimality. A matching exists by Petersen's theorem
+for bridgeless cubic graphs and can be found in polynomial time by
+Edmonds' algorithm \cite{Pet,Ed}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{rank}]\leavevmode\phantomsection\label{proof:rank}
+A tight cut has at most four crossing fractional edges. A cycle
+crosses an even number of times, so at most two parameters occur.
+If two coefficients survive, both have absolute value two. The
+remaining equations are exactly the ones described. A mark or a
+negative sign product forces every variable in its component to
+zero. Otherwise propagating a nonzero value along paths is consistent.
+A sufficiently small perturbation in both directions respects all
+slack constraints, since there are finitely many. Conversely any
+nontrivial decomposition satisfies all tight constraints and yields
+a nonzero solution.
+\end{proof}

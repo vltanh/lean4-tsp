@@ -1,0 +1,76 @@
+\section{Metric consequences}\label{uniq}
+For every fixed \(k\ne4\) in Theorem~\ref{dich} and
+\(1<\rho<1+\source/(16\const_k)\) it is NP-hard to approximate TSP
+within \(\rho\) for either metric in \eqref{metric}, with the prescribed
+LP vertex supplied. Indeed take \(\delta>\rho-1\) within the theorem's
+range. Positive tours can attain the LP value \(N\), and every negative
+tour costs at least \((1+\delta)N\).
+
+\Needspace{10\baselineskip}
+\begin{corollary}[Sharp dependence on the cycle length]\label{scale}
+There is an absolute \(c>0\), for example \(c=1/140{,}000{,}000\),
+such that for every fixed \(k\ge3\) other than four, approximation
+within \(1+c/k\) on \(\hull_k\) is NP-hard for both \(d_{12}\) and \(d_G\).
+Polynomial algorithms achieve \(1+1/k\) and \(1+2/k\), respectively.
+\end{corollary}
+
+\sketch{scale}
+Join the \(N/k\) cycles by cutting one edge per cycle for \(d_{12}\)
+or by doubling the links of a spanning tree for \(d_G\).
+Theorem~\ref{dich} gives the other direction since \(\const_k\le6k\).
+The lower bound is for each fixed \(k\). Its excess tends to zero
+as \(k\) increases.
+
+\Needspace{16\baselineskip}
+\subsection*{A unique optimum with four possible edge lengths}
+A positive tour of value \(\LP\) is itself an optimal LP point. Hence
+a fractional vertex cannot be the unique optimum in the positive
+case under the original costs. The next assertion changes the
+positive threshold and preserves all strictly smaller hardness
+factors.
+
+\begin{theorem}\label{unique}
+For fixed \(k\ge3\), \(k\ne4\), and \(1<\rho<1+\source/(16\const_k)\),
+approximation within \(\rho\) remains NP-hard on \(\hull_k\) when
+the indicated vertex is the unique subtour optimum.
+The metric can be a shortest-path metric on the same cubic support
+with edge lengths in \(\{L,L+1,L+2,L+3\}\) for a fixed integer \(L>3\).
+\end{theorem}
+
+\sketch{unique}
+Start with a large common length \(L\). Charge one extra unit on
+each fractional edge and one more for each specified tight cut
+it crosses. Equality in the resulting LP lower bound forces the
+unit edges and all these cut equations. Disjointness limits the
+increase to three units per support edge.
+
+\subsection*{Sparse binary coordinates}
+Trevisan \cite{Trevisan} proved constant-factor hardness for
+high-dimensional geometric TSP. Here the supports give explicit
+binary vectors with few nonzero coordinates.
+Index coordinates by graph edges and represent each vertex by the
+indicator of its three incident edges. Every coordinate occurs twice.
+Two vectors have Hamming distance four along an edge and six elsewhere.
+Consequently Hamming TSP and Euclidean TSP on these vectors have
+optima, in units of their minimum distance, equal to
+\[
+ N+\tfrac12 q(G),\qquad
+ N+(\sqrt{3/2}-1)q(G),
+\]
+respectively. The same LP vertex is optimal, and the hardness excess
+in Theorem~\ref{dich} is multiplied by \(1/2\) and \(\sqrt{3/2}-1\),
+respectively. The dimension grows with \(N\). For triangles the points
+can be sparser still. A triangle expansion is the line graph of the
+one-subdivision of the original cubic graph. Represent the edges of
+that subdivision by their two endpoint coordinates. The Hamming
+distances are two and four, giving excess multipliers one and
+\(\sqrt{2}-1\) in the two metrics.
+
+\subsection*{Questions}
+Can we determine the leading constant in the \(1/k\) excess
+more precisely? What is the least \(C\) for which every connected
+cubic graph with \(b\) exceptional vertices has \(q\le Cb\)?
+Can the even-length result be realized on bipartite supports
+with the same extremality requirement? The bipartite case of
+Theorem~\ref{base} supplies a half-integral optimum without
+prescribing its cycle lengths or extremality.

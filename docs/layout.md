@@ -7,7 +7,8 @@ Import the proof library through [TSP.lean](../TSP.lean).
 | [TSP/](../TSP/) | Definitions of source and target instances, cost transfer, local graph arguments and polynomial certificates |
 | [TSP/Parity/](../TSP/Parity/) | Pairings, the star metric and path constructions, mixed block counts, labeling bounds, real interval estimates and density bounds |
 | [Palomar/](../Palomar/) | Challenge, Solution, Comparator configuration and formalization metadata |
-| [docs/paper/](paper/) | AMS manuscript, LaTeX source, figure PDFs and references |
+| [docs/paper/](paper/) | Parity paper, LaTeX source, figure PDFs and references |
+| [docs/cycle-dichotomy/](cycle-dichotomy/) | Cycle-length paper, linked proofs, figures and independent Python checks |
 | [docs/figures/](figures/) | Tree diagram and generator for the network and certificate figures |
 | [docs/results.md](results.md) | Correspondence between manuscript proofs and Lean declarations, with the scope of each result |
 | [docs/prior-work.md](prior-work.md) | Source promise, TSP reductions and related formalizations |

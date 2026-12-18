@@ -1,0 +1,42 @@
+\documentclass[border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,tikz}
+\definecolor{lake}{HTML}{00675F}
+\begin{document}
+
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+\foreach \offset/\xx/\yy/\ang/\dir in {0/0/0/90/1,6/4.2/1.65/180/1,12/4.2/-1.65/240/-1}{
+ \begin{scope}[shift={(\xx,\yy)}]
+ \foreach \i in {0,...,5}{
+   \pgfmathtruncatemacro{\p}{\offset+\i}
+   \coordinate (v\p) at ({\ang+\dir*60*\i}:1.15);
+   \node[fill=white,inner sep=0.3pt] at ({\ang+\dir*60*\i}:.83) {\(\p\)};
+ }
+ \foreach \i in {0,...,5}{
+   \pgfmathtruncatemacro{\p}{\offset+\i}
+   \pgfmathtruncatemacro{\q}{\offset+mod(\i+1,6)}
+   \draw[lake,line width=1pt] (v\p)--(v\q);
+ }
+ \end{scope}
+}
+\draw[black!75] (v0) .. controls (1.35,3.25) and (4.05,3.9) .. (v10);
+\draw[black!75] (v1) .. controls (-2.5,.2) and (-1.2,-2.45) .. (.96,-1.98) .. controls (1.6,-1.90) and (2.4,-1.65) .. (v13);
+\draw[black!75] (v4) to[out=-40,in=150] (v12);
+\draw[black!75] (v5) to[out=18,in=190] (v7);
+\draw[black!75] (v6)--(v15);
+\draw[black!75] (v9) .. controls (6.65,1.5) and (6.3,-3.12) .. (v17);
+\draw[black!75] (v8)--(v14);
+\foreach \p in {0,...,17}{\fill[lake] (v\p) circle(1.8pt);}
+\foreach \p/\t/\a in {11/a/205,16/b/-65,3/c/245,2/d/185}{
+ \draw[red!60!black,dashed,thick] (v\p)--++(\a:.45) node[fill=white,inner sep=1.1pt] {\(\t\)};
+}
+\begin{scope}[shift={(8.6,.15)},font=\small]
+\draw[thick] (0,0)node[above=2pt]{\(u\)}--(1.55,0)node[above=2pt]{\(v\)};
+\foreach \x/\y/\z/\t in {0/1/-1/a,0/-1/-1/b,1.55/1/2.55/c,1.55/-1/2.55/d}{
+ \draw[red!60!black,dashed,thick] (\x,0)--(\z,\y)node[above=1pt]{\(\t\)};
+}
+\fill (0,0) circle (2.2pt);\fill (1.55,0) circle (2.2pt);
+\end{scope}
+\end{tikzpicture}
+
+\end{document}

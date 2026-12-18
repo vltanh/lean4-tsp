@@ -1,0 +1,32 @@
+\documentclass[border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,tikz}
+\definecolor{lake}{HTML}{00675F}
+\definecolor{rust}{HTML}{963E20}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \draw[lake,dashed,fill=lake!6,rounded corners=4pt]
+    (-.38,-.37) rectangle (2,2.17);
+  \draw[rust,dashed,fill=rust!6,rounded corners=4pt]
+    (3.45,-.37) rectangle (5.83,2.17);
+  \foreach \u/\x in {3/0,4/1.62,5/3.83,6/5.45,7/7.1,8/8.75}
+    \coordinate (p\u) at (\x,1.8);
+  \foreach \u/\x in {9/0,10/1.62,11/2.72,12/3.83,13/5.45,14/8.75}
+    \coordinate (p\u) at (\x,0);
+  \draw[black!70,thick] (p3)--(p8) (p9)--(p14);
+  \draw[black!70,thick] (p8) .. controls +(0,1.28) and +(0,1.28) .. (p3)
+    (p14) .. controls +(0,-1.28) and +(0,-1.28) .. (p9);
+  \foreach \u/\v in {3/9,4/10,5/12,6/13}
+    \draw[line width=1.15pt] (p\u)--(p\v);
+  \foreach \u/\v/\t/\colorname in {3/4/x/lake,5/6/x/rust,9/10/y/lake,12/13/1-y/rust}
+    \draw[\colorname,line width=1.3pt] (p\u)--(p\v)
+       node[midway,fill=white,inner sep=2pt] {\(\t\)};
+  \foreach \u in {3,...,14} \fill (p\u) circle (1.65pt);
+  \foreach \u in {3,...,8} \node[below=2pt,fill=white,inner sep=1pt] at (p\u) {\(\u\)};
+  \foreach \u in {9,...,14} \node[above=2pt,fill=white,inner sep=1pt] at (p\u) {\(\u\)};
+  \node[lake] at (.81,.90) {\(x+y=1\)};
+  \node[rust] at (4.64,.90) {\(x=y\)};
+  \node at (-.86,1.8) {\(A\)};
+  \node at (-.86,0) {\(B\)};
+\end{tikzpicture}
+\end{document}
