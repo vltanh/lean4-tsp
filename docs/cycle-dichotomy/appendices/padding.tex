@@ -1,0 +1,53 @@
+\section{Inserting squares without changing the optimum}
+
+\begin{proof}[Proof of Theorem~\ref{mixed}]\leavevmode\phantomsection\label{proof:mixed}
+The algorithm follows by joining the paths of Lemma~\ref{switch}.
+For hardness start with the construction of
+Theorem~\ref{universal} on the cubic inputs of Theorem~\ref{base}.
+We can insert arbitrarily many squares inside a three-terminal
+replacement while leaving its three traversals available. Suppose
+there are two matching edges between adjacent pairs \((x,y)\) and
+\((u,v)\), with \(xu\) and \(yv\) matched. Replace these edges by a chain
+of \(p\) squares. More precisely, subdivide each matching edge \(2p\)
+times and join corresponding new vertices by rungs. Group successive
+columns of two vertices in pairs, making each pair of columns a
+fractional square. The connecting edges between squares and to the
+original pairs are matching edges. Each rung insertion preserves
+3-edge-connectivity of the augmented graph.
+
+A witnessing path using both original edges follows the two rails.
+One using only one edge follows a zigzag using every rung, returning
+to the same rail after \(2p\) columns. Thus a three-terminal block
+retains all three traversals provided each witness uses at least one
+of the two original edges. It is important to apply this operation
+\emph{inside} such a block. Additional traversals on other types of
+blocks could change the projection.
+
+For odd \(k\ge5\) use the two edges \((1,8),(2,9)\) of the pentagon
+construction. All three paths use \((1,8)\). For even \(k\) use
+\((0,7),(1,8)\) of \eqref{locking}. In the displayed order the
+witnesses use two, two and one of these edges. In either case
+the designated adjacent pairs survive all simultaneous extensions.
+Successive pair equations along the chain force every square to
+one half starting from the forced cycle at one end. In the even
+case use \(A\) as the starting cycle, already forced by the first two
+equations of \eqref{threeeq}. The chain replaces the third equation
+and forces \(P\) at the far end. All the new shores are disjoint.
+
+For \(k=3\) start with a triangle \(x,y,z\) and attach \(p\ge1\) squares
+in the same ladder arrangement starting from \(x,y\). Take \(z\) and
+the two last-column vertices as terminals. To connect the latter two,
+use both rails and traverse \(x,z,y\) between them. To start at \(z\),
+visit the other triangle vertices in a suitable order and zigzag
+to the desired end. With the hub added, the contracted graph is a
+chain of double edges closed by a single edge from the hub to the
+triangle. This verifies connectivity, and the triangle forces all
+square values.
+
+In each construction \(b=\const_k n\) stays fixed as \(p\) varies and \(q\) is unchanged by Lemma~\ref{local}.
+Choose a fixed integer \(h\ge 1/\epsilon\) and take \(p=b^h\).
+There is at least one chain, so \(N\ge b^h\) and \(b\le N^\epsilon\).
+The size is polynomial for fixed \(k,\epsilon\). A negative input
+has at least \(\const_k\delta n=\delta b\) jumps by
+Theorem~\ref{base}, and a positive one remains Hamiltonian.
+\end{proof}

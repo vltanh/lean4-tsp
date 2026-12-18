@@ -1,0 +1,75 @@
+\documentclass[reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,graphicx,needspace,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\hypersetup{pdftitle={A cycle-length dichotomy for Hamiltonicity of half-integral subtour supports},
+  pdfauthor={The-Anh Vu-Le}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+
+\newcommand{\sketch}[1]{\par\smallskip\noindent
+  \textit{Proof sketch} (\hyperref[proof:#1]{details on p.~\pageref*{proof:#1}}).\enspace\ignorespaces}
+\newcommand{\consequence}[1]{\par\smallskip\noindent\textit{#1.}\enspace\ignorespaces}
+\newcommand{\taghead}[1]{\consequence{#1}}
+\newcommand{\OPT}{\operatorname{OPT}}
+\newcommand{\LP}{\operatorname{LP}}
+\newcommand{\cd}{\partial}
+\newcommand{\source}{\alpha_*}
+\newcommand{\hull}{\mathcal{H}}
+\newcommand{\const}{\lambda}
+
+\title[Cycle length and Hamiltonicity in TSP]{A cycle-length dichotomy for Hamiltonicity\\
+of half-integral subtour supports}
+\author{The-Anh Vu-Le}
+\subjclass[2020]{Primary 68Q17, 05C45. Secondary 68W25, 90C27}
+\keywords{Traveling salesman problem, Hamiltonian cycle, subtour relaxation,
+half-integrality, path cover, approximation hardness}
+
+\begin{document}
+\begin{abstract}
+A perfect matching in a cubic graph leaves a union of cycles.
+If each has length four, Boyd and Seb\H{o} showed how to find a
+Hamiltonian cycle. What changes at other lengths?
+For every fixed \(k\ge3\) except four we replace any simple
+3-connected cubic graph by one whose remaining cycles are induced
+\(k\)-cycles. We preserve exactly the minimum number of nonedges
+in a cyclic order. The output stays simple and 3-connected, and
+giving the matching weight one and the cycles weight one half
+defines a vertex of the subtour polytope.
+It is NP-hard to distinguish Hamiltonian supports from those
+requiring a linear number of nonedges. For graphic and \((1,2)\)-TSP
+the approximation excess has order \(1/k\) unless \(\mathrm P=\mathrm{NP}\).
+With squares allowed as well, the gap remains linear in the number
+of vertices outside squares even when their proportion tends to zero.
+\end{abstract}
+\maketitle
+
+\input{sections/introduction}
+\input{sections/squares}
+\input{sections/transfer}
+\input{sections/hardness}
+\input{sections/metrics}
+
+\clearpage
+\appendix
+\input{appendices/squares}
+\input{appendices/replacements}
+\input{appendices/blocks}
+\input{appendices/padding}
+\input{appendices/splitting}
+\input{appendices/completion}
+\input{appendices/hardness}
+\input{appendices/metrics}
+\clearpage
+\input{references}
+\end{document}

@@ -1,0 +1,194 @@
+\Needspace{10\baselineskip}
+\section{Blocks for uniform cycle lengths}\label{uniform}
+We distinguish the matching in the output from the perfect matching
+used to group old vertices into pairs. In the blocks, solid cycle
+edges or paths that will form cycles are called fractional. All
+other edges are matching edges. All labels start at zero.
+
+\subsection*{Lengthening several paths at once}
+In each of two or three disjoint marked paths (or cycles), subdivide
+one designated edge by two new vertices \(u_i,v_i\) in order. Add the
+matching edges \(v_i u_{i+1}\) with indices taken cyclically. Call this
+operation a simultaneous extension. It is a sequence of rung insertions
+from Section~\ref{connect}, one per added matching edge. Indeed the
+two insertions on any designated edge can be made in either order by
+choosing the appropriate remaining subedge. Any spanning path that
+used all designated edges still spans after following the longer paths.
+Mark a subedge on each for the next extension. Lengths grow by two,
+every new matching edge runs between different paths, and a pair
+equation on any undivided edge pair still holds.
+
+\subsection*{Odd lengths}
+For \(k=3\) use one triangle per vertex. Each pair of terminals
+is joined through the third vertex, and the augmented graph is \(K_4\). For \(k=5\) use a three-terminal
+block with pentagons \(0,\ldots,4\), \(5,\ldots,9\) and \(10,\ldots,14\) in
+cyclic order, terminals \(0,5,10\) and matching edges
+\[
+ (1,8),\ (2,9),\ (6,13),\ (7,14),\ (11,3),\ (12,4).
+\]
+In the augmented graph, contracting the pentagons gives a doubled
+triangle with a hub adjacent to all three vertices. Thus the
+connectivity conditions hold. Spanning paths in terminal-pair order
+\((0,5),(0,10),(5,10)\) are
+\[
+\begin{array}{l}
+ 0,1,8,7,6,13,14,10,11,12,4,3,2,9,5,\\
+ 0,1,8,7,14,13,6,5,9,2,3,4,12,11,10,\\
+ 5,9,2,3,11,12,4,0,1,8,7,6,13,14,10 .
+\end{array}
+\]
+All three use \((0,1),(7,8),(11,12)\). Apply \((k-5)/2\) simultaneous
+extensions at these edges. The result has \(3k\) vertices, three
+induced \(k\)-cycles and all three required paths. Extremality follows
+from oddness.
+
+\subsection*{The four-terminal graphs for even lengths}
+The even case requires a different replacement. A three-terminal
+cubic block has odd order by the degree sum. It cannot be partitioned
+into even cycles entirely internal to the block. Instead group old
+vertices in pairs along a perfect matching. First implement the required
+traversals, and then enforce the LP equations without changing them.
+
+Let \(R\) consist of three hexagons \(A=(0,\ldots,5)\),
+\(B=(6,\ldots,11)\) and \(C=(12,\ldots,17)\) and the following seven
+matching edges, in the listed order.
+\begin{equation}\label{seven}
+ (15,6),\ (5,7),\ (10,0),\ (12,4),\
+ (9,17),\ (14,8),\ (1,13).
+\end{equation}
+The four terminals \((a,b,c,d)\) are \((11,16,3,2)\).
+
+Define \(R^+\) by modifying \(R\) at the three ordered pairs
+\[
+                  (2,3),\quad(11,6),\quad(12,13).
+\]
+For a pair \((i,j)\) put a new square \((s,s+1,s+2,s+3)\), with
+\(s=18,22,26\) respectively. Join \(i\) to \(s\) and \(j\) to \(s+1\) by
+matching edges. Move the former matching incidences of \(i,j\) to
+\(s+3,s+2\) respectively, including any terminal incidences. Leave all
+old fractional edges in place. The new terminals are \((25,16,20,21)\).
+
+\begin{lemma}\label{profiles}
+Both \(R\) and \(R^+\) satisfy the four-terminal rules of
+Section~\ref{blocks} and the connectivity conditions of
+Section~\ref{connect}.
+\end{lemma}
+\begin{proof}
+Contract the three hexagons in the augmented graph of \(R\).
+There are two edges from \(A\) to \(B\), three from \(B\) to \(C\)
+and two from \(C\) to \(A\). The hub has two edges to \(A\) and
+one to each of \(B,C\).
+Section~\ref{connect} applies. Removing the hub leaves a bridgeless
+graph. Passing to augmented \(R^+\) amounts to adding two successive
+rungs along each of the three prescribed pairs of matching edges.
+For bridgelessness after removing the hub, contract the six cycles.
+Writing \(X,Y,Z\) for the added squares, the resulting edges are
+\(AB,AZ,AX,BY,BC,CZ\) each twice, and \(CY\) once. The single \(CY\)
+lies on \(CBY\), so every link lies on a cycle.
+
+The following table counts spanning traversals. A two-letter column
+specifies the ends of a single path, and two pairs specify a cover by
+two paths. Orientations are counted once.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+ & \(ab\)&\(ac\)&\(ad\)&\(bc\)&\(bd\)&\(cd\)&\(ab|cd\)&\(ac|bd\)&\(ad|bc\)\\
+\midrule
+\(R\)    &0&3&1&1&3&0&15&0&0\\
+\(R^+\)  &0&7&7&3&7&0&15&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here are explicit instructions for reproducing the finite calculation.
+Fix the set of used terminals. Select any subset of the internal
+matching edges. On each cycle mark vertices incident to a selected
+edge or used terminal. An unmarked vertex needs both cycle edges and
+a marked vertex needs just one. Thus the omitted cycle edges form a
+perfect matching of the marked vertices along the cycle. Reject an
+empty marked set, which leaves a closed cycle. For a proper nonempty
+set there is one choice if all marked runs have even length, and none
+otherwise. For a fully marked cycle there are two alternating choices.
+For each product of the choices, trace the paths from the used
+terminals, reject any remaining cycle, and record the pairing.
+Before the last rejection the totals for \(ab,ac,ad,bc,bd,cd,abcd\)
+are respectively
+\[
+           (9,5,2,2,5,4,19),\qquad (104,12,10,4,11,54,252).
+\]
+Each cover has a unique selected subset and local choices. The
+\href{https://github.com/vltanh/lean4-tsp}{companion programs} reproduce the count both this way and by directly
+enumerating simple paths in the vertex graph.
+\end{proof}
+
+\subsection*{Enforcing the half values}
+Take a three-terminal block on the path \(P=(0,1,2)\) and two hexagons
+\(A=(3,\ldots,8)\), \(B=(9,\ldots,14)\). Its matching edges are
+\begin{equation}\label{locking}
+ (3,9),\ (4,10),\ (5,12),\ (6,13),\
+ (0,7),\ (1,8),\ (2,11).
+\end{equation}
+Terminals \(0,2\) continue a fractional cycle through \(P\) and terminal
+\(14\) carries the matching incidence. Joining a hub makes a square
+with \(P\). Contracting it and the two hexagons gives three vertices
+with pairwise edge multiplicities \(2,2,4\), so the connectivity
+conditions hold. Spanning paths in order \((0,2),(0,14),(2,14)\) are
+\[
+\begin{array}{l}
+ 0,7,6,5,4,10,11,12,13,14,9,3,8,1,2,\\
+ 0,7,6,13,12,5,4,10,11,2,1,8,3,9,14,\\
+ 2,1,0,7,8,3,4,5,6,13,12,11,10,9,14 .
+\end{array}
+\]
+All use \((1,2),(4,5),(10,11)\).
+
+There are three disjoint four-vertex shores from \eqref{pair}.
+Figure~\ref{fig:cuts} shows the first two. The equations are
+\begin{equation}\label{threeeq}
+ y_{3,4}+y_{9,10}=1,\qquad
+ y_{5,6}+y_{12,13}=1,\qquad
+ y_{0,1}+y_{7,8}=1 .
+\end{equation}
+On \(A\) the edges \((3,4),(5,6),(7,8)\) have equal values. On \(B\) the
+values at \((9,10)\) and \((12,13)\) sum to one. The first two equations
+force both hexagons to be half-valued, and the last forces \(P\) and its
+entire ambient cycle to be half-valued.
+
+\begin{proof}[Proof of Theorem~\ref{universal}]\leavevmode\phantomsection\label{proof:universal}
+For odd \(k\) use the odd blocks already given. For even \(k\) take a
+perfect matching of the input. First replace its pairs by \(R\) or
+\(R^+\), as specified next. These operations preserve \(q\) by
+Lemma~\ref{local}. At this intermediate step links between blocks
+are matching edges of the new support.
+
+\taghead{Hexagons}
+Use \(R^+\). In each of its three squares replace \(s+2\) by the block of
+\eqref{locking}, routing the square through \(P\). Each square becomes
+a hexagon. The two additional cycles are already hexagons. The
+equations \eqref{threeeq} force all three of these cycles. The additional
+pair equation \(y_{i,j}+y_{s,s+1}=1\) then forces the original hexagon
+at the other end of the two matching edges. The four shores for each
+replacement are disjoint, and so are the three groups of shores.
+The order per old matched pair is \(30+3\cdot14=72\).
+
+\taghead{Even lengths at least eight}
+Use \(R\). In each of its three hexagons replace one vertex by an
+enlarged copy of \eqref{locking}. First extend \(A,B\) simultaneously
+at \((4,5),(10,11)\), growing them to length eight. Then perform
+\((k-8)/2\) simultaneous extensions on \(P,A,B\) at the marked edges
+or their descendants. The resulting lengths are \(k-5,k,k\).
+Substituting \(P\) for one vertex of a hexagon therefore yields length
+\(k\). The three witnessing paths still span, and no edge in
+\eqref{threeeq} was subdivided. The order is \(9k\) per old matched
+pair, since there are nine cycles.
+
+In every case the new matching joins different cycles. The construction
+is simple and 3-connected by Section~\ref{connect}. All vertex
+substitutions preserve \(q\) by Lemma~\ref{local}. The preceding
+equations force the indicated LP vertex, and Lemma~\ref{matching}
+gives feasibility and optimality. A perfect matching can be found
+in polynomial time \cite{Pet,Ed}. The two four-terminal graphs
+have constant size, so we may store a witness for each required
+traversal. An extension updates the three paths by subdivision.
+There are \(O(kn)\) vertices, and each step, including projection,
+takes polynomial time in this size.
+\end{proof}

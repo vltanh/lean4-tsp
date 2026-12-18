@@ -1,6 +1,17 @@
-# A parity framework for approximation hardness in TSP, in Lean 4
+# Traveling salesman problems
 
-[![Lean Action CI](https://github.com/vltanh/lean4-tsp-approximation-hardness/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/vltanh/lean4-tsp-approximation-hardness/actions/workflows/lean.yml?query=branch%3Amain)
+[![Lean Action CI](https://github.com/vltanh/lean4-tsp/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/vltanh/lean4-tsp/actions/workflows/lean.yml?query=branch%3Amain)
+
+## Papers
+
+| Paper | Question | Materials |
+| --- | --- | --- |
+| [A parity framework for approximation hardness in TSP](docs/paper/main.pdf) | How cheaply can a reduction enforce consistent variable assignments? | [Source](docs/paper/) · [Lean results](docs/results.md) |
+| [A cycle-length dichotomy for Hamiltonicity of half-integral subtour supports](docs/cycle-dichotomy/main.pdf) | Which common lengths of the fractional cycles guarantee a Hamiltonian tour? | [Source](docs/cycle-dichotomy/) · [Finite checks](docs/cycle-dichotomy/checks/) |
+
+The second paper gives an exact reduction for every fixed cycle length other than four. It includes mathematical proofs and Python checks. The Lean development and verification instructions below cover the parity paper.
+
+## A parity framework for approximation hardness in TSP
 
 How much does a tour have to pay when occurrences of a Boolean variable disagree? The reduction from regular ternary XOR to metric TSP represents each variable by a graph. Its density $a$ is the number of vertices per occurrence. The limiting factor is
 
@@ -104,7 +115,7 @@ lake env lake comparator --config=Palomar/comparator.json
 ```text
 TSP/      parity pairings, metric reductions, polynomial bounds and cost transfer
 Palomar/  Challenge, Solution, Comparator configuration and metadata
-docs/     manuscript, figures, result map, prior work and verification guide
+docs/     both papers, figures, finite checks, result map and verification guide
 scripts/  axiom audit, proof citation checks and integer calculations
 ```
 

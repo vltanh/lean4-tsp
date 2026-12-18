@@ -1,0 +1,36 @@
+\documentclass[border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,tikz}
+\definecolor{lake}{HTML}{00675F}
+\begin{document}
+
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+\foreach \i in {0,...,13}{
+ \coordinate (p\i) at ({90-360*\i/14}:1.62);
+}
+\foreach \i/\j in {1/6,2/10,3/12,4/9,5/11,8/13}
+  \draw[black!52,line width=.65pt] (p\i)--(p\j);
+\draw[lake,very thick] (p0)--(p1)--(p2)--(p3)--(p4)--(p5)--(p6)--(p7)--(p8)--(p9)--(p10)--(p11)--(p12)--(p13)--cycle;
+\draw[red!65!black,line width=1pt,dashed] (p0)--(p7);
+\foreach \i in {0,...,13}{
+ \fill[lake] (p\i) circle(1.8pt);
+ \node at ({90-360*\i/14}:1.9) {\(\i\)};
+}
+\begin{scope}[shift={(4.95,0)}]
+\foreach \i in {1,...,13}{
+ \coordinate (r\i) at ({90-360*\i/14}:1.62);
+}
+\foreach \i/\j in {1/6,2/10,3/12,4/9,5/11,8/13}
+  \draw[black!52,line width=.65pt] (r\i)--(r\j);
+\draw[lake,very thick] (r1)--(r2)--(r3)--(r4)--(r5)--(r6)--(r7)--(r8)--(r9)--(r10)--(r11)--(r12)--(r13);
+\foreach \i in {1,...,13}{\fill[lake] (r\i) circle(1.8pt);}
+\draw[lake,very thick] (r1)--++(.96,.48) node[right,black] {path};
+\draw[lake,very thick] (r13)--++(-.96,.48) node[left,black] {path};
+\draw[red!65!black,line width=1pt,dashed] (r7)--++(0,-.40) node[right,black] {matching};
+\node[above] at (r1) {\(1\)};
+\node[above] at (r13) {\(13\)};
+\node[below left] at (r7) {\(7\)};
+\end{scope}
+\end{tikzpicture}
+
+\end{document}

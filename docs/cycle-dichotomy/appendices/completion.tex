@@ -1,0 +1,218 @@
+\section{Cubic completion with controlled path count}\label{completion}
+In this appendix and the next, \(k=3,4\) is the size of a chain
+in the split graph. It is independent of the prescribed length in
+Theorem~\ref{universal}.
+
+We work with a digraph of indegree and outdegree at most two having a
+unique source \(s\) and a unique sink \(t\ne s\). Assume every vertex is
+reachable from \(s\) and can reach \(t\). We first give the construction
+without any regularity assumption beyond those just stated.
+
+\subsection*{A cubic skeleton}
+Take \(B=B_k(D)\) for \(k=3\) or \(4\), and put \(A=I_s\), \(Z=O_t\). Both
+have degree one. In \(H=B+AZ\) all degrees are two or three. Orient the
+chains from input to output, the external edges according to \(D\), and
+the new edge from \(Z\) to \(A\). The reachability assumptions make this
+orientation strongly connected. Thus \(H\) is connected and bridgeless.
+
+Let \(W\) consist of the degree-two vertices of \(H\), including \(A,Z\),
+and set \(d=|W|\). Subdivide \(AZ\) into the path
+\[
+             A,b_1,b_2,\ldots,b_d,Z .
+\]
+Add a matching from the new vertices onto \(W\), with the following
+prescribed edges.
+\begin{itemize}
+\item For \(k=3\) use \(b_1Z\) and \(b_d A\), completing the matching arbitrarily.
+\item For \(k=4\) use \(b_2 Z\) and \(b_{d-1}A\). Color all inputs left and
+all outputs right, alternating on the chains and the new path. The
+two color classes of \(H\) are equal, and their sums of degrees agree.
+Hence they contain equally many members of \(W\). In particular \(d\) is
+even, \(b_1\) is right, and the matching can be completed across colors.
+\end{itemize}
+Here \(d\ge(k-2)n+2\), so the prescribed pairs are distinct and avoid
+the path edges. Write \(K\) for the resulting simple cubic graph.
+
+\begin{lemma}\label{skel}
+The graph \(K\) is 3-edge-connected.
+\end{lemma}
+\begin{proof}
+Suppose a nontrivial cut has size at most two. Before the matching
+was added the graph was a subdivision of the bridgeless graph \(H\).
+Thus no matching edge crosses. If \(A,Z\) are on opposite sides then
+the two prescribed matches force at least three side changes on the
+new path, in the order \(A\), a mate of \(Z\), a mate of \(A\), \(Z\).
+If \(A,Z\) are on the same side and some \(b_i\) is opposite, the new path
+contributes two crossings. The mate of \(b_i\) is opposite as well, so
+the connected graph \(B\) contributes at least one more.
+
+It follows that all new vertices and all of \(W\) are on the same side.
+Each remaining vertex has a neighbor in \(W\) along its own chain. If
+at least three vertices are opposite we have three cut edges. A set
+of one or two vertices has boundary at least three in a simple cubic
+graph. Both possibilities contradict the assumed cut size.
+\end{proof}
+
+\subsection*{Forbidding a matching edge}
+We use a cubic graph \(J\) with a vertex \(0\) and neighbors \(a,b,f\).
+The graph \(F=J-0\) must have a spanning path between \(a\) and \(b\) and
+none between \(f\) and either of the other terminals. We call \(f\) the
+forbidden terminal. The following data make the finite part of the
+proof reproducible independently of any graph catalogue.
+
+\begin{lemma}\label{poles}
+There is such a simple 3-edge-connected cubic host \(J\) of order \(14\),
+and a bipartite one of order \(70\).
+\end{lemma}
+\begin{proof}
+Start with the cyclic order \(0,1,\ldots,m-1\) and add a matching.
+For \(m=14\) its pairs are
+\[
+ (0,7),\ (1,6),\ (2,10),\ (3,12),\ (4,9),\ (5,11),\ (8,13).
+\]
+For \(m=70\) the successive mates of \(0,2,\ldots,68\) are
+\[
+\begin{gathered}
+35,9,13,53,15,5,7,1,3,23,25,37,39,11,49,51,27,29,\\
+41,43,19,21,59,31,33,45,47,67,69,63,65,55,17,57,61.
+\end{gathered}
+\]
+In both cases let \(a=1\), \(b=m-1\) and \(f\) be the mate of \(0\).
+See Figure~\ref{fig:host} for the smaller graph. No matched pair is consecutive. The second matching joins opposite
+parities. A cut of size two would have to cut the cycle twice and
+avoid the matching. It suffices to test intervals \([i,j]\) with
+\(1\le i\le j<m\) for closure under the mate map.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.91\linewidth]{host.pdf}
+\caption{The host of order 14 and its use at a subdivision vertex.
+The outer path visits every vertex of the inserted graph. No
+spanning traversal uses the dashed edge.}\label{fig:host}
+\end{figure}
+
+For \(m=14\) we give a hand argument as well. Every matching chord
+has cyclic distance at least five. The smaller shore of a two-edge cut
+would be a matching-closed interval of even order at most six, whose
+middle vertex has no possible mate. The outer cycle witnesses the
+required spanning path after deletion of \(0\).
+
+Suppose a Hamiltonian cycle uses \(0\)--\(7\). Its complement is a perfect
+matching \(P\). The automorphism
+\((1\ 13)(6\ 8)(2\ 12)(5\ 9)(10\ 11)\) fixes \(0,7\), so we may assume
+\(0\)--\(1\in P\). If \(7\)--\(8\in P\), the remaining pairs are forced in
+order as \(6\)--\(5\), \(13\)--\(12\), \(11\)--\(10\), \(2\)--\(3\), \(4\)--\(9\).
+The cycle through \(0\) then runs
+\(0,7,6,1,2,10,9,8,13,0\), missing vertices.
+
+Otherwise \(7\)--\(6\in P\). Now \(8\)--\(13\) must lie in \(P\) to avoid the
+four-cycle \(0,7,8,13,0\) in its complement. If \(2\) is paired with \(3\),
+then \(12\) must pair with \(11\), \(5\) with \(4\) and \(9\) with \(10\). If \(2\)
+is paired with \(10\), then \(9\) must pair with \(4\), \(5\) with \(11\) and
+\(3\) with \(12\). The component of \(0\) in the complement is respectively
+\[
+ (0,7,8,9,4,3,12,13,0)\qquad\text{or}\qquad
+ (0,7,8,9,10,11,12,13,0).
+\]
+Neither cycle spans the graph, proving that \(0\)--\(7\) is forbidden.
+
+The following computation verifies both hosts, including the larger
+bipartite example. For
+\(u,v\in S\subseteq V(F)\) let \(T(S,u,v)\) count spanning paths in
+\(F[S]\) starting at \(u\) and ending at \(v\). Use
+\[
+ T(S,u,u)=\boldsymbol{1}_{|S|=1},\qquad
+ T(S,u,v)=\sum_{w\in N_F(u)\cap S}T(S\setminus\{u\},w,v)
+ \quad (u\ne v).
+\]
+These are disjoint cases by the first step. With \(S=V(F)\) the results
+are as follows.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\(m\) & Intervals tested & Closed & \(T(S,a,b)\) & \(T(S,a,f)\) & \(T(S,b,f)\)\\
+\midrule
+14&91&0&6&0&0\\
+70&2415&0&2560&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The supplied script \texttt{verify\_base.py} evaluates the recurrence. If a
+neighbor \(w\ne v\) of \(u\) has fewer than two neighbors in \(S\setminus
+\{u\}\), the next vertex must be \(w\), since otherwise \(w\) cannot be
+internal to the remaining path. Two different forced choices give
+zero. This pruning uses no probabilistic test.
+\end{proof}
+
+\begin{lemma}\label{splice}
+Replacing a vertex of a simple 3-edge-connected cubic graph by \(J-0\),
+attaching its three former neighbors bijectively to the terminals,
+preserves simplicity, cubicity and 3-edge-connectivity.
+\end{lemma}
+\begin{proof}
+Only connectivity needs proof. A cut not splitting the inserted graph
+projects to an old cut. If it splits the inserted graph, one of the
+two parts inside contains at most one terminal. Its cut in \(J\) shows
+that at least two internal edges cross. A cut of size at most two would
+therefore have no crossing attachment or outside edge. The old graph
+minus the replaced vertex is connected, since each component would
+need at least three edges to that vertex. So all outside vertices and
+all terminals are on the same side. The other side then has boundary
+at most two in \(J\), a contradiction.
+\end{proof}
+
+In a simple cubic graph, 3-edge-connectivity implies 3-connectivity.
+There is no cut vertex by the preceding component count. Deleting two
+vertices \(x,y\) could leave multiple components only if there are exactly
+two, each with boundary three, and \(x,y\) are nonadjacent. Each component
+must meet both \(x\) and \(y\). Adjoining \(x\) to the component seeing it
+twice would give a cut of size two.
+
+Replace every \(b_i\) in \(K\) as in Lemma~\ref{splice}, using the two
+ordinary terminals on the subdivided path and the forbidden terminal
+on the matching link. Use \(m=14\) for \(k=3\) and \(m=70\) for \(k=4\).
+The resulting graph \(G\) is simple, cubic and 3-connected, with
+\begin{equation}\label{size}
+ N=kn+(m-1)d.
+\end{equation}
+For \(k=4\) all terminals of a copy have the same color, which we take
+to be the old color of \(b_i\). This gives a bipartition of \(G\).
+
+\Needspace{10\baselineskip}
+\begin{proposition}\label{transfer}
+For this construction,
+\[
+ p(D)-1\le q(G)\le p(D),\qquad
+ q(G)=0\ \Longleftrightarrow\ p(D)=1.
+\]
+A cyclic order with \(q\) jumps yields a directed cover with at most
+\(q+1\) paths in polynomial time.
+\end{proposition}
+\begin{proof}
+An optimal directed cover expands on \(B\). The spanning paths in the
+copies of \(F\) concatenate to a path from \(A\) to \(Z\) outside the
+interior of \(B\). For a directed Hamiltonian path this closes a cycle.
+Otherwise attach the new path at \(A\) only, leaving a cover with \(p(D)\)
+paths. Joining its paths cyclically takes at most \(p(D)\) jumps.
+
+Conversely, delete the \(q\) jumps of a cyclic order. When \(q>0\) this
+leaves a spanning linear forest. For \(q=0\) retain the Hamiltonian cycle.
+Write \(d'(v)\) for selected degree. The total deficit
+\(\sum_v(2-d'(v))\) equals \(2q\). In a copy of \(F\) containing no deficit,
+the number of selected edges leaving the copy is even. It cannot be
+zero since there is no cycle wholly inside the copy. Hence exactly two
+leave, and the restriction to the copy is one spanning path. By
+Lemma~\ref{poles} its matching link is unused.
+
+Let \(D_B\) and \(D_F\) be the total deficits on \(B\) and on all copies,
+respectively. Each selected matching link belongs to a distinct copy
+with deficit at least one. Restricting to \(B\) thus leaves total deficit
+at most
+\[
+               D_B+D_F+2=2q+2,
+\]
+where the two additional incidences are at \(A,Z\). This restriction
+is a linear forest even for \(q=0\), since \(B\) is proper and the original
+cycle was spanning. Each path contributes two units, including a
+singleton. Apply Lemma~\ref{exact} to its at most \(q+1\) paths.
+\end{proof}

@@ -1,0 +1,152 @@
+\section{Introduction}
+The subtour relaxation of the traveling salesman problem (TSP)
+assigns weights to edges. Each city has weighted degree two and
+each nontrivial cut has weight at least two. When can a tour
+attain the resulting lower bound?
+
+Consider a simple cubic graph \(G\) on \(N\) vertices with a
+perfect matching \(M\). Give each matching edge weight one, each
+edge of \(F=E(G)\setminus M\) weight one half, and each nonedge
+weight zero. The degree equations hold. The edges of \(F\) form
+disjoint cycles covering the vertices. Suppose all these cycles
+have the same length \(k\).
+
+At \(k=4\) we can always find a Hamiltonian cycle in a connected
+support. Keep the matching and choose alternate edges of each
+square. Whenever two components meet the same square, switch
+the choice there to join them \cite{BS}. At \(k=5\) the Petersen
+graph already gives a counterexample. Its outer pentagon and
+inner star are both induced 5-cycles.
+
+Does the change from four to five persist at every larger length?
+How many nonedges can we be forced to use?
+
+\subsection*{Counting jumps}
+A \emph{jump} in a cyclic order is a step between nonadjacent
+vertices, including the return step. Write \(q(G)\) for the minimum
+number of jumps. Give edges length one and nonedges length two to
+obtain the metric \(d_{12}\). Write \(d_G\) for shortest-path distance
+in the unweighted graph. Then
+\begin{equation}\label{metric}
+   \OPT(d_{12})=N+q(G)\le\OPT(d_G).
+\end{equation}
+Both optima equal \(N\) precisely when \(G\) is Hamiltonian.
+For a 3-connected cubic graph the displayed weights give an optimal
+subtour solution of value \(N\) in either metric (Lemma~\ref{matching}).
+We require more of the solution. It must be a vertex of the polytope.
+
+\subsection*{Contributions}
+Write \(\hull_k\) for the pairs \((G,M)\) above in which
+\(G\) is 3-vertex-connected, the cycles of \(F\) are induced
+\(k\)-cycles in \(G\), and the indicated point is extreme. Write \(\const_k\) for the
+number of output vertices per input vertex in the following table.
+
+\smallskip
+\noindent
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Length & Replaced unit & Cycles per unit & \(\const_k\)\\
+\midrule
+\(3\) & Vertex & 1 & \(3\)\\
+Odd \(k\ge5\) & Vertex & 3 & \(3k\)\\
+\(6\) & Matched pair & 12 & \(36\)\\
+Even \(k\ge8\) & Matched pair & 9 & \(9k/2\)\\
+\bottomrule
+\end{tabular*}
+\smallskip
+
+\begin{theorem}[Exact transfer]\label{universal}
+Let \(G\) be a simple 3-connected cubic graph of order \(n\).
+For each \(k\ge3\), \(k\ne4\), we can construct
+\((H,M_H)\in\hull_k\) in time polynomial in \(kn\) with
+\[
+          |V(H)|=\const_k n,\qquad q(H)=q(G).
+\]
+Cyclic orders transfer in either direction in polynomial time
+without increasing the number of jumps. For even \(k\), the degree
+and box constraints together with tight cuts on pairwise disjoint
+sets of four vertices suffice to certify extremality.
+\end{theorem}
+
+\sketch{universal}
+Replace a vertex by a graph admitting all three ways of passing
+through it. This works for odd lengths. For even lengths such a
+replacement has the wrong parity. We replace both ends of a
+matching edge together and prescribe how one or two paths may
+traverse the replacement. We then force the half values by tight
+cuts. Section~\ref{sec:transfer} explains how to keep the jump
+count even when an order visits a replacement in many pieces.
+
+\begin{theorem}[Cycle-length dichotomy]\label{dich}
+On \(\hull_4\) a Hamiltonian cycle containing \(M\) can be found in
+polynomial time. For every other fixed \(k\ge3\) it is NP-hard on
+\(\hull_k\) to distinguish
+\[
+        q(G)=0 \qquad\text{from}\qquad q(G)\ge\delta N
+\]
+for every fixed \(0<\delta<\source/(16\const_k)\), where
+\(\source=1/1{,}396{,}640\). In both metrics the input may include
+the indicated optimal LP vertex.
+\end{theorem}
+
+\sketch{dich}
+A directed path-cover gap gives a gap on simple 3-connected cubic
+graphs (Theorem~\ref{base}). Theorem~\ref{universal} multiplies the
+order by \(\const_k\) and leaves the number of jumps unchanged.
+This accounts for the entire loss in the gap when we prescribe \(k\).
+
+What if most cycles are squares? With \(b\) vertices outside the
+squares we can find an order with at most \(b/2\) jumps. A gap
+linear in \(b\) remains hard even for \(b\le N^\epsilon\) with any
+fixed \(0<\epsilon<1\) (Theorem~\ref{mixed}). For uniform lengths
+the approximation excess for both metrics has order \(1/k\)
+unless \(\mathrm P=\mathrm{NP}\) (Corollary~\ref{scale}).
+
+\subsection*{Prior work}
+Chv\'atal \cite{Chv} proved that deciding whether a tour attains the
+subtour optimum is NP-complete. His reduction starts with cubic
+3-edge-connected graphs \cite[p.~536]{Survey}. Rardin, Tovey and
+Pilcher \cite[Corollary 6.1]{RTP} call such equality
+\emph{subtour exposure}. Already on the cubic source, assigning
+\(2/3\) to each edge gives the LP value \(N\). Our question is how
+the complexity changes when the fractional cycles of a specified
+optimal vertex all have a prescribed length.
+
+Boyd and Carr \cite{BC} studied special half-integer vertices,
+including half-triangles. Boyd and Seb\H{o} \cite[Lemma 2]{BS}
+proved the square result using Kotzig's compatible Euler tours.
+Haddadan and Newman \cite[Theorem 6.1]{HN} give bounds on convex
+combinations of tours for square cycles. Klein and Taziki \cite{KT}
+give a randomized \(1.49776\)-approximation for half-integral TSP.
+In the cycle-cut instances of Jin, Klein and Williamson \cite{JKW},
+the cycles describe the structure of tight cuts. Here \(k\) counts
+the edges of a fractional cycle.
+
+Akiyama, Nishizeki and Saito \cite{ANS} proved NP-completeness of
+Hamiltonicity for 3-connected cubic bipartite graphs. Munaro
+\cite[Corollary 29]{Mun} proved that the line graph of the
+one-subdivision of a subcubic graph preserves Hamiltonicity.
+On cubic inputs this replaces each vertex by a triangle. Together
+with the elementary connectivity and degree arguments below, these
+results already give decision hardness at \(k=3\).
+
+Goedgebeur, Renders and Van Overberghe \cite[Proposition 8]{GRV}
+determined the orders admitting non-Hamiltonian graphs consisting
+of two chordless cycles joined by a perfect matching. Every such
+graph has \(q\le1\). Choose one matching edge and delete an incident
+cycle edge at each end. The two resulting paths join across the
+chosen edge to give a spanning path. A linear gap at fixed \(k\)
+requires an unbounded number of cycles.
+
+Karpinski and Schmied \cite{KS} proved hardness factors
+\(1141/1140\) for cubic \((1,2)\)-TSP and \(1153/1152\) for cubic
+graphic TSP. Those larger factors concern broader classes.
+An approximation gap with positive excess in both cases leaves
+open whether one can distinguish Hamiltonicity from linear excess.
+
+\subsection*{Organization}
+Section~\ref{lpsection} treats squares and extremality.
+Section~\ref{sec:transfer} gives the replacements.
+Section~\ref{sec:hard} derives the gap and treats mixtures.
+Section~\ref{uniq} gives the metric consequences.
+The appendices contain the full proofs and finite calculations.
