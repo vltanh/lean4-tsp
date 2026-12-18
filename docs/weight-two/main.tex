@@ -1,0 +1,67 @@
+\documentclass[reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,graphicx,booktabs,tikz}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{RGB}{24,66,99}
+\definecolor{rust}{RGB}{159,60,28}
+\hypersetup{pdftitle={Weight-two TSP with few odd frequencies},pdfauthor={The-Anh Vu-Le}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\sketch}[1]{\par\smallskip\noindent
+  \textit{Proof sketch} (\hyperref[proof:#1]{details on p.~\pageref*{proof:#1}}).\enspace\ignorespaces}
+\newcommand{\consequence}[1]{\par\smallskip\noindent\textit{#1.}\enspace\ignorespaces}
+\newcommand{\pc}{\pi}
+\newcommand{\gap}{\gamma}
+\newcommand{\fvs}{\tau}
+\newcommand{\NP}{\mathrm{NP}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tw}{\lambda_p}
+\newcommand{\sub}{\operatorname{Sd}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\kern.1em #1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi\kern.2em #1}}
+\title[Weight-two TSP with few odd frequencies]{Weight-two TSP with few odd frequencies}
+\author{The-Anh Vu-Le}
+\subjclass[2020]{Primary 68Q17, 68W25. Secondary 05C38, 05C45, 05C70, 90C27}
+\keywords{Hamming TSP, line graph, path partition, feedback vertex set, reoptimization}
+\begin{document}
+\begin{abstract}
+Delete one edge from a connected 4-regular bipartite graph.
+An Euler trail orders the remaining edges with successive edges
+intersecting. Can we do this cyclically? We prove that deciding this
+is NP-complete. More generally, on a connected graph with $2k>0$ odd vertices, Euler trails
+give at most $k$ disjoint transitions in a cyclic order and $k-1$
+in an open order. For every fixed $k\ge1$ it is NP-hard to distinguish
+zero cyclic transitions of this kind from all $k$, even at arbitrarily
+large fixed girth. We classify the allowed degrees for which the
+number of odd vertices instead gives a fixed-parameter algorithm.
+For binary vectors of weight two we also classify when attaining the
+shortest possible step length is hard to distinguish from paying a
+constant fraction more. A path partition construction gives
+approximation hardness and a $6/5$ algorithm for feedback vertex set
+in line graphs of cubic bipartite graphs, answering a question of Munaro.
+\end{abstract}
+\maketitle
+\input{sections/introduction}
+\input{sections/parity}
+\input{sections/frequency}
+\input{sections/cubic}
+\input{sections/applications}
+\input{sections/questions}
+\clearpage
+\appendix
+\input{appendices/parity}
+\input{appendices/frequency}
+\input{appendices/transfer}
+\input{appendices/algorithm}
+\input{appendices/relaxation}
+\input{appendices/compression}
+\clearpage
+\input{references}
+\end{document}

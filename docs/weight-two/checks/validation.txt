@@ -1,0 +1,18 @@
+Python 3.12.16 NetworkX 3.7
+54 SAT graph checks and 432 assignment circuit checks passed.
+100 alternating paths passed.
+23 strict chain shortenings matched both exact optima.
+16 perturbed LP points passed, including 12 roots with two-edge cuts.
+52 box and even-subgraph LP tests passed.
+All nine traversals passed. Selector local minima [((0, 0), 2), ((0, 1), 1), ((0, 2), 2), ((0, 3), 3), ((1, 0), 1), ((1, 1), 0), ((1, 2), 1), ((1, 3), 2), ((2, 0), 2), ((2, 1), 1), ((2, 2), 0), ((2, 3), 1), ((3, 0), 3), ((3, 1), 2), ((3, 2), 1), ((3, 3), 0)]
+Gate local minima [(0, 2), (1, 1), (2, 0)]
+Structural checks passed on 111 connected subcubic atlas graphs on 3 to 7 vertices.
+1350 instances passed. {'first_cut': 332, 'freeze': 6, 'insert': 324, 'more_cuts': 1018, 'obstruction': 3}
+111 round trips, greedy projections and constructed projections passed.
+3 subtour minimum-cut checks passed.
+base order 14 girth 6
+base order 16 girth 6
+base order 20 girth 6
+base order 30 girth 8
+base order 70 girth 10
+25 girth tests passed.

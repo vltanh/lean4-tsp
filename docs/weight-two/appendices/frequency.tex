@@ -1,0 +1,185 @@
+\section{A bipartite construction for all odd degrees}\label{app:freq}
+
+For a graph $G$ write $\pc(G)$ for its minimum number of paths
+in a vertex partition. For digraphs use directed paths and write
+$\pc^\to$. We use one external gap theorem.
+
+\begin{lemma}[Directed input]\label{lem:directed}
+For every fixed $0<\alpha<1/1396640$ it is NP-hard to distinguish
+a directed Hamiltonian cycle from $\pc^\to(R)\ge\alpha |V(R)|$
+on weakly connected digraphs of indegree and outdegree two,
+without repeated arcs. Loops are allowed. We may require any fixed
+minimum order, in particular an order greater than $1/\alpha$.
+\end{lemma}
+\begin{proof}
+Bosboom et al.~\cite[Definition 9 and Theorem 2]{B} give digraphs
+of order $n\ge2$ with a unique source and sink and both degrees
+at most two. Their maximum number of arcs in a path cover is
+$n-\pc^\to$. The promise is a Hamiltonian path versus
+$\pc^\to\ge1+\alpha(n-1)$. We give the normalization, also used
+in~\cite{Companion}, before joining the two terminals.
+
+Erase loops and duplicate arcs. Keep the specified source and sink.
+After every change check that all vertices are reachable from the
+source and can reach the sink. Failure means a negative answer.
+One remaining vertex gives a positive answer. If $uv$ is the only
+outgoing arc of a nonsink $u$, delete all other arcs into $v$.
+Symmetrically a sole incoming arc at $v$ excludes every other
+outgoing arc at $u$. When both conditions hold contract $u,v$ in
+that order and erase loops and duplicates, updating terminals by
+their images. Iterate while a change is possible.
+
+Every Hamiltonian path must respect the forced arcs.
+Deletion cannot decrease the path count. After contraction a
+partition expands without adding paths, since all outside incoming
+arcs enter $u$ and all outside outgoing arcs leave $v$.
+The source still has indegree zero and the sink outdegree zero.
+Both degree bounds persist. Each change deletes an arc or a vertex.
+
+At a nontrivial fixed point all positive degrees are two.
+Identify the source and sink to get $R$ on $a\le n-1$ vertices.
+This introduces no parallel arcs, and a possible arc from source to
+sink becomes a loop. A Hamiltonian path closes to a cycle.
+Splitting the identified vertex into a sink and a source in a
+partition adds just one path, so in the negative case
+$\pc^\to(R)\ge\alpha(n-1)\ge\alpha a$.
+
+For early decisions take the bidirected triangle in the positive
+case. In the negative case take a directed cycle on 20 vertices,
+attach a private neighbor to each by arcs in both directions and
+put a loop at each such neighbor. This is balanced of degree two
+in each direction. Each of the 20 neighbors must be a path endpoint,
+requiring at least ten paths. To impose a minimum order, decide
+smaller normalized graphs by exhaustion, using preservation of
+the positive case and the path count inequality to exclude a
+cycle for large negative inputs. More explicitly, if the input
+order $n$ satisfies $\alpha(n-1)>1$, a cycle in $R$ would imply
+$\pc^\to(R)=1$, impossible in a negative instance. Decide smaller
+original inputs directly. For constant outputs use a sufficiently
+long bidirected cycle or the negative construction above with
+a sufficiently long directed cycle.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]\leavevmode\phantomsection\label{proof:thm:main}
+For even degrees take Euler circuits in the components. At maximum
+degree two take each component in its natural path or cycle order.
+With several components concatenate the orders. The transitions
+between components are unavoidable. With one path of at least three
+edges one cyclic break is necessary since the line graph is itself
+a path. Smaller instances are immediate.
+
+\smallskip\noindent\emph{Odd regular degree.}
+Let $d\ge3$ be odd in $D$. Choose an odd $\ell\ge3$ with
+$2\ell\ge g$. For each vertex $v$ of $R$ put black vertices
+$B_0,\ldots,B_{\ell-1}$ and white vertices $W_0,\ldots,W_{\ell-1}$
+in its part, suppressing $v$ in local notation. Call $W_{\ell-1}$
+the entrance $A_v$. Put in the optional path
+\[
+ B_0,W_0,B_1,W_1,\ldots,W_{\ell-2},B_{\ell-1}.
+\]
+For the two outgoing arcs $vu,vw$ add the optional edges
+$B_0 A_u,B_{\ell-1} A_w$, respectively. Each entrance gets two
+incoming incidences. Finally connect each $W_i$ to $B_{i+2\bmod\ell}$
+through $d-2$ separate gates of Lemma~\ref{lem:gate}.
+
+The graph is simple, connected, bipartite and $d$-regular.
+Each cycle either uses a gate or includes an entire optional
+path and both its exterior edges. Its length is at least $g$.
+There are $m=Ma$ edges for a constant $M$ depending only on $d,g$
+and the chosen host.
+
+Suppose we select one outgoing arc. There is a unique matching of
+the optional path covering all its vertices except the black end
+matched outwards. For the right exit this pairs $W_i$ with $B_i$,
+and for the left exit with $B_{i+1}$, for $0\le i<\ell-1$.
+In either case the forced pairs and the matching form one path
+from $A_v$ to the exit. Indeed complete the optional matching
+temporarily by pairing $W_{\ell-1}$ to that exit. Alternating with
+the forced pairing advances the white index by two or one modulo
+$\ell$, both generators. Here pairs of different types are counted
+separately. Remove the temporary pair.
+
+Given a directed Hamiltonian cycle, make its choices at every
+vertex. For each forced pair use a spanning path in every gate
+together with its attachments. The $d-2$ parallel routes are odd
+in number. We obtain a connected even spanning subgraph, hence a
+cyclic order without breaks by Lemma~\ref{lem:trail}.
+
+\smallskip\noindent\emph{Loss from open lists.}
+Project $q$ lists by Lemma~\ref{lem:trail}. Mark a part bad if it
+contains a trail end, counting its gates as part of it. There are
+$b\le2q$ bad parts. At a good part every gate uses both attachments.
+Since $d-2$ is odd, each black and white vertex uses exactly one
+optional edge by parity. Thus exactly one incoming and one outgoing
+arc is used. The latter also follows by counting the $\ell$ black
+and $\ell-1$ internal white vertices of the path.
+
+The used arcs between good parts form directed paths, including
+isolated vertices. A directed cycle would isolate its good parts
+from all used boundary edges. These parts must be visited and
+contain no end, which is impossible in a family of open trails.
+Each path starts with a used arc from a bad part. There are at most
+$2b$ such arcs. Including the bad vertices as singletons gives
+\[
+              \pc^\to(R)\le 3b\le 6q.
+\]
+Consequently $P(H)\ge\alpha a/6-1$ in the negative case. Impose $a\ge12/\alpha$ in Lemma~\ref{lem:directed}. This
+gives $P(H)\ge\alpha m/(12M)$.
+
+\smallskip\noindent\emph{Degree one and even degree $d\ge4$.}
+If there is no odd degree above one, the remaining hard case contains
+$1,d$. Use the preceding construction for degree three, then add $d-3$
+leaves to each vertex. The spanning even subgraph in a positive
+instance still dominates all edges. Deleting the new edges from
+any collection of edge lists preserves the lower bound on their
+number. Indeed a run of consecutive pendant edges in a list has
+a common parent, so its two neighbors, if present, still meet.
+The edge count increases by a fixed factor, girth is preserved and
+the graph remains bipartite. Finally~\eqref{eq:metric} converts the
+promise to a constant relative gap for either order.
+\end{proof}
+
+\subsection{A smaller construction for vertex partitions}
+The following version is useful when the objective is to partition
+the vertices themselves. Yamanaka et al.~\cite[Appendix A]{Yamanaka}
+replace a directed vertex by a four-vertex path to obtain a
+bipartite path cover gap. We replace the two internal vertices by
+a gate to obtain exact cubic degrees, and give a lossless exchange
+for arbitrary path partitions.
+
+\begin{proof}[Proof of Theorem~\ref{thm:perfect}]\leavevmode\phantomsection\label{proof:thm:perfect}
+For each vertex $v$ of $R$ use two vertices $A_v,B_v$ and just
+one gate $K_{3,3}-e$ between them. For every arc $vw$ link $B_v$
+to $A_w$ by an edge. Even a loop produces an ordinary edge.
+The resulting graph $J$ is connected, simple, bipartite and cubic
+of order $N=8a$. A directed Hamiltonian cycle lifts along the gates.
+In fact
+\[
+                     \pc(J)=\pc^\to(R).
+\]
+The upper bound follows by the same lifting on paths.
+
+For the lower bound take a spanning linear forest. We may replace
+the selected edges inside a gate and its two attachments by a
+complete seven-edge path from $A_v$ to $B_v$, deleting only arc
+edges elsewhere and never decreasing the number of selected edges.
+To see this, let $z$ be the number of selected attachments and
+$t\le5$ the number of selected internal edges. Remove these $z+t$
+edges. At each terminal of remaining degree two, delete one incident
+arc edge. This requires at most $2-z$ deletions. If the two terminals
+were connected after removal, choose a deletion on their unique
+connecting path when a degree-two terminal allows it. If they remain
+connected, one further deletion on that path is needed only when
+neither terminal required a deletion. This fits the budget $7-t-z$
+unless $z=2$ and $t=5$. In that case the original gate traversal
+was complete and no outside path could connect its endpoints.
+We can therefore insert the full path without a cycle or excess degree.
+
+Iterate. Previously completed gates are unaffected. After contraction
+each vertex has at most one incoming and one outgoing arc and no
+cycle, so each path can be read in its directed order. The number
+of paths has not increased. This proves the equality. Choose
+$8c<\alpha<1/1396640$ in Lemma~\ref{lem:directed}. For
+$a\ge1/(\alpha-8c)$ the negative bound $\alpha a$ is at least
+$1+cN$. Handle the bounded remaining orders as above.
+\end{proof}

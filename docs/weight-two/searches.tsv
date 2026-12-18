@@ -1,0 +1,74 @@
+scope	query
+Web	"3-edge-connected" "odd vertices" supereulerian collapsible at most 10 edge disjoint spanning trees Petersen
+Web	"3-edge-connected" dominating closed trail "Hamiltonian" bounded number 3-cuts F(G) two spanning trees Catlin at most 12
+Web	"APX-hard" "edge Hamiltonian" bipartite graphs dominating trail set line graphs APX hardness gap
+Web	"Eulerian" "edge Hamiltonian" trail NP-complete line graph height vertex and edge APX-hard computational complexity Decomposition graphs
+Web	"Eulerian" "edge hamiltonian" odd degree vertices graphs NP-complete closed dominating trails even graphs regular 4-regular line graph after:2014-01-01
+Web	"Finding edge-disjoint subgraphs" Bernáth Király NP 2015 packing graph path spanning tree
+Web	"Hamiltonian cycle" "line graphs" NP-complete Hamiltonian path given traceable odd vertices edge Hamiltonian cycle 2026
+Web	"Hamiltonian" "line graph" "Euler trail" NP complete even degree two odd dominating circuit Hamiltonicity semi-eulerian
+Web	"Hamiltonian" "semi-Eulerian" line graph 2 odd vertices dominating Eulerian subgraph NP-completeness
+Web	"Hamming TSP" "Trevisan" "weight" binary vectors 2 hardness approximation solved conjecture weight 3
+Web	"Hamming TSP" "weight" trevisan "at most 2" conjecture two boolean vectors
+Web	"Hamming TSP" Trevisan weight 2 conjecture weight two solved APX-hardness line graphs
+Web	"MinTSP-" TSP removing vertex NP-hard Archetti Ausiello reoptimization metric plant deletion (1,2)
+Web	"Non-disconnecting path" edge deletion s-t degree four even NP-hard connected after removing edges Bernáth Király SpT path non-separating
+Web	"Non-separating" s-t path edge NP-hard regular degree two odd terminals nonseparating path Bang Jensen
+Web	"RunCount" two-column categorical columns minimum run count row reordering NP-hard APX Hamming
+Web	"consecutive block minimization" APX-hard approximation two ones columns two three linear diagrams TSP hardness 2025
+Web	"cubic bipartite graphs" partition into paths Reed n/10 Yu 2026 algorithms counterexample n/12
+Web	"cubic bipartite" "feedback vertex set" line graphs "APX" hardness after:2017-12-01
+Web	"cubic bipartite" (1,2)-TSP APX-hard Hamiltonian vs linear gap minimum Hamiltonian completion 2026
+Web	"dominating closed trail" "odd vertices" complexity Euler trail two line graph Hamiltonian
+Web	"edge Hamiltonian cycle" parameterized vertex cover path width Lampis results edge hamiltonicity kernel bounded maximum degree degree-2 vertices
+Web	"edge-Hamiltonian cycle" NP-complete "odd" restriction line graph 4-regular bipartite graph given Hamiltonian path
+Web	"edge-matching" Bosboom "path cover" 1x n forbidden distinct vertices gap 2-in-2-out
+Web	"feedback vertex set" "line graphs of cubic bipartite graphs" approximation open problem Munaro results
+Web	"line graphs" "feedback vertex set" "cubic bipartite" 2018..2026 approximation hardness Munaro conjecture
+Web	"line graphs" "feedback vertex set" approximating APX-hard bipartite Munaro polynomial 2026
+Web	"minimum dominating trail set" approximation hardness line graph NP-complete bounded degree approximability
+Web	"minimum path cover" "cubic bipartite" path partition Reed conjecture n/10 polynomial constructive high girth 2026
+Web	"minimum path partition" cubic bipartite graph high girth linear forest 3 regular Yu 2026 path partition algorithm
+Web	"non-disconnecting paths" Hamiltonian non-disconnecting path packing s-t path spanning tree maximum degree four NP-complete two odd vertices
+Web	"non-separating path" "odd" supereulerian graph s-t two odd vertices Thomassen NP-hard paths parity near eulerian
+Web	"non-separating path" "spanning tree" NP-hard two degree odd vertices st path edge connectivity channels
+Web	"non-separating" edge-disjoint path spanning tree NP-complete "maximum degree" st path graphs Bernath Kiraly
+Web	"nonseparating cycle" "4-regular" NP-complete prescribed edge nonseparating cycles in Eulerian graph complexity
+Web	"nonseparating path" "spanning tree" NP-complete edge-disjoint s-t path and spanning tree Bernath Kiraly reduction 3-sat forcing path
+Web	"nonseparating path" odd vertices parity Eulerian bipartite line graphs s t non separating path NP-hard
+Web	"nonseparating" "edges" Bernath Kiraly path spanning tree np-completeness graph packing planar 3 sat edge-disjoint SpT
+Web	"path cover" "girth" cubic graphs number paths 2g-2 n/10 approximation cubic bipartite
+Web	"paths" Yu "n/10" cubic bipartite path partition Gexin Yu bound proof correction 2026
+Web	"reoptimization" Hamming TSP binary strings delete a vertex Hamiltonian cycle NP-hard 1 2 weight two
+Web	"subtour polytope" optimal face dimension triangle fractional 2-matching fundamental class TSP supporting graph Hamiltonian
+Web	"supereulerian graphs" few odd degree vertices number odd vertices spanning eulerian subgraphs edge connected line graphs closed trails
+Web	"supereulerian" "odd vertices" 3-edge-connected at most 10 Catlin 3 edge cuts 4 edge connected graphs
+Web	"supereulerian" "two odd" NP-complete graphs odd vertices path Catlin
+Web	"supereulerian" NP-complete "odd" vertices two odd vertices Euler trail spanning trail even subgraph graphs super Eulerian reduction Hamiltonian
+Web	"supereulerian" degree 4 "odd vertices" spanning eulerian subgraph NP-hard "two" graph 4-regular
+Web	"triangle points" subtour polytope "cycle space" matching half integral vertices cycles Boyd Carr 3-edge-connected fractional tsp 2026
+Web	"two odd" "dominating closed trail" line graph cycle NP hard supereulerian vertices degrees
+Web	"weight two" APX-hard TSP binary Hamming distance weight two data reordering sparse vectors line graph
+Web	"weight two" Hamiltonian cycle line graphs sparse approximation hardness Hamming TSP 2026
+Web	Eulerian spanning subgraph NP complete graphs degree 2 and 4 two odd-degree vertices parity Hamiltonian graphs supereulerian SAT path through graph edge disjoint spanning tree
+Web	Hamiltonian completion line graphs dominating trail set approximation even vertices semi-eulerian line graphs odd vertices
+Web	Hamming path "edge hamiltonian" "asynchronous border" NP complete APX-hard alphabet length 2 strings 2026
+Web	NP-Hardness of the Chinese postman deleting non-separating T-join Two terminals Eulerian graph spanning circuit graph packing partitioning
+Web	TSP reoptimization deleting one vertex NP-hard (1,2) metric hamming tour reoptimization Böckenhauer
+Web	Yamanaka sequentially swapping colored tokens path cover bipartite hardness directed to undirected 2 in 2 out
+Web	arxiv "cubic bipartite" "Hamiltonian" strong NP hardness inapproximability linear fraction longest path 2026 gap
+Web	finding an s-t path disjoint from spanning tree "NP-complete" nonseparating paths maximum degree 4 2015
+Web	graph Eulerian trail Hamiltonian cycle line graph exactly two odd degree vertices parity dominating circuit NP complete
+Web	hardness Euclidean TSP two distance sparse 2026 "Hamming" dimension weight 2 bounded occurrence after:2024-01-01
+Web	minimum runs row permutations APX hardness two categorical columns distinct rows data compression 2026 Hamming salesperson path graph binary matrix
+Web	non-separating path edge disjoint spanning tree Bernáth Király np-completeness graphs P st T
+Web	parameterized edge Hamiltonian path cycle bounded number of odd vertices NP-complete Euler-trail 2026
+Web	subtour triangle Boyd Carr alternative optimum polytope triangle perturbation tight cuts uniquely Hamiltonian
+arXiv full text	NP-hard Hamiltonian cycle cubic bipartite path cover approximating (1,2) TSP perfect completeness
+arXiv full text	NP-hard Hamiltonian path line graphs dominating closed trails two odd degree vertices
+arXiv full text	approximation hardness binary Hamming TSP weight two subcubic bipartite reordering data table
+arXiv full text	cubic bipartite graphs path partition number Yu minimum path cover feedback vertex set line graph approximation
+arXiv full text	line graph Hamiltonicity exact TSP Hamming weight two conjecture Trevisan graph theoretic ordering pairs Gray codes
+arXiv full text	nonseparating path nonseparating cycle prescribed edge disjoint spanning tree 4-regular Eulerian graphs complexity
+arXiv full text	path partition number cubic bipartite graph minimum feedback vertex set in line graphs of cubic bipartite APX-hard n/10
+arXiv full text	row reordering run-length encoding minimizing runs two columns row permutations Hamming metric TSP bounded frequency

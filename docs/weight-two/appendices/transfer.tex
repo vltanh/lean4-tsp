@@ -1,0 +1,281 @@
+\section{Counting missing adjacencies}\label{sec:basic}
+
+For a graph $G$ of order $n\ge3$ let $\gap(G)$ be the least number
+of consecutive nonedges in a cyclic permutation. Deleting the nonedges
+of an order and, conversely, joining paths arbitrarily give
+\begin{equation}\label{eq:jump}
+ \gap(G)=
+ \begin{cases}0&\text{if $G$ is Hamiltonian},\\
+ \pc(G)&\text{otherwise},\end{cases}
+ \qquad
+ \min_{\text{linear}}\#\text{ nonedges}=\pc(G)-1 .
+\end{equation}
+In particular $\gap(G)\le\pc(G)\le\gap(G)+1$.
+Giving edges cost one and all other pairs cost two gives optimum
+$n+\gap(G)$.
+
+\begin{lemma}[Gap transfer]\label{lem:gap}
+Suppose $(1,2)$-TSP with short graph $G$ is NP-hard to approximate
+within every fixed factor below $1+\eta$. Suppose a polynomial
+construction has optimum
+\[
+ a n+b\gap(G)+O(1),\qquad a\ge b>0,
+\]
+and from any solution of cost $c$ one can return a source tour with at
+most $(c-an)/b+O(1)$ nonedges. Then the target is NP-hard to approximate
+within every fixed factor below $1+\eta b/a$.
+\end{lemma}
+\begin{proof}
+A $(1+\delta)$-approximation gives source cost at most
+$n+\gap(G)+\delta(an/b+\gap(G))+O(1)$, hence ratio at most
+$1+\delta a/b+O(1/n)$. Strict inequality absorbs the last term for
+large $n$. The bounded remaining orders can be solved by enumeration.
+The same calculation separates the corresponding promised optimum
+thresholds whenever those are given.
+\end{proof}
+
+We use $\eta=1/672$ on subcubic graphs and $1/1140$ on cubic graphs
+from \cite[Theorems 5.1 and 5.2]{KS}. The hard short graphs there
+are connected. The wheel paths are linked in sequence and joined
+to the chain of ternary gadgets, and the subsequent replacements
+keep each replaced part connected~\cite[Sections 8--10]{KS}.
+Strict factors are understood throughout.
+
+\begin{lemma}\label{lem:fvs}
+For every graph $H$ on $N$ vertices and $m$ edges,
+$\fvs(L(H))=m-N+\pc(H)$. Both solution conversions take polynomial time.
+\end{lemma}
+\begin{proof}
+Deleting line-graph vertices retains an edge set in $H$. Its line
+graph is a forest exactly when the retained edges form a linear
+forest. A cycle persists in the line graph, and three edges at a
+vertex form a triangle. Conversely a union of paths has an acyclic
+line graph. Include isolated vertices of $H$ when counting components.
+A spanning linear forest with $r$ paths has $N-r$ edges.
+\end{proof}
+
+\subsection{A cubic bipartite replacement}\label{sec:lift}
+
+We first give a criterion for contracting a path partition. Consider a
+graph built from nonempty vertex sets $B_v$, one for each vertex of a
+simple graph $G$. Designate certain edges as \emph{links}. All edges
+between sets are links and follow edges of $G$. Additional links within
+one set are allowed. For a spanning linear forest $F$, put
+\[
+ k_v=\text{number of ends of selected links in }B_v,\qquad
+ h_v=\sum_{x\in B_v}(2-\deg_F(x)).
+\]
+A selected link within $B_v$ contributes twice to $k_v$.
+
+\begin{lemma}[Contraction]\label{lem:contract}
+If $k_v\le 2+h_v$ for all $v$, one can extract a path partition of
+$G$ with at most as many paths as $F$. The same conclusion about
+Hamiltonicity holds for a spanning cycle satisfying these inequalities
+when $|V(G)|\ge3$.
+\end{lemma}
+\begin{proof}
+Remove the selected links. A remaining path piece in $B_v$ has
+zero, one or two attachments to removed links. Let their respective
+counts be $s_v,e_v,t_v$. This counts both ends of a singleton, so
+\[
+ k_v=2t_v+e_v,\qquad h_v=2s_v+e_v,\qquad t_v\le 1+s_v.
+\]
+Represent each original path by its sequence of pieces. Retain one
+occurrence of each $v$, preferring a twice-attached piece, then a
+once-attached piece. Delete the other occurrences without joining
+across a deletion. If $t_v>0$, deleting $t_v-1$ interior pieces adds
+at most $t_v-1$ paths and deleting the $s_v$ entire one-piece paths
+removes at least that many. Deleting endpoint pieces cannot increase
+the count. When $t_v=0$ only endpoint or whole-path deletions occur.
+Adjacent surviving occurrences are distinct and joined in $G$.
+For a spanning cycle, each set must be entered and left, and $h_v=0$
+forces precisely two link ends. Thus every set is visited once.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lift}]\leavevmode\phantomsection\label{proof:thm:lift}
+At each vertex place two copies $P,Q$ of the path $01234567$ with
+chords $05,16$. Call vertices $0,2,4$ the ports of each copy. Color
+even indices black in $P$ and white in $Q$. Four further vertices
+$a,b,c,d$ have alternating colors starting with black. Between each
+successive two place a disjoint $K_{3,3}$ with one edge deleted, joining
+the two degree-two vertices to the two outside vertices, one apiece,
+respecting colors. Add the six edges
+\[
+ aP_3,\ aP_7,\ cP_7,\qquad dQ_3,\ dQ_7,\ bQ_7.
+\]
+This gives $16+4+18=38$ vertices. Only the six ports have degree two.
+Assign each incident edge of $G$ its own index in $\{0,2,4\}$.
+For an edge indexed $i$ at $v$ and $j$ at $w$, join $Q_i(v)$ to
+$P_j(w)$ and $Q_j(w)$ to $P_i(v)$. At an unused index join the two
+corresponding ports of the same set. These last two types of edges are
+the links. The resulting graph is simple, cubic and bipartite.
+
+\begin{figure}[ht]
+\centering
+\input{figures/selector}
+\caption{One selector and the middle of the replacement. The labels
+under the four vertices refer to vertices in the two selectors. The
+second selector reverses the colors of the first.}
+\label{fig:module}
+\end{figure}
+
+For any port, the corresponding selector has a spanning path to $7$.
+The three choices are
+\[
+ 01234567,\qquad 23450167,\qquad 43210567 .
+\]
+The endpoints of the missing edge of $K_{3,3}-e$ are joined by a
+spanning path, by alternating sides through the four remaining
+vertices. Thus any port of $P$ can be joined through all 38 vertices
+to any port of $Q$. Orient each source path arbitrarily and enter
+through $P$, leaving through $Q$. For a missing predecessor or successor,
+choose any port on that side. This lifts all paths, including singletons,
+and lifts a Hamiltonian cycle.
+
+For the converse, let $r$ count the selected edges from the selectors
+to $a,b,c,d$. Let $h_S,h_K$ be the deficiencies on the two selectors
+and on the three copies of $K_{3,3}-e$, respectively. In each selector
+the two color classes have equal size. Subtracting their selected
+degree sums cancels internal edges. All ports are on one side and
+all connections to the middle on the other. Hence
+\[
+ k_v\le r+h_S.
+\]
+In each six-vertex copy at most five internal edges can be selected,
+even in a Hamiltonian cycle, since a proper cycle is excluded.
+Consequently the three copies together require at least $6-h_K$
+selected edges to $a,b,c,d$. The four vertices supply at most eight
+incidences in total, so
+\[
+ r\le 8-(6-h_K),\qquad k_v\le2+h_K+h_S\le2+h_v.
+\]
+Lemma~\ref{lem:contract} now applies. Equation~\eqref{eq:jump}
+gives the second equality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main2}(1), numerical bound]\leavevmode\phantomsection\label{proof:thm:main2} Given $G$ subcubic we have
+\[
+ \fvs(L(B(G)))=19n+\pc(G).
+\]
+A feedback vertex set of size $c$ gives a partition of $G$ into
+at most $c-19n$ paths by Lemmas~\ref{lem:fvs} and~\ref{lem:contract}.
+Lemma~\ref{lem:gap} gives the factor $1+1/(19\cdot672)$ of
+Theorem~\ref{thm:main2}. This use of the replacement needs the
+inequality for every linear forest. Correctness only on Hamiltonian
+cycles would not suffice.
+\end{proof}
+
+\subsection{Ordering edges and vertices with the same number of paths}
+\label{sec:transfer}
+
+\begin{lemma}[Three attachments]\label{lem:three}
+Let $G$ be cubic. Replace each vertex by a disjoint graph $J$ with
+three distinct designated vertices, joining corresponding vertices by
+one link for each edge of $G$. Suppose that $J$ has an internal edge
+and a spanning path between any two designated vertices. Write $H$
+for the result. Then
+\[
+ \pc(G)=\pc(H)=\pc(L(H)),\qquad
+ \gap(G)=\gap(H)=\gap(L(H)).
+\]
+All conversions of partitions and Hamiltonian cycles take polynomial
+time given the three local paths.
+\end{lemma}
+\begin{proof}
+Lift a source partition or cycle by the local paths.
+Conversely $k_v\le3$ and $k_v+h_v$ is even, so
+Lemma~\ref{lem:contract} applies to $H$.
+
+A partition of $H$ into paths gives edge lists by walking along
+each path. Assign every unused edge to one of its endpoints and
+list it at that vertex between arrival and departure, including at
+the ends. Every successive pair in a list intersects. Drop empty lists.
+The same procedure applies cyclically.
+
+For the reverse direction, write a path in $L(H)$ as a list
+$e_1,\ldots,e_r$ of incident successive edges. For $r\ge2$ record
+the meeting vertices $w_i=e_i\cap e_{i+1}$, identifying a singleton
+set with its element. Consecutive distinct meeting vertices are joined
+by $e_{i+1}$. Erase consecutive repetitions. For $r=1$ choose one
+endpoint. These trails use pairwise disjoint sets of edges, and their
+vertices meet every edge of $H$. Project each trail to the sets
+replacing vertices of $G$, suppressing consecutive repetitions again.
+Every set occurs because it contains an internal edge. Each link
+is traversed at most once.
+
+In these projected lists two interior occurrences of the same
+vertex would require four distinct edges at it. Thus any repeated
+vertex has an endpoint occurrence, possibly a one-vertex list.
+Trim such occurrences until each vertex occurs once. This never
+increases the number of lists. For a cyclic list use cyclic meeting
+vertices. Its projection is a spanning closed trail in a cubic graph,
+hence a Hamiltonian cycle. This proves the claims by~\eqref{eq:jump}.
+\end{proof}
+
+Taking $J$ to be a triangle gives a cubic $H$ with $9n/2$ edges.
+Taking $J=K_{2,3}$ with the three degree-two vertices designated gives
+$15n/2$ edges and preserves bipartiteness of the source, by reversing
+the colors on one side. In particular, after Theorem~\ref{thm:lift}
+the latter choice gives a cubic bipartite root with $285n$ edges.
+With $J$ a triangle, $H$ itself is $L(\sub G)$, where $\sub G$
+subdivides every edge once. Its $3n$ vertices correspond to incidences
+of $G$. The root $\sub G$ is bipartite of degrees two and three.
+
+\begin{proof}[Proof of Corollary~\ref{cor:constants}]\leavevmode\phantomsection\label{proof:cor:constants}
+For the first row use the incidence representation of a subcubic
+source $G$. Replace each vertex by a triangle with the incident edges
+assigned to distinct corners. Realize an unused corner by an edge
+from the original vertex to a fresh leaf in the support graph.
+The line graph is exactly the triangle replacement, so the lifting
+and contraction arguments for $\pc(H)$ and $\gap(H)$ still work with
+fewer than three links. There are $3n$ points. The second row takes
+a cubic source, with no fresh leaves. The third uses the edges of the
+triangle replacement of a cubic source. The fourth uses the $285n$
+edges described above. Apply Lemma~\ref{lem:gap} with $b=\tw$,
+using~\eqref{eq:jump} and~\eqref{eq:metric}. In the open case close
+the extracted paths arbitrarily, incurring the allowed constant.
+\end{proof}
+
+\subsection{Increasing the girth}
+
+\begin{lemma}\label{lem:girth}
+For $d=3$ and fixed $g\ge3$ there exists a graph $J$ as in
+Lemma~\ref{lem:three}, of girth at least $g$, in which the three
+designated vertices have degree $d-1$ and the others degree $d$.
+Designated vertices are pairwise at distance at least $g-2$.
+The graph can be bipartite with all three on the same side.
+\end{lemma}
+\begin{proof}
+Start with the three perfect matchings of $K_{3,3}$ given by the
+three cyclic shifts. Each two form a Hamiltonian cycle. We increase
+the girth while keeping this property.
+
+Orient the edges for bookkeeping. Suppose the current girth is $h$.
+Take a prime $q$ greater than the number of shortest cycles plus
+three. Choose shifts $s_e$ in $\mathbb Z/q\mathbb Z$ so the signed
+sum on every shortest cycle and on each of the three Hamiltonian
+cycles is nonzero. Each forbidden equality excludes a fraction $1/q$
+of all choices. Replace $v$ by $(v,i)$ for all residues $i$, and each
+oriented $vw$ by the edges $(v,i)(w,i+s_{vw})$. Each matching lifts
+to a matching and each of the three spanning cycles lifts to one
+spanning cycle, since a nonzero shift generates the group. A cycle
+of length at most $h$ upstairs would project to a cyclically
+nonbacktracking closed walk of that length downstairs. It must be a
+simple $h$-cycle, since a repeated vertex would yield a shorter cycle.
+Its nonzero shift precludes closure. The lifted graph is still cubic
+and bipartite. Repeat until the girth is at least $g$.
+
+Mark a vertex $z$. Deleting $z$ leaves spanning paths between each
+pair of its neighbors, by the three spanning cycles. Any shorter
+connection between two of its neighbors would have given a cycle
+of length less than $g$ through $z$.
+\end{proof}
+
+All choices in the lemma involve only fixed parameters and can be
+made by finite search. In a replacement, a cycle crossing between
+sets uses at least three links and a path between different designated
+vertices at each passage. Its length is at least $3(g-1)$. Thus girth
+at least $g$ holds for the whole graph. Applying this construction
+with $d=3$ to $B(G)$ preserves bipartiteness and the two parameters
+by Lemma~\ref{lem:three}. Lemmas~\ref{lem:gap} and~\ref{lem:fvs} now
+give the large-girth assertion of Theorem~\ref{thm:main2}(1).

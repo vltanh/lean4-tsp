@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=.78cm,y=.63cm,font=\small]
+\draw[ink,thick] (0,0)--(1,1)--(6,1)--(7,0)--(6,-1)--(1,-1)--cycle;
+\foreach \x/\y/\a in {0/0/u,7/0/v}
+  {\fill[ink] (\x,\y) circle(2pt); \node[below] at (\x,\y-.15) {$\a$};}
+\foreach \y/\b/\c in {1/C_1/C_4,-1/C_2/G}{
+ \foreach \x/\lab in {1/G,3/\b,5/\c}{
+  \foreach \t in {0,1}{
+   \draw[rust,thick] (\x+\t-.13,1.38*\y)--(\x+\t,\y)--(\x+\t+.13,1.38*\y);
+   \fill[ink] (\x+\t,\y) circle(2pt);}
+  \node at (\x+.5,1.91*\y) {$\lab$};
+ }}
+\draw[rust,thick] (8,0)--(9,0) (11.6,0)--(12.6,0);
+\draw[ink,thick,rounded corners,fill=ink!4] (9,-.75) rectangle (11.6,.75);
+\node at (10.3,0) {$F-e$};
+\foreach \x in {8,12.6} \fill[ink] (\x,0) circle(2pt);
+\end{tikzpicture}

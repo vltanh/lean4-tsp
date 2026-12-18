@@ -1,0 +1,124 @@
+\section{How much can Euler trails lose?}\label{sec:parity}
+
+In a connected graph with $2k>0$ odd vertices, pair them arbitrarily,
+add one edge per pair and cut an Euler circuit at the added edges.
+This gives $k$ trails covering the edges, so
+\begin{equation}\label{eq:euler}
+                C(H)\le k,\qquad P(H)\le k-1.
+\end{equation}
+For $k=0$ one circuit gives $C(H)=P(H)=0$. The subtlety is that
+an order with no breaks need not be a trail. Three consecutive
+edges may all meet the middle edge at the same end.
+
+\begin{theorem}[Sharp Euler bounds]\label{thm:odd}
+Fix an even $d\ge4$, an odd $r\ge1$, a girth bound $g\ge3$ and
+$k\ge1$. On connected bipartite graphs of girth at least $g$ with
+exactly $2k$ vertices of degree $r$ and all others of degree $d$,
+it is NP-hard to distinguish
+\[
+             (C,P)=(0,0)\qquad\text{from}\qquad(C,P)=(k,k-1).
+\]
+For $r\ge3$ the graph can be 2-vertex-connected. The same promise is hard with $k=\Theta(m^\beta)$ for each fixed
+rational $0<\beta<1$.
+\end{theorem}
+\sketch{thm:odd}
+Use $k$ copies of the same formula. Each variable offers two paths.
+A connection through a graph with only two exits forces both exits
+to be used by a closed trail meeting every edge. The forced connections
+make one circuit per clause, attached to the rest precisely when some
+literal is true. Joining the copies in a ring keeps the graph connected.
+In an unsatisfiable instance even a family of open trails needs
+two ends in \emph{each} copy. A single end can only repair the link
+to the next copy and leaves the assignment constraints intact.
+
+\begin{figure}[ht]
+\centering
+\input{figures/choice}
+\caption{One variable and one connection. Each dot on a branch has
+two branch edges and two forced incidences when $d=4$. A pair
+marked $G$ belongs to the common path of forced connections.
+Pairs marked $C_j$ belong to the circuit of clause $j$. The two
+external edges of the box on the right are its only exits.}
+\end{figure}
+
+\begin{corollary}[Deleting rows]\label{cor:delete}
+For every even $d\ge4$ the cyclic zero-break test is NP-complete
+after deleting one specified pair from a connected $d$-regular
+bipartite graph. One may supply the original Euler circuit and the
+optimal open order obtained by cutting it. More generally, deleting
+a matching of $k$ pairs gives the promise of Theorem~\ref{thm:odd}
+for $r=d-1$, even with the original circuit supplied.
+Both graphs can be 2-vertex-connected of girth at least $g$.
+\end{corollary}
+\sketch{cor:delete}
+The two odd vertices in each copy are far apart and of opposite
+colors. Reinserting one pair per copy restores regularity.
+
+\subsection*{Two tables with the same frequencies}
+Here are two 51-row examples. Each has thirteen values in each
+column. One value in each occurs three times and the rest four.
+Both admit an open order with 52 runs. Can every step still change
+just one field when we require wraparound?
+
+\begin{figure}[ht]
+\centering
+\input{figures/example}
+\caption{Two instances after deletion of $st$. Left, only shifts one
+and two are drawn. They visit all 26 vertices in a single cycle.
+Right, a closed trail meeting all the edges would have to cross
+each of the three boxes, giving odd degree at $s$.}
+\end{figure}
+
+In the first graph index both sides modulo 13 and join left $i$
+to right $i+j$ for $j=0,1,2,3$. Delete the edge between the two
+zeros $s,t$. Alternating shifts one and two moves the left index
+by one modulo 13, so we still have a spanning cycle. List the
+remaining edges at visits to their endpoints. This gives $C=0$.
+
+For the second graph join $s,t$ by three disjoint copies of
+$K_{4,4}$ minus one edge, connecting the two deficient vertices
+of each copy to $s,t$ respectively. There are $3(15+2)=51$
+edges. A cyclic order without breaks gives a closed trail visiting
+some vertex in each copy by Lemma~\ref{lem:trail}. Entering and
+leaving uses both attachments, impossible at $s$ since the three
+edges there cannot all be used by a closed trail. Thus $C=1$.
+In either example restoring $st$ makes every frequency four.
+
+\consequence{Additive error}
+For fixed $k$, a guaranteed additive loss strictly below $k$
+breaks on cyclic orders would separate the promise. For $k\ge2$
+the same holds below $k-1$ for open orders. For distances
+in~\eqref{eq:metric} multiply these losses by $\tw$.
+At $k=1$ the relative cost difference is only $\tw/m$.
+
+\begin{proposition}[The role of small cuts]\label{prop:cut}
+If $H$ is 3-edge-connected then $C(H)\le\max\{0,k-2\}$.
+In particular after one or two row deletions from an even graph,
+three-edge connectivity of the remainder guarantees a cyclic
+order without breaks.
+\end{proposition}
+\sketch{prop:cut}
+The two-forest packing formula bounds how many edges we need to add
+to get two disjoint spanning trees. Keep one tree and correct its
+parities on the other. Cut the resulting Euler circuit where the
+added edges occur.
+
+\begin{theorem}[Shortening chains]\label{thm:kernel}
+Suppose $H$ is connected, has maximum degree $\Delta$, and every
+even degree is two. For $k>0$ one can reduce in linear time to a
+simple graph with at most $4\Delta k$ edges preserving both optima.
+Optimal orders can be recovered in polynomial time.
+\end{theorem}
+\sketch{thm:kernel}
+Keep only four edges on each longer chain between odd vertices.
+The two middle edges of the shortened chain have no neighbors off
+the chain in the line graph. At least one adjacency of the chain
+can always be used in an optimal order. Expand there.
+
+Lampis et al.~\cite{Lampis} give a kernel for the edge Hamiltonian
+path decision problem parameterized by vertex cover. Here the
+parameter counts odd degrees and we retain both objective values.
+For fixed $D$ this gives a single-exponential algorithm in $k$
+by subset dynamic programming. If $D$ contains an even $d\ge4$
+and any odd $r$, Theorem~\ref{thm:odd} instead gives NP-hardness at
+the first possible positive parameter for each problem.

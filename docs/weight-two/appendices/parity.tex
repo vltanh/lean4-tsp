@@ -1,0 +1,260 @@
+\section{The two endpoints in each copy}\label{app:parity}
+
+We first record two elementary facts used throughout the proofs.
+A family of trails \emph{dominates} a graph if every edge has a
+visited endpoint. A trail may consist of a single vertex.
+
+\begin{lemma}\label{lem:trail}
+An edge order split into $q$ nonempty linear lists without internal
+breaks yields $q$ edge-disjoint dominating trails, where domination
+is collective. Count two ends per trail, even if they coincide.
+A cyclic order without breaks yields one closed dominating trail
+with no marked ends. Conversely, such trails yield at most as many
+lists, or a cyclic order in the closed case.
+\end{lemma}
+\begin{proof}
+In a list $e_1,\ldots,e_l$, record the meeting vertices of successive
+edges, using wraparound for a cycle. Suppress consecutive repetitions.
+A change of vertex uses the intervening edge once. For a singleton
+choose either endpoint. Every edge meets a recorded vertex and no edge
+is traversed twice. Conversely assign each untraversed edge to one
+visit to an endpoint and insert it there between arrival and departure,
+allowing insertion at either end of an open trail. Discard empty
+lists. In the closed case the same rule works around the circle.
+\end{proof}
+
+\begin{lemma}[Two exits]\label{lem:gate}
+For each $d\ge3$ and $g\ge3$ there is a connected simple bipartite
+$d$-regular graph $F$ of girth at least $g$ with a Hamiltonian cycle.
+Delete one cycle edge and attach its two ends to outside vertices
+by one new edge each. Call the copy of $F-e$ a gate.
+In a family as in Lemma~\ref{lem:trail}, if no end is marked inside
+a gate, both of its attachment edges are traversed. In the single
+closed case assume that there is an edge with both ends outside.
+\end{lemma}
+\begin{proof}
+Start with $K_{d,d}$ and a Hamiltonian cycle. Orient edges for
+bookkeeping. For current girth $h<g$ choose a prime $q$ larger
+than the number of shortest cycles plus one. Give each edge a shift
+in $\mathbb Z/q\mathbb Z$ so that the signed sum on each shortest
+cycle and the Hamiltonian cycle is nonzero. Each forbidden equality
+excludes a fraction $1/q$ of the choices. Lift $u$ to $(u,i)$ for
+all residues $i$, and $uv$ to the edges $(u,i)(v,i+s_{uv})$.
+The Hamiltonian cycle lifts to one spanning cycle, since its shift
+generates the group. A cycle of length at most $h$ upstairs projects
+to a cyclically nonbacktracking closed walk downstairs. It must be
+a simple $h$-cycle, as repetition would give a shorter cycle.
+Its nonzero shift forbids closure. This increases the girth and
+preserves degrees and bipartiteness. Fixed hosts can be found by
+finite search.
+
+Some visit inside is necessary to dominate an internal edge.
+A trail visiting the gate cannot stay inside, by the endpoint
+condition or the outside edge. The number of used exits has the
+parity of the number of ends inside, proving the assertion.
+\end{proof}
+
+A gate between opposite colors respects the bipartition. Crossing
+it takes at least $g+1$ edges since the ends of the deleted edge
+are at distance at least $g-1$. The remaining Hamiltonian path
+visits all its vertices. For even $d$ one may instead traverse
+all its edges by an open Euler trail.
+
+\begin{proof}[Proof of Theorem~\ref{thm:odd}]\leavevmode\phantomsection\label{proof:thm:odd}
+Start from a 3-CNF formula. Pad by unused variables so their number
+$n$ is odd and at least three. We describe one copy. There are two
+kinds of connections. An ordinary edge is optional. A forced
+connection is made through a fresh gate of Lemma~\ref{lem:gate}.
+Parallel forced connections always use distinct gates.
+
+\smallskip\noindent\emph{The optional paths.}
+Take junctions $s=v_0,v_1,\ldots,v_n=t$. Between $v_{i-1}$ and
+$v_i$ draw two internally disjoint paths, one per truth value of
+variable $i$. All their internal vertices, called sites, are new.
+Give each path $g$ private pairs of consecutive sites called guards,
+and one further pair per occurrence of a literal made true by that
+path. Each occurrence is placed just once. These pairs comprise
+all sites on the path in any fixed order. Every path has odd length
+at least $2g+1$. The junctions alternate in color, with $s$ black
+and $t$ white. Each pair contains both colors.
+
+\smallskip\noindent\emph{The forced connections.}
+For each clause, list its three occurrence pairs, writing each pair
+in black--white order. Join the six sites in that cyclic order by
+forced connections. For the guards form a single list of their pairs.
+Keep all junctions out of that list.
+Write each pair in white--black order, putting a guard first.
+Join $s$, this list and $t$ in succession by forced connections.
+Call this path the backbone. Thus the colors alternate on every
+list, independently of the order in which sites occur on a branch.
+
+Each site now has two optional and two forced incidences.
+Add $d-4$ more forced connections between the members of each
+site pair. Interior junctions have four optional edges. Pair them as
+$(v_1,v_2),\ldots,(v_{n-2},v_{n-1})$ and add $d-4$ forced
+connections within each pair. These are absent for $d=4$.
+
+At $s,t$ there are two optional and one forced incidence apiece.
+For $r\ge3$ add $r-3$ forced connections between $s,t$.
+For $r=1$ give each a private leaf and add $d-4$ forced connections
+between $s,t$. In the latter case the leaves are the only odd vertices.
+In either case $s,t$ have an odd number of forced incidences.
+
+\smallskip\noindent\emph{Joining copies.}
+Take $k$ copies. Replace the first backbone gate in each by two
+gates in series with a single edge between them. Redirect this middle
+edge from the first gate in copy $i$ to the second gate in copy
+$i+1$, cyclically. The two gates stay in their original copies.
+For $k=1$ the joining edge stays local. All vertices in gates have
+degree $d$. The graph is simple, connected and bipartite.
+A cycle entering a gate has length at least $g$. Outside the gates
+any cycle must follow two entire branches. For fixed $d,r,g$ the
+number of edges is $\Theta(kL)$ where $L$ counts variables and
+literal occurrences.
+
+For $r\ge3$ the graph is even 2-vertex-connected. First represent
+every connection by a single edge, so the backbones run from $s_i$
+to $t_{i+1}$. Deleting a site leaves each optional chain connected.
+Deleting an interior junction splits its chain into two pieces, still
+joined around the ring by the other chains and backbones, since no
+backbone uses an interior junction. Deleting $s_i$ or $t_i$ leaves
+its own chain connected and destroys at most one ring connection.
+These observations cover every vertex of the compressed graph.
+Subdividing edges on cycles preserves 2-vertex-connectivity. Expand
+each connection along a spanning path in its gate or gates, then
+add back the other edges. This proves the assertion.
+
+\smallskip\noindent\emph{Completeness.}
+Choose a satisfying assignment in every copy. Use the corresponding
+branch for each variable, all forced connections including the
+joining edges, and no leaf edges. Inside each gate use all edges.
+The resulting graph on nonleaves is even. It is connected because
+the selected paths join $s$ to $t$, the backbone visits every guard,
+and each clause circuit meets a selected branch. In particular
+the selected $s$--$t$ path reconnects the two local portions of
+the backbone before we use the ring of links. Its Euler circuit
+dominates every edge, giving $C=P=0$.
+
+\smallskip\noindent\emph{Reading an assignment.}
+Consider a copy with all forced incidences at sites and junctions
+traversed, and no marked end at any site, junction, leaf or clause
+gate. A leaf edge cannot be traversed. At $s$ exactly one optional
+edge must be used, since traversed degree is even. Each site has an
+even number of forced incidences, so uses both optional edges or
+neither. At every interior junction an odd number arriving on the
+previous branches forces an odd number on the next two. Exactly
+one branch per variable is therefore used. A clause with no selected
+branch would be isolated in the traversed graph. Its sites and gates
+must be visited, have no marked end and cannot communicate with the
+rest. This is impossible for the open family or for a single closed
+dominating trail. Thus the choices satisfy the formula.
+
+\smallskip\noindent\emph{Charging the ends.}
+In a closed solution all gates have both exits used. The preceding
+argument rules out such a solution for an unsatisfiable formula.
+Now split a linear order into its maximal lists without breaks and
+apply Lemma~\ref{lem:trail}. A copy without ends would again give a
+satisfying assignment. Suppose it has just one end. Then $k>1$
+and exactly one of the two ring edges incident to the copy is used,
+by parity across its boundary. The local gate incident to the
+\emph{unused} edge must contain that end by Lemma~\ref{lem:gate}.
+Parity on the gate forces its other attachment to be used. All other
+gates in the copy have both exits used. In particular the single end
+has left every forced incidence at a site or junction intact. The
+assignment argument again applies. Thus each copy needs at least
+two ends, requiring at least $k$ lists. Equation~\eqref{eq:euler}
+gives $P=k-1$. Since $C>0$, cutting at its breaks gives $C\ge P+1$,
+so $C=k$.
+
+Finally take $k=\lfloor L^{\beta/(1-\beta)}\rfloor$ for the growing
+parameter. This is polynomial for fixed rational $\beta$ and gives
+$k=\Theta(m^\beta)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:delete}]\leavevmode\phantomsection\label{proof:cor:delete}
+Choose $r=d-1$ and add the missing edge $s_it_i$ in each copy.
+These edges form a matching. A cycle using one of them either passes
+through a gate or uses at least one whole optional branch. Regularity
+and the girth bound follow. An Euler circuit gives the supplied tour,
+and for one deletion cutting it gives an optimal open order.
+A permutation certifies a positive answer in polynomial time.
+\end{proof}
+
+\begin{corollary}\label{cor:disconnect}
+For fixed even $d\ge4$, deciding whether deletion of the edges of
+some $s$--$t$ path leaves a connected spanning graph is NP-complete
+on bipartite graphs of any fixed minimum girth with $s,t$ of degree
+$d-1$ and all other degrees $d$. Equivalently in the construction,
+testing for a nonseparating cycle through a prescribed edge is
+NP-complete in $d$-regular bipartite graphs of any fixed minimum
+girth. Here nonseparating refers to edge deletion.
+\end{corollary}
+\begin{proof}
+Use one copy with $r=d-1$. In the positive case the constructed
+connected even graph spans every vertex. Its complement in the
+edge set has just $s,t$ odd, hence contains an $s$--$t$ path.
+Deleting this path keeps the spanning even graph. Conversely the
+complement of any such path is connected and even, so gives a
+closed dominating trail. This rules out the negative case.
+For the cycle version restore the edge $st$ as in
+Corollary~\ref{cor:delete} and prescribe it. Removing it from a
+candidate cycle gives exactly the required path.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:cut}]\leavevmode\phantomsection\label{proof:prop:cut}
+We give the short deduction from matroid union~\cite{Edmonds}
+and the two-tree argument of Jaeger~\cite{Jaeger}. For a partition
+$\mathcal P$ into $a\ge2$ classes, at most $2k$ classes have an
+odd cut. Such a cut has size at least three and the others at least
+four. Thus the number $e(\mathcal P)$ of crossing edges is at
+least $2a-k$. The maximum total size of two edge-disjoint forests
+on the $N$ vertices is
+\[
+       \min_{\mathcal P}\{2(N-|\mathcal P|)+e(\mathcal P)\}.
+\]
+Indeed the matroid union rank minimizes $2(N-c(X))+|E\setminus X|$
+over edge sets $X$, where $c(X)$ counts components including
+singletons. Use the components of $X$ in one direction and all
+within-class edges in the other. Including the trivial partition
+shows that the shortfall from $2N-2$ is at most $\max\{0,k-2\}$.
+Complete the forests to spanning trees by that many new edges,
+allowing parallel copies. Keep the first tree. On the second
+take exactly the edges having an odd number of first-tree odd
+vertices on either side of their fundamental cut. Their odd set
+is precisely the odd set of the first tree, as is seen by rooting
+and summing parities from the leaves. The union is connected, even
+and spanning. Insert every remaining original edge into its Euler
+circuit at a visited endpoint, then remove the new edges from the
+order. Each removal costs at most one break.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:kernel}]\leavevmode\phantomsection\label{proof:thm:kernel}
+Trace maximal chains with internal vertices of degree two. Endpoints
+are odd, and may coincide. A cycle consisting entirely of degree-two
+vertices would be a whole component, excluded by $k>0$.
+There are at most $\Delta k$ chains by counting end incidences.
+Replace each chain longer than four edges by a path of four edges
+using private internal vertices, or a four-cycle for equal endpoints.
+The graph remains simple.
+
+In the line graph the chain entries form a path with only the first
+and last entries having neighbors off the path. They may also be
+adjacent to each other. Shorten by one entry at a time, deleting
+an interior entry with its two neighbors still interior and making
+those neighbors adjacent. From any partition into paths delete
+that entry, shortcutting if internal, dropping its path if a singleton.
+This never increases the number of paths and preserves a spanning
+cycle. Conversely the shortened chain contains two consecutive
+interior entries with no outside neighbors. If any consecutive
+chain adjacency is used, subdivide it by the deleted entry, relabeling
+the interior in order. If none is used both interior entries are
+singletons and one may join them through the new entry. In a
+spanning cycle this last case cannot occur. A path partition yields
+an order by concatenation, and cutting an order at breaks yields
+a path partition, with a break-free cycle treated separately.
+Thus both optima are preserved and the conversions lift optimal
+solutions. The reduction itself only scans the chains. For either
+order keep the cheapest partial order for each subset and last
+entry, fixing the first entry as well for the cyclic case.
+This gives the stated running time.
+\end{proof}

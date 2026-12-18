@@ -1,0 +1,51 @@
+\section{When does a constant loss become unavoidable?}\label{sec:freq}
+
+\begin{theorem}[Frequency classification]\label{thm:main}
+Fix a nonempty finite set $D$ of positive integers and a girth
+bound $g\ge3$. Restrict all degrees of $H$ to $D$.
+\begin{enumerate}
+\item If all members of $D$ are even or all are at most two,
+optimal cyclic and linear orders can be found in linear time.
+\item Otherwise there is $\delta>0$ such that it is NP-hard on
+connected bipartite graphs of girth at least $g$ to distinguish
+$C(H)=0$ from $P(H)\ge\delta m$.
+\end{enumerate}
+In the second case both orders under each fixed $\ell_p$ in
+\eqref{eq:metric} are hard to approximate within some constant
+greater than one.
+\end{theorem}
+\sketch{thm:main}
+The easy cases admit Euler orders component by component.
+For odd degree $d\ge3$ convert a directed path cover instance into
+a bipartite graph. One side of each vertex receives the incoming
+arcs. The other chooses between the two outgoing arcs. A long
+alternating path makes this choice while keeping short cycles out.
+An open list has just two ends, so a small number of lists leaves
+almost every choice intact. The remaining hard case allows degree
+one and an even degree. Add leaves to a hard cubic graph.
+
+\begin{figure}[ht]
+\centering
+\input{figures/switch}
+\caption{The choice of an outgoing arc, drawn with three black
+vertices. The dashed connections each stand for $d-2$ gates.
+A matching on the horizontal path uses either its left or its
+right external edge. Following the dashed connections and the
+matched edges leads from $A$ to the selected exit in both cases.}
+\end{figure}
+
+The promise gives an exact lower bound in the positive case.
+For instance, at frequency three the two Euclidean distances
+are $\sqrt2$ and $2$. It is hard to distinguish a tour of cost
+$\sqrt2\,m$ from instances on which even an open order requires a
+linear number of steps of length $2$. The fraction depends on the
+girth bound. Section~\ref{sec:upper} quantifies this dependence
+in the other direction.
+
+\consequence{Higher weights}
+Trevisan~\cite[full version, Section 3.1]{Trevisan} also asked
+about weight three. For every fixed weight $w\ge3$ append $w-2$
+private ones to each edge vector of a hard cubic instance.
+The two step lengths become $(2w-2)^{1/p}$ and $(2w)^{1/p}$.
+The same constant-gap promise holds, using only frequencies one
+and three. This padding consequence uses growing dimension.
