@@ -1,0 +1,4 @@
+shared correction upper rate in millionths 473686
+3 blocks of 2 conductance 10 trees 1296 count vectors 34
+4 blocks of 2 conductance 14 trees 20736 count vectors 115
+4 blocks of 2 conductance 5 trees 20736 count vectors 115

@@ -28,29 +28,23 @@
 \subjclass[2020]{Primary 90C27. Secondary 05C85, 05C45}
 \begin{document}
 \begin{abstract}
-We propose a deterministic rounding bound of \(1.48862\)
-for every half-integral point of the symmetric subtour relaxation.
-We also obtain \(1.49\) for fractional points for which every
-proper cut has value at least three or is tight with half-integral
-crossing entries. Both bounds allow arbitrary nesting of tight
-cuts and give polynomial-size distributions with coordinatewise
-guarantees. An example with a unique optimal solution using
-quarters separates the second class from mixtures of the first.
-A separate computer-assisted argument gives \(1.49\) for
-third-integral cycle cuts and certain expansions of a core.
-It permits arbitrary rational weights in the core. An elementary
-argument gives \(1.49\) when contracting disjoint unit paths
-leaves a supplied Hamiltonian cycle distribution that uses
-different ends of each path with probability at least \(4/53\).
-At probability \(1/2\) the same proof gives \(7/5\).
-On Pritchard's Fibonacci family we obtain the sharp bound
-\(10/9\) by replacing a path and interpolating tour lists.
-A random 2-factor perturbs local spanning-tree marginals. Two
-key estimates concern the parity of adjacent stars and the
-overlap of payments at consecutive cycle nodes. We use
-rational tree laws and compress the distribution by preserving
-conditional expectations. A uniform \(1.49\) bound for
-arbitrary fractional optima remains open.
+We study deterministic rounding of rational points of the
+symmetric subtour relaxation. For half-integral points we
+propose a factor of \(1.48862\), using a random 2-factor
+to perturb spanning-tree marginals. We give several
+extensions at \(1.49\), including some third-integral
+hierarchies and points with cuts arbitrarily close to two
+under explicit bounds on the mass shared by small cuts.
+One proof controls the variance of weighted sums of cut
+parities. Another preserves \(1.49\) when expanding
+sufficiently connected blocks. For Pritchard's Fibonacci
+points we obtain the sharp family bound \(10/9\).
+We reduce general rounding to points with arbitrarily
+small positive entries and no proper tight cuts.
+On this class separate charges for odd cuts can fail
+to certify \(1.49\) even when a shared correction on
+the same trees gives \(6/5\). A uniform \(1.49\)
+bound for general metric TSP remains open.
 \end{abstract}
 \maketitle
 
@@ -111,6 +105,40 @@ odd-parity guarantee of \(1/4\). Proposition~\ref{lift}
 reduces the general question to points with a perfect
 matching of units, arbitrarily small positive remaining
 entries and no proper tight cuts except those of the pairs.
+
+Section~\ref{near} works directly with cuts below a chosen
+threshold. It requires no supplied distribution on a
+contraction. Theorem~\ref{arbtest} gives a polynomial
+linear program for an instance-specific saving.
+Theorem~\ref{moderate} and Corollary~\ref{smalltable}
+give sufficient conditions for \(1.49\), including
+hierarchies of arbitrary depth whose near-tight cuts
+share sufficiently little mass. The hypotheses depend
+on the total mass between branches, even when every
+individual entry is small.
+
+Theorem~\ref{bloc} preserves \(1.49\) on expanding blocks
+that meet explicit internal cut and degree tests. This gives
+examples with quadratically many crossing near-tight cuts
+and no distribution of tours dominated by \(1.05x\).
+Finally, Theorem~\ref{cyclefailure} exhibits a failure
+of separate charges even in the reduced small-entry class.
+A shared correction gives \(1.475\) on the same trees.
+Theorem~\ref{wedge} gives a second separation with factor
+\(6/5\), this time on points outside the Hamiltonian
+cycle hull. These separations concern the choice of
+proof method, and impose no comparable lower bound on
+the integrality gap.
+
+Theorem~\ref{labelchoice} gives an exact criterion for
+choosing endpoints when lifting tours through unit paths.
+For a fixed tour with prescribed endpoint tables, at
+\(1.49\) only single paths and pairs of paths need to be
+tested. Corollary~\ref{endexpansion} consequently allows
+\(1.49\) on the contracted graph itself when each bundle
+splits sufficiently evenly. Neither this criterion nor
+the block result gives the initial distribution on a
+general quotient.
 
 \para{Comparison}
 Karlin, Klein and Oveis Gharan \cite{KKO} obtained \(1.49993\)
@@ -1056,6 +1084,10 @@ This proves Theorem~\ref{main}. \qed
 \input{thirds}
 \input{fibonacci}
 \input{paths}
+\input{near}
+\input{blocks}
+\input{shared}
+\input{ends}
 
 \section{What prevents a direct proof of seven fifths?}
 The first obstruction already appears at a single cut.
@@ -1210,9 +1242,17 @@ The proofs of Theorems~\ref{main} and~\ref{general}
 are independent of the enumeration. The separate proof of
 Theorem~\ref{thirdmain} uses the certificates described in
 Section~\ref{thirds}. Theorem~\ref{fibproof} uses eight
-finite tour lists.
+finite tour lists. In Sections~\ref{near}--\ref{share}
+the scripts verify the scalar estimates using rational
+arithmetic. They also check the tree-cut construction on
+fourteen cities, the two cycle count laws on small graphs,
+the finite prism distributions and the cycle breaking
+construction. For Section~\ref{ends} we compare the
+distance criterion with all parity cuts on small
+auxiliary graphs. The proofs for unbounded sizes use the
+inequalities and counting arguments in the text.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{GLS} M. Gr\"otschel, L. Lov\'asz and A. Schrijver,
 \emph{Geometric Algorithms and Combinatorial Optimization},
 second ed., Springer, 1993.
@@ -1233,6 +1273,9 @@ for metric TSP}, \ar{2212.06296}.
 for half-integral TSP}, APPROX/RANDOM 2025, article 21,
 \href{https://doi.org/10.4230/LIPIcs.APPROX/RANDOM.2025.21}{doi:10.4230/LIPIcs.APPROX/RANDOM.2025.21}.
 Full version \ar{2507.17999}.
+\bibitem{Lyons} R. Lyons, \emph{Determinantal probability
+measures}, Publ. Math. Inst. Hautes \'Etudes Sci. 98
+(2003), 167--212, \ar{math/0204325}.
 \bibitem{Prit} D. A. G. Pritchard,
 \emph{Linear Programming Tools and Approximation Algorithms for
 Combinatorial Optimization}, Ph.D. thesis, University of Waterloo,

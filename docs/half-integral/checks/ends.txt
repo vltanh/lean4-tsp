@@ -1,0 +1,6 @@
+p 300 / 600, triangle tables 1000 feasible 560
+p 306 / 600, triangle tables 1000 feasible 40
+p 400 / 600, triangle tables 1000 feasible 40
+p 450 / 600, triangle tables 1000 feasible 36
+p 600 / 600, triangle tables 1000 feasible 36
+pair obstruction, 2/3 cutoff, .255 threshold and 64 correlated tables passed

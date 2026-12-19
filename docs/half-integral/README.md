@@ -1,6 +1,6 @@
-# Two-factor perturbations for metric TSP with tight cuts
+# Rounding subtour points for metric TSP
 
-[Manuscript](main.pdf) · [Main proof](main.tex) · [Fractional extension](fractional.tex) · [Thirds](thirds.tex) · [Fibonacci family](fibonacci.tex) · [Unit paths and general reduction](paths.tex) · [Scope](scope.md) · [Exact checks](checks/)
+[Manuscript](main.pdf) · [Main proof](main.tex) · [Fractional extension](fractional.tex) · [Thirds](thirds.tex) · [Fibonacci family](fibonacci.tex) · [Unit paths and general reduction](paths.tex) · [Near-tight cuts](near.tex) · [Blocks](blocks.tex) · [Shared corrections](shared.tex) · [Path endpoints](ends.tex) · [Scope](scope.md) · [Exact checks](checks/)
 
 **Question.** How far below 1.5 can we round a supplied subtour point when tight cuts can nest arbitrarily?
 
@@ -14,6 +14,9 @@
 | Theorem 12.1 | **10/9** | Pritchard's Fibonacci extreme points of every order in the family. The ratio is sharp at six cities. |
 | Theorem 13.1 | **1.49** or **7/5** | Contract unit paths. Supply a Hamiltonian cycle distribution with the contracted marginals that uses different ends of each path with probability at least 4/53 or 1/2, respectively. |
 | Theorem 13.2 | **1.49** | Supply connected even tours on the contracted point with edge means at most 1.05 times its entries. At each path the two incident groups must both be odd with probability at least 1/4. |
+| Theorem 14.2 and Corollary 14.4 | **1.49** | Small cuts can be arbitrarily close to two. The mass shared by listed cuts must meet one of the two assignment tests. No contracted tour distribution is needed. |
+| Theorem 15.1 | **1.49** | Expand blocks satisfying internal cut, edge and external degree bounds. A quotient tour distribution with factor 1.49 suffices. Three rows also preserve 1.48862. |
+| Theorem 17.1 and Corollary 17.2 | **1.49** | Expand unit paths over a 1.49 distribution on the quotient. Test individual paths and pairs for each tour. It suffices that in every bundle each end receives 25.5% to 74.5% of its weight. |
 
 These results await independent review. The repository contains the proof and finite checks. A Lean formalization and a full implementation of the rounding algorithm remain open.
 
@@ -26,6 +29,10 @@ Every half-integral point satisfies Theorem 1.2 because its cuts have integer va
 Theorem 11.1 allows both cuts of value $8/3$ and tight cuts crossed by thirds in the same point. It applies directly to the [nine-city metric](scope.md), where switching to a half-integral point loses too much. Theorem 12.1 allows arbitrarily large denominators and cuts approaching two from above in a specific family.
 
 Theorems 13.1–13.2 allow arbitrary rational entries, tight cuts with any crossing weights and cuts approaching two. They use information about tours on the contracted point. Proposition 13.3 shows why this remains a restriction. Every subtour point can reappear after unit edges are contracted.
+
+Section 14 controls the total weight shared by cuts, including hierarchies of arbitrary depth. Section 15 handles examples with quadratically many crossing cuts near two. Section 17 gives an exact polynomial test for coupling individual endpoint choices on a fixed quotient tour. It permits arbitrary correlations within a bundle and covers a different class from Section 13.
+
+**Why the correction matters.** Theorems 16.1 and 16.2 compare two optimizations on identical trees. Charging each odd cut separately can miss 1.49 even when one shared correction achieves 1.475 on the first family and 6/5 on the second. On the second family no tour distribution is dominated by $1.05x$. Neither separation gives a bound for arbitrary points.
 
 **A sufficient target for general metric TSP** is rounding every supplied rational subtour point with all entries strictly between zero and a fixed positive threshold and all proper cuts strictly above two. Proposition 13.3 proves this by replacing each city by a block, perturbing and projecting. The reduction preserves the exact approximation factor. The supplied point on the larger instance need not be optimal.
 
@@ -43,11 +50,15 @@ An LP gap bound follows when the supplied point is optimal. Finding a qualifying
 | 11 | Preserve four truncated means of signed corrections through nested paths. Verify the local bounds with rational certificates. |
 | 12 | Replace the tail of a Fibonacci point by a single edge and interpolate between two finite lists of tours. |
 | 13 | Control cuts crossing two paths by using the probability that the cycle enters and leaves at different ends. Project distributions on expanded instances back to arbitrary subtour points. |
-| 14–15 | An eight-city example limits the chosen correction with a uniform floor. The last section summarizes the checks. |
+| 14 | Check the weighted cut assignments and the covariance estimate for sums of parity indicators. |
+| 15 | Construct the internal tree marginals, control the local odd cuts, and reverse the splits used to remove excess degree on the quotient. |
+| 16 | Compare separate and shared corrections on the same laws. Check the cycle generating function and the tree construction on a cycle joined to a prism. |
+| 17 | Encode endpoint choices by joins. The only nontrivial cut tests for the fixed tables at 1.49 come from a single path or two paths. |
+| 18–19 | An eight-city example limits the chosen correction with a uniform floor. The last section summarizes the checks. |
 
 ## Reproduce
 
-Use Python 3.10 or newer, Bash and diff. The 15 checks use only the Python standard library. Building the PDF separately requires TeX Live with pdfLaTeX, the AMS classes and fonts, Latin Modern, mathtools, booktabs, needspace, microtype and hyperref. From this directory run
+Use Python 3.10 or newer, Bash and diff. The 20 checks use only the Python standard library. Building the PDF separately requires TeX Live with pdfLaTeX, the AMS classes and fonts, Latin Modern, mathtools, booktabs, needspace, microtype and hyperref. From this directory run
 
 ```sh
 bash test.sh
@@ -60,7 +71,7 @@ Each check compares its output with the corresponding text file under [checks](c
 - [Hierarchy](checks/hierarchy.py) enumerates all 46,505 labelled four-regular, four-edge-connected loopless multigraphs of orders 3 through 7. It checks the representation of all tight cuts.
 - [Outcomes](checks/outcomes.py) enumerates five small hierarchies, testing connectivity, marginal probabilities, reductions and odd tight cuts.
 - [Octahedron](checks/wheel.py) tests two more hierarchies and a nonzero marginal repair on the face containing 24 of the 45 spanning trees. It uses explicit enumeration and perturbed weights to test the repair step.
-- [Obstruction](checks/obstruction.py) checks all 384 outcomes on the eight-city example of Section 14.
+- [Obstruction](checks/obstruction.py) checks all 384 outcomes on the eight-city example of Section 18.
 - [Construction](checks/construction.py) compresses 840 outcomes to 13 and packs joins to produce 92 distinct labelled tours on seven cities. It checks all 14 edge bounds. Enumeration substitutes for the general probability and join oracles in this small test.
 - [Scope](checks/scope.py) checks both feasible witnesses, uniqueness and the optimal tour in the nine-city example.
 - [Fractional estimates](checks/fractional.py) checks the exponential bounds, Bernstein coefficients, quadratic maxima, all 41 vertices of the terminal allocation polytope and the weighted allocations in Section 9.
@@ -70,5 +81,10 @@ Each check compares its output with the corresponding text file under [checks](c
 - [Fibonacci](checks/fibonacci.py) verifies the eight [tour lists](checks/fibonacci_tours.json), tests path replacement up to 400 cities and checks the sharp example. Section 12 proves the interpolation for every size.
 - [Unit paths](checks/paths.py) checks all cuts under four correlated cycle laws, including both probability thresholds, and a prism example outside the convex hull of Hamiltonian cycles.
 - [Reduction](checks/lift.py) projects two 16-city constructions and verifies feasibility and the complete set of proper tight cuts in each perturbed point.
+- [Near-tight cuts](checks/near.py) verifies the constants in both tables, the variance correction and all 8,191 cuts up to complementation of a 14-city instance.
+- [Blocks](checks/blocks.py) checks the four internal factors, the single-block case and the interval-cut examples.
+- [Shared corrections](checks/shared.py) compares the generating function to enumeration on small graphs and checks the parity and cost estimates.
+- [Cycle and prism](checks/wedge.py) verifies the finite prism laws, cycle breaking and formulas at three parameter choices. Large examples are checked via the formulas on their quotients.
+- [Endpoint labels](checks/ends.py) compares the distance test to exhaustive auxiliary cuts on 1,000 triangle tables at each of five thresholds, and checks the pair obstruction and 64 correlated boundary cases.
 
 The optional [coefficient search](checks/find_thirds.py) uses SciPy. To repeat it, run `python3 find_thirds.py` and `python3 find_thirds.py --core` from the checks directory. The proof requires only the supplied coefficients and the exact verifiers.
