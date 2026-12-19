@@ -3,13 +3,13 @@
 \usepackage{lmodern,amssymb,mathtools,booktabs,needspace}
 \usepackage[expansion=false]{microtype}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Two-factor perturbations for half-integral metric TSP},pdfauthor={The-Anh Vu-Le}}
+\hypersetup{pdftitle={Two-factor perturbations for metric TSP with tight cuts},pdfauthor={The-Anh Vu-Le}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \newcommand{\de}{\delta}
-\newcommand{\ar}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ar}[1]{\href{https://arxiv.org/abs/#1}{\mbox{arXiv:#1}}}
 \newcommand{\para}[1]{\par\smallskip\noindent\textit{#1.}\enspace}
 \newcommand{\E}{\mathbb E}
 \newcommand{\pr}{\mathbb P}
@@ -22,25 +22,26 @@
 \allowdisplaybreaks[1]
 \raggedbottom
 \setlength{\emergencystretch}{2em}
-\title[Two-factor perturbations for half-integral TSP]{Two-factor perturbations for\\half-integral metric TSP}
+\title[Two-factor perturbations for metric TSP]{Two-factor perturbations for metric TSP\\with tight cuts}
 \author{The-Anh Vu-Le}
 \date{Research draft, December 18, 2026}
 \subjclass[2020]{Primary 90C27. Secondary 05C85, 05C45}
 \begin{document}
 \begin{abstract}
-We propose a deterministic rounding bound of \(1.48996\) for
-every feasible half-integral point of the symmetric subtour
-relaxation. No restriction on the nesting of tight cuts is needed.
-The construction gives a polynomial-size distribution of connected
-spanning even multigraphs with expected edge multiplicities at
-most \(1.48996\) times the given point. At each degree node we
-use a random 2-factor to perturb the spanning-tree marginals.
-A pairing at the contracted exterior controls boundary
-pairs whose incoming edges have strong negative correlation. We give a rational implementation that restores
-exact marginals on the relevant face of the tree polytope.
-A compression argument preserves the expected parity correction
-on every edge. An eight-city example shows a limitation of this
-correction for reaching \(7/5\).
+We propose a deterministic rounding bound of \(1.48862\)
+for every half-integral point of the symmetric subtour relaxation.
+We also obtain \(1.49\) for fractional points for which every
+proper cut has value at least three or is tight with half-integral
+crossing entries. Both bounds allow arbitrary nesting of tight
+cuts and give polynomial-size distributions with coordinatewise
+guarantees. An example with a unique optimal solution using
+quarters separates the second class from mixtures of the first.
+A random 2-factor perturbs local spanning-tree marginals. Two
+key estimates concern the parity of adjacent stars and the
+overlap of payments at consecutive cycle nodes. We use
+rational tree laws and compress the distribution by preserving
+conditional expectations. A uniform \(1.49\) bound for
+arbitrary fractional optima remains open.
 \end{abstract}
 \maketitle
 
@@ -57,11 +58,24 @@ of each edge separately.
 \begin{theorem}\label{main}
 Given a feasible half-integral point \(x\), one can construct
 in deterministic polynomial time a distribution of polynomial
-support on tours dominated by \(1.48996x\). In particular, for
+support on tours dominated by \(1.48862x\). In particular, for
 any nonnegative rational metric \(c\) one can find a Hamiltonian
-cycle of cost at most \(1.48996\,c\cdot x\) in polynomial time.
+cycle of cost at most \(1.48862\,c\cdot x\) in polynomial time.
 \end{theorem}
-The input includes \(x\). When \(x\) is optimal this bounds the
+Call a cut \emph{proper} if each shore contains at least two
+cities. A cut is \emph{tight} if it has value two under \(x\).
+\begin{theorem}\label{general}
+Let \(x\) be a feasible rational subtour point. Suppose every
+proper cut either has value at least three, or is tight and
+has only entries in \(\{0,1/2,1\}\) across it. Then one can
+construct in deterministic polynomial time a polynomial-size
+distribution of tours dominated by \(1.49x\).
+\end{theorem}
+The second theorem contains every half-integral point, since
+\(x(\de S)=2|S|-2x(E(S))\) is then an integer.
+It also covers some uniquely optimal points with quarters,
+as shown in Section~\ref{example}. The input includes \(x\).
+When \(x\) is optimal this bounds the
 integrality gap for that instance. We allow nonextreme points,
 unit edges and arbitrary proper tight cuts. Finding a half-integral
 optimum when one exists is a separate question. The proof
@@ -76,18 +90,26 @@ Their paper reports \(1.4983\). Klein and Taziki \cite[Section~1]{KT}
 flag a proof issue with that figure and prove \(1.49776\)
 in expectation for the maximum-entropy algorithm on a supplied
 half-integral optimum. Our proposed bound lowers that benchmark
-by \(0.00780\), using a different rounding law. For the special
+by \(0.00914\), using a different rounding law. For the special
 case consisting only of cycle cuts, Jin, Klein and Williamson
-\cite{JKW} proved \(4/3\).
+\cite{JKW} proved \(4/3\). For half-integral points of even
+order without proper tight cuts, Klein and Taziki
+\cite[full version, Theorem~1.2]{KT} give the stronger special-case bound \(1.4671\).
+For general metric TSP, Song's preprint \cite{Song} reports
+a saving greater than \(2.78621\cdot10^{-18}\) below \(3/2\)
+in the subtour gap. Our larger saving requires additional
+hypotheses on the supplied point.
 
-The original draft gave \(1.49\) as an existence bound. Here
-we reserve a slightly smaller reduction on certain boundary
-edges to improve the worst case at the next cycle. We also give
-a polynomial construction. We use the conditional-expectation
-principle applied to a correction cost as in \cite{Det}. The
-locality of our correction permits simultaneous preservation
-of all edge expectations. Section~\ref{construct} gives the
-algorithm and its bit complexity.
+The earlier \(1.49\) existence estimate for half-integral
+points led to a constructive \(1.48996\) estimate. Three changes
+give the present constants. We retain a forced eigenvalue
+in the two-terminal estimate, distinguish the location of a
+large payment in a prescribed pair, and subtract overlapping
+charges at successive cycle nodes. We first give the half-integral
+proof. Sections~\ref{generalproof}--\ref{example} develop the
+extension, including cases of unbounded support degree.
+We use conditional expectations of a correction cost as
+in \cite{Det}, preserving all edge expectations simultaneously.
 
 \para{The certificate}
 Replace every positive edge by \(2x_e\) labelled copies.
@@ -100,7 +122,7 @@ and \emph{tight} if it has four edges in \(G\).
 
 We seek a random real vector \(d\), possibly negative, for which
 \begin{align}
- d_e&\le1, & \E d_e&\ge t:=.06024,\label{means}\\
+ d_e&\le1, & \E d_e&\ge t:=.06828,\label{means}\\
  d(\de S)&\le0 &&\text{on every odd tight cut}.\label{odd}
 \end{align}
 All finite decimals in the paper are exact rationals. Put
@@ -114,7 +136,7 @@ receives at least \(1/6\). The join polyhedron theorem
 of joins for the odd-degree set of \(T\) dominated by \(y\).
 Adding the join to \(T\) produces a tour with edge means at most
 \[
-              \tfrac12+\tfrac14-.06024/12=.74498 .
+              \tfrac12+\tfrac14-.06828/12=.74431 .
 \]
 Merging the labels proves the dominance claim. Shortcutting an
 Euler circuit proves the metric claim. The rest of the proof
@@ -139,8 +161,7 @@ safeguards and how their savings are spent.
 \section{The hierarchy and the sampled subgraph}\label{structure}
 We recall the minimum-cut structure in a form that allows any
 choice of a root city. We include the details to specify precisely
-which pairs may be prescribed. A proper cut has at least two
-vertices on each side.
+which pairs may be prescribed.
 
 \begin{lemma}\label{hier}
 Start with a root city and a placeholder joined by four labelled
@@ -335,7 +356,7 @@ child \(v\) is even in \(T\). At a child with prescribed pairs
 and \(H_v\) the event that both have even count. These events
 partition \(E_v\). We use the constants
 \[
-                  b=.259,\qquad h=.241,\qquad L=.56 .
+                  b=.2591,\qquad h=.2409,\qquad L=.598 .
 \]
 
 \begin{lemma}\label{stars}
@@ -413,7 +434,7 @@ is at least
 \begin{enumerate}
 \item \(.09\) for two ordinary children,
 \item \(.24\) for one ordinary child and one terminal,
-\item \(.092\) for two terminals with the exterior prescription
+\item \(.10136\) for two terminals with the exterior prescription
 specified below. If their incoming bits are independent,
 the probability in the third case is \(1/4\).
 \end{enumerate}
@@ -442,7 +463,7 @@ from their two horizontal stars. Then
               (1+\sg(\{a,c\})\sg(J))/4 .
 \end{equation}
 We call an incoming pair exceptional when its sign is less
-than \(-.63\). All incoming pair signs are at most \(.112\).
+than \(-.594\). All incoming pair signs are at most \(.112\).
 Indeed labels from different sampling nodes are independent.
 The initial two-of-four choice gives pair sign \(-1/3\).
 At a cycle node only companions have nonzero pair sign,
@@ -462,20 +483,32 @@ completing it arbitrarily. This is possible by the matching
 property. The choice depends only on laws of earlier nodes,
 so there is no conditioning of the tree on realized incoming
 bits. For a nonexceptional pair, \eqref{two} already gives
-\((1-.63)/4=.0925>.092\). For an exceptional pair the two
+\((1-.594)/4=.1015\). For an exceptional pair the two
 corresponding root edges have different \(F\)-indicators with
-probability at least \(2/3\). On that event the main-part mean
-on \(J\) differs by at most \(4\eps\) from
+probability at least \(2/3\). We use complementary colorings
+with equal probabilities in Lemma~\ref{factor}, so conditional
+on this difference, \(uv\) is in the factor with probability
+\(1/2\). The target mean on \(J\) is
 \[
-          4-w_{ru}-w_{rv}-2w_{uv}\in\{5/3,7/3\}.
+              4-w_{ru}-w_{rv}-2w_{uv}\in\{5/3,7/3\}
 \]
-With two upper parameters use discrepancy \(1/3-4\eps\)
-on a group of two. With zero or four use \(5/3-4\eps\)
-on a group of four. Negative signs require no upper estimate.
-The resulting sign, allowing for the residual law, is at most
-\((2/3+4\eps)^2+2\eps<.445\).
-Thus \(\sg(J)\le1/3+(2/3)(.445)=.63\), and
-\eqref{two} gives at least \(.0925>.092\).
+with the two possibilities equally likely. In the main part
+the actual mean differs by at most \(4\eps\).
+
+The set \(J\) is the cut of \(\{u,v\}\) in \(K\), so one
+Bernoulli parameter equals one. For a positive sign with
+two upper parameters and target \(5/3\), the entire deficit
+\(1/3-4\eps\) must come from the other upper parameter.
+This bounds the sign by \(1/3+8\eps\). For target \(7/3\)
+use the excess over two on the two lower parameters to get
+\((2/3+4\eps)^2\). Four upper parameters give a smaller
+bound, since the deficit is at least \(5/3-4\eps\) on three
+free parameters. Including the residual part gives upper bounds
+\(.3334,.4445\). Thus
+\[
+          \sg(J)\le(1+.3334+.4445)/3<.594.
+\]
+Equation~\eqref{two} proves the claim.
 For the uniform tree of \(K_4\), the two internal degrees have
 the same parity in eight of the sixteen trees, giving
 \(\sg(J)=0\). This finishes the proof.
@@ -505,12 +538,12 @@ The \(K_5\) row takes precedence.
 \toprule
 Endpoints or case & \(\E R_e\)\\
 \midrule
-\(K_5\) & .147\\
+\(K_5\) & .155\\
 Two ordinary & .09\\
-One ordinary and one terminal & .134\\
-Two terminals, both type \(D\) & .092\\
-Two terminals with companion incoming labels & .092\\
-Remaining two-terminal edges & .14\\
+One ordinary and one terminal & .1435\\
+Two terminals, both type \(D\) & .10136\\
+Two terminals with companion incoming labels & .10136\\
+Remaining two-terminal edges & .1495\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -519,7 +552,12 @@ multiple of the indicated event. Lemma~\ref{pairs} makes
 these choices possible. In the last row one incoming label
 is of type \(C\), and its fair coin is independent of the
 other incoming bit. Thus \(R_e\le L\) in that row.
-In \(K_5\) we have \(R_e\le.588\).
+In \(K_5\) we have \(R_e\le.62\).
+For later use write \(k_0=.155\) for the first row and
+\(w_0=.10136\) for the common mean of the two rows immediately
+above the last. We refer to edges in those two rows as weak
+edges. Every other terminal incidence outside \(K_5\) has cap
+\(L\).
 
 For an ordinary child \(u\) adjacent to a terminal \(v\)
 also require
@@ -529,9 +567,9 @@ also require
 Fill the target mean first on \(G_u E_v\) up to the cap
 \(L\), then on \(H_u E_v\) up to the same cap, using constants
 on these two events. The total capacity is at least
-\(L(.24)>.134\), and the first event offers at least
+\(L(.24)>.1435\), and the first event offers at least
 \(Lb/2\), by independence of the incoming bit. This leaves
-at most \(.134-Lb/2<.09\) for the second event.
+at most \(.1435-Lb/2<.09\) for the second event.
 
 \para{Cycle nodes}
 Denote the incoming groups by \(A,B'\), and let \(G_*\)
@@ -579,39 +617,39 @@ We prove that the distribution can be made with
 
 For type \(D\), Lemma~\ref{stars} gives
 \[
-              \E M_v\le (.147)(.639)<.094 .
+              \E M_v\le k_0(.639)=.099045 .
 \]
 For type \(C\), \(R_i\) is independent of the fair bit of
 \(i\) and of the horizontal tree. Thus
-\(\E M_v\le b/2=.1295\).
-Reserve \(t\) from each horizontal mean in the table.
-We can allocate the remainder as follows. A terminal can
-use \(.07376\) on each edge to an ordinary child. On a
-terminal-terminal edge the two ends can each use half the
-remainder, namely \(.01588\) or \(.03988\) outside \(K_5\).
-
+\(\E M_v\le b/2=.12955\).
+Reserve \(t\) from each horizontal mean. The available
+amounts on a mixed edge, a weak edge and a remaining
+terminal-terminal edge are respectively
+\[
+        p=.07522,\qquad q=.03308,\qquad s=.08122.
+\]
 \begin{itemize}
 \item In \(K_5\), divide each payment equally among the
 three edges. The two ends together use at most \(b/3\),
-and \(.147-b/3>t\).
-\item A terminal with at most one terminal neighbor can use
-only its ordinary neighbors, since \(2(.07376)>b/2\).
-\item With exactly two terminal neighbors, a type \(D\)
-terminal has capacity at least \(.07376+2(.01588)>.094\).
-A type \(C\) terminal has at most one companion neighbor.
-Its capacity is at least \(.07376+.01588+.03988>b/2\).
+and \(k_0-b/3>t\).
+\item A terminal with at most one terminal neighbor relies
+only on its ordinary neighbors, since \(2p>b/2\).
+\item With exactly two terminal neighbors, split the available
+amounts on the two shared edges equally. A type \(D\) terminal
+has capacity at least \(p+q>.099045\). A type \(C\) terminal
+has at most one companion neighbor, hence capacity at least
+\(p+(q+s)/2>b/2\).
 \item Outside \(K_5\) the four terminals induce no triangle.
 Three mutually adjacent terminals together with the root
 would give four edges leaving four vertices, impossible unless
 there is only one other vertex. Hence if a terminal has
-three terminal neighbors they have no other terminal neighbor
-and need none of their shared edges. Use the full remainders
-there. For type \(D\) this gives at least \(3(.03176)>.094\),
-and for type \(C\) at least \(.03176+2(.07976)>b/2\).
+three terminal neighbors, those neighbors need none of the
+shared edges. Use their full remainders. For type \(D\)
+this gives at least \(3q=.09924>.099045\), and for type
+\(C\) at least \(q+2s>b/2\).
 \end{itemize}
-The allocations are simultaneous, since every shared edge is
-shared equally, reserved for one end or unused. Choose proportions proportional to
-the allocated capacities, ignoring unused capacity.
+These allocations are simultaneous. At each terminal take
+proportions proportional to the capacities assigned to it.
 This proves \eqref{means} at degree nodes.
 
 \section{Paying at cycle nodes}\label{cycle}
@@ -658,68 +696,61 @@ Each of the three horizontal reductions is zero
 unless \(E_v\) occurs. They therefore contribute to \(M\)
 only on \(H_v\).
 
-In the \(K_5\) exception each horizontal reduction is at most
-\(.588\). By \eqref{old} and Lemma~\ref{stars},
+In \(K_5\) the cap is \(4k_0\), giving
 \[
-             \E M/2\le b/4+.588(3/16)< b-t.
+             \E M/2\le b/4+4k_0(3/16)< b-t.
 \]
 
-\para{A type D terminal outside the exception}
-Here \(\E V\le.147\).
-If at least two of \(f,g,k\) go to type \(D\) terminals,
-use the sum of their means and the largest remaining mean.
-By \eqref{old},
-\[
- \E M/2\le .147/4+(2(.092)+.14)/2=.19875
-            < b-t .
-\]
-Otherwise at most one horizontal reduction can exceed \(L\).
-For that edge \(w\), the excess above \(L\) is bounded by
-\((1-L)R_w\) with \(\E R_w=.092\). Use zero excess
-if there is no such edge. After capping, either pair contains
-at most \(2L\) in horizontal reductions on \(H_v\).
-Thus
-\[
-       \E M/2\le .147/4+Lh+(1-L)(.092)/2 < b-t .
-\]
+\para{A type \(D\) terminal outside the exception}
+The contribution of \(V\) to \(\E M/2\) is at most
+\(k_0/4\). On \(H_v\) bound the remaining maximum by
+\(\max(R_f,R_g+R_k)\). With no weak edge or just a weak
+\(f\) this is at most \(2L\), since \(2L\ge1\).
+With one weak edge in the other pair, it is at most \(L\)
+plus that reduction.
 
-\para{A type C terminal outside the exception}
-Write \(u=\E V\le b\). The older reduction \(V\) is a
-zero-one variable independent of the bit on \(i\) and of the
-current horizontal tree. There is at most one exceptional
-horizontal reduction \(R_w\) exceeding the cap \(L\), namely
-on an edge to the terminal with the companion of \(i\).
-Such a reduction, if present, is a constant times the
-indicator that both terminal cuts are even. Thus it depends
-only on the horizontal tree and the fair choice in the
-companion pair. In particular \(R_w\) is independent of
-\(V\). The same independence holds between \(H_v\) and
-\(V\), as \(H_v\) uses only the fair bit of \(i\) and the
-current tree. No independence of \(V\) from the other
-horizontal reductions is needed.
+With two weak edges there are two placements. If they are
+\(f,g\), the maximum is at most
+\(L+R_g+(1-L)R_f\), since \(R_f\le L+(1-L)R_f\).
+If they are \(g,k\), it is at most
+\(L+(1-L/2)(R_g+R_k)\), by the chord bound for
+\(\max(L,z)\) on \([0,2]\). With three weak edges simply
+sum their means. Consequently
+\begin{equation}\label{dnew}
+ \E M/2\le k_0/4+
+  \tfrac12\max\{2Lh,Lh+(2-L)w_0,3w_0\}.
+\end{equation}
+Subtracting this upper bound from \(b\) leaves \(.06831>t\).
 
-Cap the three horizontal reductions at \(L\). On \(H_v\)
-the resulting maximum is at most \(2L\) if \(V=0\)
-and at most \(1+L\) if \(V=1\). Off \(H_v\) only the
-older label can contribute. Hence the capped maximum is
-bounded everywhere by
-\[
-       V\ind_{(i,f)\text{ even}}+
-                       (2L-LV)\ind_{H_v}.
-\]
-If \(w=f\), restoring its excess requires an additional
-term only for \(V=1\), since \(1\le2L\).
-If \(w\) belongs to the other pair, this requires a term
-only for \(V=0\), since \(1+L\) already covers that pair
-when \(V=1\). In either case bound the extra term by
-\((1-L)R_w\) on the indicated event. Independence,
-\(u<1/2\) and \eqref{old} give
-\[
- \E M/2\le u/4+Lh(1-u/2)+(1-L)(1-u)(.092)/2 .
-\]
-Its slope \(1/4-Lh/2-(1-L)(.092)/2\) is positive. At \(u=b\),
-subtracting it from \(b\) gives \(1544237/25000000>t\).
-This proves \eqref{target} for every first cycle.
+\para{A type \(C\) terminal outside the exception}
+Let \(u=\E V\le b\). The older reduction \(V\) is binary
+and independent of the bit on \(i\) and the local tree
+jointly. At most one weak edge is present, going to the
+terminal with the companion of \(i\). Its reduction \(R_w\)
+depends only on the local tree and that companion pair.
+Thus \(V\) is independent of \(H_v\) and \(R_w\) jointly.
+
+First charge \(V\ind_{(i,f)\text{ even}}\) as in
+\eqref{old}. The excess vanishes off \(H_v\). On \(H_v\)
+it equals \(\max(R_f,R_g+R_k-V)\), with the following
+bounds.
+\begin{itemize}
+\item Without a weak edge the excess is at most \(2L-LV\).
+\item For weak \(f\), it is at most \(2L\) if \(V=0\)
+and \(\max(R_f,2L-1)\le 2L-1+(2-2L)R_f\) if \(V=1\).
+\item For weak \(g\) or \(k\), it is at most \(L+(1-V)R_w\).
+\end{itemize}
+Independence and nonnegativity therefore give
+\begin{equation}\label{cnew}
+ \E M/2\le u/4+\tfrac12
+ \max\left\{\begin{aligned}
+  &(2-u)Lh,\\
+  &(2L-u)h+2(1-L)u w_0,\\
+  &Lh+(1-u)w_0
+ \end{aligned}\right\}.
+\end{equation}
+All three affine bounds, including \(u/4\), are increasing.
+At \(u=b\) the net reduction is greater than \(.0689\).
 
 \subsection{Consecutive cycle nodes}
 Let \(j\ge1\). At an interior child of the previous chain
@@ -736,29 +767,60 @@ The common reduction on \(f,g\) can be positive only when
 \((a,c)\) is odd, in which case the two new parities are equal.
 Condition on the choices above the previous node and its
 reduction coin. The fair choice of \(f\) or \(g\) remains
-independent. Thus the common reduction contributes at most
-\(\beta_{j-1}/2\) in expectation to the maximum, counting it
-only once. Each of \(R_a,R_c\) can contribute only with
-conditional probability \(1/2\). It follows that
+independent. If \(a,c\) have the same bit then the common
+reduction vanishes and exactly one group is even. If their
+bits differ then both groups are even with probability \(1/2\)
+and otherwise neither is even. Hence the exact identity
+\begin{equation}\label{overlap}
+ \E M/2=\bigl(\beta_{j-1}+\E R_a+\E R_c-
+ \E[\min(R_a,R_c)\ind_{(a,c)\text{ odd}}]\bigr)/4 .
+\end{equation}
+
+We need a correlation fact. At any cycle node \(N\), its common
+reduction \(U_N\) and the preliminary reduction of any incoming
+type \(C\) label \(i\) satisfy
+\begin{equation}\label{positive}
+                    \E[U_N R_i]\ge \E U_N\,\E R_i.
+\end{equation}
+It suffices to check the event \(G_*\) before thinning.
+Immediately below a degree node the only possible \(C\)
+label is an older terminal label. Its reduction is independent
+of its bit and the local tree jointly. At an interior child
+of a chain the two fresh coins are independent of the older
+common reduction. At an end child, write the inherited pair
+as \(a,c\) and the fresh pair as \(f,g\), as above. For
+\(i=f\) or \(g\), \(R_i=1\) forces \(a,c\) odd, so the
+conditional probability of \(G_*\) is \(1/2\), at least its
+unconditional probability. For \(i=a\) or \(c\), the parity
+of \(a,c\) is independent of \(R_i\). Indeed this pair
+containing a \(C\) label either combines an older bit with
+a fresh one from a different node, or uses bits from two
+different links at the same node. In the former case the
+newer bit is fair even given the older bit and \(R_i\),
+since a link reduction ignores its own fresh bits. In the
+latter both link coins are independent of \(R_i\). Averaging
+over \(f,g\) proves \eqref{positive}.
+
+If \(j=1\), at least one of \(a,c\) has type \(D\). More
+generally whenever one has type \(D\), dropping the overlap
+term leaves net reduction at least
+\(.24-(2b+k_0)/4=.0717\).
+Otherwise \(j\ge2\) and one label was introduced two levels
+above the current node. Its bit is fair conditional on both
+reductions and the other bit, by the same fresh-bit argument.
+The reductions are binary. If introduced together they are
+equal, and otherwise \eqref{positive} applies at the newer
+introducing node. In both cases the overlap is at least
+\(\E R_a\,\E R_c/2\). Since \(x+y-xy/2\) is increasing
+on the unit square, the net reduction is bounded below by
 \[
-           \E M/2\le(\beta_{j-1}+\E R_a+\E R_c)/4 .
+ \begin{cases}
+ .25-(.24+2b-b^2/2)/4>.06884,&j=2,\\
+ .25-(.25+.25+b-.25b/2)/4>.06832,&j\ge3 .
+ \end{cases}
 \]
-When \(j=1\) at least one of \(a,c\) was introduced at a
-degree node or the initial bundle. When \(j\ge3\) at least
-one was introduced at the cycle node two steps above.
-The following bounds prove \eqref{target}. For the last row,
-the mean two steps above is \(.24\) or \(.25\).
-\begin{center}
-\begin{tabular}{ccc}
-\toprule
-\(j\)&\(\beta_j\)&Upper bound for \(\E M/2\)\\
-\midrule
-1& .24 & \((2b+.147)/4\)\\
-2& .25 & \((.24+2b)/4\)\\
-\(\ge3\)& .25 & \((.25+.25+b)/4\)\\
-\bottomrule
-\end{tabular}
-\end{center}
+Here the mean two levels above is at most \(.25\) for
+\(j\ge3\). This proves \eqref{target}.
 Thus \eqref{means} and \eqref{odd} hold throughout the
 hierarchy. This proves the edge bounds. We now complete the construction.
 
@@ -960,6 +1022,8 @@ has the asserted coordinatewise bound. For a given metric
 choose a cheapest member and shortcut an Euler circuit.
 This proves Theorem~\ref{main}. \qed
 
+\input{fractional}
+
 \section{What prevents a direct proof of seven fifths?}
 The first obstruction already appears at a single cut.
 
@@ -1087,7 +1151,7 @@ account of eight-edge cuts.
 The proof uses exact rational estimates. The accompanying
 scripts check rational inequalities and finite examples.
 The smallest slack in the first-cycle calculation is
-\(1/100000\), in the type \(D\) case with at least two
+\(3/100000\), in the type \(D\) case with three
 type \(D\) neighbors. The terminal allocation check includes
 all triangle-free graphs on the four terminals and all choices
 of types and companion matchings. Additional tests enumerate
@@ -1100,10 +1164,15 @@ marginals by a residual distribution.
 For a seven-city example, expand the initial placeholder into
 two children by a doubled link, the first child by \(K_5\),
 and one of its children by another doubled link.
-Compression reduces 840 outcomes to 13. An exact packing of
-joins gives 92 distinct labelled tours. The test checks
+Compression reduces 840 outcomes to a short list. An exact
+packing of joins produces a distribution of labelled tours. The test checks
 connectivity, even degrees and all 14 expected label
 multiplicities directly. These finite checks are diagnostics.
+For the fractional extension we check the Bernstein coefficients,
+the three quadratic maxima, all 41 vertices of the terminal
+allocation polytope, and the allocations with the new constants. For the 54-city example we verify the block
+cut inequalities and the full column rank of the 87 support
+variables under the exposing equalities.
 The general proof is independent of the enumeration.
 
 \begin{thebibliography}{9}
@@ -1126,7 +1195,10 @@ for metric TSP}, \ar{2212.06296}.
 \bibitem{KT} N. Klein and M. Taziki, \emph{Dual charging
 for half-integral TSP}, APPROX/RANDOM 2025, article 21,
 \href{https://doi.org/10.4230/LIPIcs.APPROX/RANDOM.2025.21}{doi:10.4230/LIPIcs.APPROX/RANDOM.2025.21}.
+Full version \ar{2507.17999}.
 \bibitem{Sch} A. Schrijver, \emph{Combinatorial Optimization.
 Polyhedra and Efficiency}, Springer, 2003.
+\bibitem{Song} Z. Song, \emph{A sharper explicit bound on the
+subtour-LP integrality gap for metric TSP}, \ar{2609.34600}.
 \end{thebibliography}
 \end{document}

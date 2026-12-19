@@ -1,13 +1,13 @@
-# Why the half-integral assumption matters
+# How far the two bounds reach
 
-The theorem quantifies over all feasible **half-integral** subtour points. The metric and the pattern of tight cuts are arbitrary. For an LP gap bound on a given metric, one needs control relative to the optimal LP value.
+The [manuscript](main.pdf) gives two proposed guarantees relative to the cost of the supplied subtour point. To obtain an LP gap bound on a metric, we can apply the relevant guarantee to an optimum.
 
-There are two obstacles to applying this proof to a general optimum.
+- **1.48862** applies when every entry belongs to $\{0,1/2,1\}$. Every tight cut then has exactly four labels after splitting unit edges.
+- **1.49** allows arbitrary rational entries subject to a cut condition. Whenever a cut with at least two cities on each side has value below three, its value must be two and its crossing entries must be half-integral. In particular, the degrees in the support graph can be unbounded. Section 10 gives a [54-city example](checks/quarters.py) with a unique optimal solution using quarters and arbitrarily large extensions.
 
-1. The proof creates $2x_e$ labelled copies of each edge. This gives degree four and exactly four labels on each tight cut. A coordinate of $1/3$ would call for $2/3$ of a copy. Clearing a larger denominator changes the degree, the sizes of the minimum cuts and the local probability estimates.
-2. Changing the LP solution can increase its cost. Even replacing an optimum by a mixture of feasible half-integral points can lose more than the improvement from $1.49$ to $1.48996$.
+The cut condition has two roles. A cut of value at least three can be covered by assigning at least $x_e/3$ to the parity correction on each edge. At a proper tight cut, four half labels permit the pair choices that coordinate the two sides. More work is needed for cuts strictly between two and three and for proper tight cuts with other crossing entries.
 
-The following small metric makes the second issue explicit. The [exact check](checks/scope.py) uses only integer and rational arithmetic.
+The following metric also shows why changing the LP solution alone can cost too much. The [exact check](checks/scope.py) uses only integer and rational arithmetic.
 
 ## Nine cities
 
@@ -26,7 +26,7 @@ $$
 c_e=5+\mathbf 1_{e\notin H}+\mathbf 1_{e\in\delta S}-\mathbf 1_{e\in U}.
 $$
 
-All off-diagonal costs are between 4 and 7, so the strict triangle inequalities hold. Take $x$ to be 1 on $U$, $1/3$ on $A$, $2/3$ on $B$ and zero elsewhere. The checker verifies the degrees and all 255 nontrivial cuts up to complementation.
+All off-diagonal costs are between 4 and 7, so the strict triangle inequalities hold. Take $x$ to be 1 on $U$, $1/3$ on $A$, $2/3$ on $B$ and zero elsewhere. The checker verifies the degrees and all 255 nontrivial cuts up to complementation. The proper cut of $S$ is tight and has four entries of $1/3$ and one entry of $2/3$ across it. Thus this optimum is outside both classes.
 
 ## Why the optimum is unique
 
@@ -52,4 +52,4 @@ The cut of $S$ now has value $6t$, forcing $t=1/3$. This proves uniqueness. In p
 
 Costs are integral, so the objective of a half-integral point is a multiple of $1/2$. The best such objective is at least $42.5$ by uniqueness. Equality is attained by putting 1 on $U$, half on 13, 17, 25, 27, 38, 45, 46, 68 and zero elsewhere. The checker verifies all cuts for this point too.
 
-The bound obtained by substituting the cheapest half-integral point is $1.48996\cdot42.5=63.3233$. The desired general guarantee here is $1.49\cdot42=62.58$. The substitution alone therefore does not prove the desired guarantee. The actual tour 0–6–1–4–5–3–8–2–7–0 costs 43, which is optimal by integrality and uniqueness of the fractional optimum. This instance only rules out that transfer argument. It easily satisfies the proposed general bound.
+The bound obtained by substituting the cheapest half-integral point is $1.48862\cdot42.5=63.26635$. The desired general guarantee here is $1.49\cdot42=62.58$. The substitution alone therefore does not prove the desired guarantee. The actual tour 0–6–1–4–5–3–8–2–7–0 costs 43, which is optimal by integrality and uniqueness of the fractional optimum. This instance only rules out that transfer argument. It easily satisfies the proposed general bound.

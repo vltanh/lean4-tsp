@@ -51,6 +51,7 @@ def edge(i,j):
 check(all(edge(i,k)<edge(i,j)+edge(j,k) for i,j,k in permutations(V,3)))
 check(verify(optimal)==5*len(V)+2-len(U)==42)
 check(tight_rank()==9)
+check(sorted(optimal[e] for e in support if crosses(e,S))==[Q(1,3)]*4+[Q(2,3)])
 check(any((2*v).denominator!=1 for v in optimal.values()))
 # Uniqueness and the half-unit grid force cost >= 42.5 on every
 # half-integral point. Verify a point attaining that lower bound.
@@ -59,6 +60,6 @@ check(verify(competitor)==Q(85,2))
 tour = "0614538270"
 check(set(tour[:-1])==set(V) and len(tour)==10 and tour[0]==tour[-1])
 check(sum(edge(i,j) for i,j in zip(tour,tour[1:]))==43)
-check(Q("1.48996")*Q(85,2)>Q("1.49")*42)
+check(Q("1.48862")*Q(85,2)>Q("1.49")*42)
 print("Strict metric, 255 cuts per witness, rank 9 on 9 free variables")
 print("LP optimum 42, best half-integral point 85/2, optimal tour 43")

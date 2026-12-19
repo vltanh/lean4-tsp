@@ -111,7 +111,7 @@ def audit():
             tours[tuple(((s>>i)&1)+((join>>i)&1) for i in range(m))] += weight*p
     check(sum(tours.values())==1 and min(tours.values())>0)
     means = [sum(x[i]*p for x,p in tours.items()) for i in range(m)]
-    check(all(x<=y<=Q(".74498") for x,y in zip(means,bound)))
+    check(all(x<=y<=Q(".74431") for x,y in zip(means,bound)))
     print("Cities",len(verts),"labels",m,"initial outcomes",len(outcomes))
     print("Retained outcomes",len(weights),"distinct tours",len(tours))
     print("Maximum expected label multiplicity",max(means),"certificate",max(bound))

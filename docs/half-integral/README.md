@@ -1,34 +1,36 @@
-# Two-factor perturbations for half-integral metric TSP
+# Two-factor perturbations for metric TSP with tight cuts
 
-[Manuscript](main.pdf) · [LaTeX source](main.tex) · [Nine-city example](scope.md) · [Exact checks](checks/)
+[Manuscript](main.pdf) · [Main proof](main.tex) · [Fractional extension](fractional.tex) · [Scope](scope.md) · [Exact checks](checks/)
 
-**Question.** Can one round every half-integral subtour point below 1.49, even with arbitrary nesting of tight cuts?
+**Question.** How far below 1.5 can we round a supplied subtour point when tight cuts can nest arbitrarily?
 
-**Proposed answer.** For a supplied feasible point $x$ with entries in $\{0,1/2,1\}$, Theorem 1.1 constructs a polynomial-size distribution of connected spanning even multigraphs with expected multiplicities at most $1.48996x$. Choosing a cheapest member and shortcutting gives a deterministic polynomial-time rounding guarantee for rational metric costs.
+**Proposed answers.** The draft constructs a polynomial-size distribution of connected spanning even multigraphs with expected edge multiplicities bounded coordinatewise by $\rho x$. For rational metric costs, choosing a cheapest member and shortcutting gives a deterministic polynomial-time guarantee of $\rho$ times the cost of the supplied point.
 
-The manuscript is a research draft. The general proof awaits independent review and has no Lean formalization. The scripts check constants and examples. They do not implement the full polynomial-time algorithm.
-
-## What changed
-
-| Result | Factor | Scope |
+| Result | Factor | Hypothesis on the supplied point |
 | --- | ---: | --- |
-| [Klein and Taziki, Theorem 1](https://doi.org/10.4230/LIPIcs.APPROX/RANDOM.2025.21) | 1.49776 | Expected cost of maximum-entropy rounding on a half-integral optimum |
-| [Original draft](https://github.com/vltanh/lean4-tsp/blob/c4be6a59e2ea477835ef31b981498238994b6953/docs/half-integral/main.pdf) | 1.49000 | Existence of a distribution for every feasible half-integral point |
-| Current draft | 1.48996 | Same class, with a deterministic construction of the distribution |
+| Theorem 1.1 | **1.48862** | Every entry is 0, 1/2 or 1. |
+| Theorem 1.2 | **1.49000** | Every cut with at least two cities on each side has value at least three or has value two with half-integral crossing entries. All entries are rational. |
 
-The factor decreases by 0.00004 from the first draft. The main new argument is constructive. It computes local tree laws with exact rational marginals, then preserves the expected cost certificate separately on every label while shrinking the list of outcomes. The running-time proof makes no practical performance claim.
+These results await independent review. The repository contains the proof and finite checks. A Lean formalization and a full implementation of the rounding algorithm remain open.
 
-The result gives an integrality-gap bound when there is a half-integral optimum. It leaves the 1.49 question for arbitrary fractional optima open. The [nine-city metric](scope.md) has LP value 42 and best half-integral value 42.5. Even the small margin below 1.49 is insufficient to justify switching to that point.
+## Comparison and scope
+
+[Klein and Taziki, Theorem 1](https://doi.org/10.4230/LIPIcs.APPROX/RANDOM.2025.21) prove 1.49776 in expectation given a half-integral optimum. Our [original existence draft](https://github.com/vltanh/lean4-tsp/blob/c4be6a59e2ea477835ef31b981498238994b6953/docs/half-integral/main.pdf) proposed 1.49. The [first constructive version](https://github.com/vltanh/lean4-tsp/blob/fbd9a3a0cf6289275a2f3aae7819f71418944878/docs/half-integral/main.pdf) proposed 1.48996. Theorem 1.1 lowers the latter by 0.00134 and the published benchmark by 0.00914. The proof uses a different sampling distribution, improves the parity estimate at adjacent terminals and accounts for overlapping payments between successive cycle nodes.
+
+Every half-integral point satisfies Theorem 1.2 because its cuts have integer values. The larger class also includes a 54-city strict metric whose unique LP optimum uses quarters. Subdividing unit edges gives examples of arbitrarily large order. Uniqueness rules out obtaining these points by mixing feasible half-integral points.
+
+An LP gap bound follows when the supplied point is optimal. Finding a qualifying optimum is a separate problem. The [nine-city metric](scope.md) illustrates why switching to a half-integral point can lose too much. The general 1.49 question remains open.
 
 ## Reading the proof
 
 | Sections | What to check |
 | --- | --- |
-| 1–2 | Doubling the entries gives a four-regular multigraph. Every tight cut is represented by a node or an interval of a chain. |
-| 3–4 | A random 2-factor changes conditional tree marginals. The exterior pairing depends on the laws of earlier choices. Realized choices stay independent across nodes. |
-| 5–7 | The preliminary reductions determine all later obligations. The two smallest cycle margins are $1/100000$, and the smallest terminal capacity margin is $1/50000$. |
-| 8 | Work on the smallest face of the tree polytope containing the target. Correct the approximate law by a small residual mixture. Retain at most $|E(G)|+1$ prefixes before decomposing parity corrections into joins. |
-| 9–10 | An eight-city example limits the chosen correction with a uniform floor. It supplies no lower bound on the general integrality gap. |
+| 1–2 | Doubling a half-integral point gives a four-regular multigraph. Every tight cut is represented by a node or an interval of a chain. |
+| 3–4 | A random 2-factor changes conditional tree marginals. The exterior pairing depends only on earlier probability laws. |
+| 5–7 | Preliminary reductions determine all later obligations. The smallest cycle margin is $3/100000$. The smallest terminal capacity margin is $39/200000$. |
+| 8 | Compute rational tree laws, repair the marginals and preserve all edge expectations while compressing the support. |
+| 9–10 | Extend the 2-factor and parity estimates to arbitrary support degrees. Allocate corrections by edge mass. Verify the example with quarters. |
+| 11–12 | An eight-city example limits the chosen correction with a uniform floor. It supplies no lower bound on the general integrality gap. |
 
 ## Reproduce
 
@@ -45,6 +47,8 @@ Each check compares its output with the corresponding text file under [checks](c
 - [Hierarchy](checks/hierarchy.py) enumerates all 46,505 labelled four-regular, four-edge-connected loopless multigraphs of orders 3 through 7. It checks the representation of all tight cuts.
 - [Outcomes](checks/outcomes.py) enumerates five small hierarchies, testing connectivity, marginal probabilities, reductions and odd tight cuts.
 - [Octahedron](checks/wheel.py) tests two more hierarchies and a nonzero marginal repair on the face containing 24 of the 45 spanning trees. It uses explicit enumeration and perturbed weights to test the repair step.
-- [Obstruction](checks/obstruction.py) checks all 384 outcomes on the eight-city example of Section 9.
+- [Obstruction](checks/obstruction.py) checks all 384 outcomes on the eight-city example of Section 11.
 - [Construction](checks/construction.py) compresses 840 outcomes to 13 and packs joins to produce 92 distinct labelled tours on seven cities. It checks all 14 edge bounds. Enumeration substitutes for the general probability and join oracles in this small test.
 - [Scope](checks/scope.py) checks both feasible witnesses, uniqueness and the optimal tour in the nine-city example.
+- [Fractional estimates](checks/fractional.py) checks the exponential bounds, Bernstein coefficients, quadratic maxima, all 41 vertices of the terminal allocation polytope and the weighted allocations in Section 9.
+- [Quarters](checks/quarters.py) checks the 12-vertex base cuts, all 1,524 proper nonempty block subsets, the strict metric and a full-rank system on 87 support edges.
