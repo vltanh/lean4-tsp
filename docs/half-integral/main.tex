@@ -38,7 +38,11 @@ guarantees. An example with a unique optimal solution using
 quarters separates the second class from mixtures of the first.
 A separate computer-assisted argument gives \(1.49\) for
 third-integral cycle cuts and certain expansions of a core.
-It handles cuts of value \(8/3\) and tight cuts with thirds.
+It permits arbitrary rational weights in the core. An elementary
+argument gives \(1.49\) when contracting disjoint unit paths
+leaves a supplied Hamiltonian cycle distribution that uses
+different ends of each path with probability at least \(4/53\).
+At probability \(1/2\) the same proof gives \(7/5\).
 On Pritchard's Fibonacci family we obtain the sharp bound
 \(10/9\) by replacing a path and interpolating tour lists.
 A random 2-factor perturbs local spanning-tree marginals. Two
@@ -96,7 +100,17 @@ of cuts excluded by Theorem~\ref{general}. Its proof uses
 In Section~\ref{fib}, a family of extreme points with cut
 values tending to two shows a limitation of the fixed lower
 bound on parity corrections. Theorem~\ref{fibproof} handles
-this family separately.
+this family separately. Section~\ref{pathlaw} gives a
+short independent argument. It removes both cut restrictions
+for disjoint unit paths over a supplied cycle distribution
+with a local separation guarantee. The contracted graph
+need not admit such a distribution in general.
+Theorem~\ref{patheul} also accepts a distribution dominated
+by \(1.05\) times the contracted point with a local
+odd-parity guarantee of \(1/4\). Proposition~\ref{lift}
+reduces the general question to points with a perfect
+matching of units, arbitrarily small positive remaining
+entries and no proper tight cuts except those of the pairs.
 
 \para{Comparison}
 Karlin, Klein and Oveis Gharan \cite{KKO} obtained \(1.49993\)
@@ -1041,6 +1055,7 @@ This proves Theorem~\ref{main}. \qed
 \input{fractional}
 \input{thirds}
 \input{fibonacci}
+\input{paths}
 
 \section{What prevents a direct proof of seven fifths?}
 The first obstruction already appears at a single cut.

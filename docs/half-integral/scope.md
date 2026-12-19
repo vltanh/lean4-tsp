@@ -1,16 +1,20 @@
 # How far the rounding arguments reach
 
-The [manuscript](main.pdf) gives four proposed guarantees relative to the cost of the supplied subtour point. To obtain an LP gap bound on a metric, we can apply the relevant guarantee to an optimum.
+The [manuscript](main.pdf) gives proposed guarantees relative to the cost of the supplied subtour point. To obtain an LP gap bound on a metric, we can apply the relevant guarantee to an optimum.
 
 - **1.48862** applies when every entry belongs to $\{0,1/2,1\}$. Every tight cut then has exactly four labels after splitting unit edges.
 - **1.49** allows arbitrary rational entries subject to a cut condition. Whenever a cut with at least two cities on each side has value below three, its value must be two and its crossing entries must be half-integral. In particular, the degrees in the support graph can be unbounded. Section 10 gives a [54-city example](checks/quarters.py) with a unique optimal solution using quarters and arbitrarily large extensions.
-
 - **1.49** also applies to [third-integral cycle cuts and certain core expansions](thirds.tex). Section 11 uses a distribution of signed corrections on triples. The theorem requires a particular decomposition, which is available in the nine-city example below and in an [eleven-city example](checks/thirds_examples.py).
 - **10/9** applies to [Pritchard's Fibonacci extreme points](fibonacci.tex) with no bound on the denominator. Section 12 reduces the infinite family to eight lists of tours on at most sixteen cities. The factor is sharp across this family.
+- **1.49** applies after [contracting disjoint unit paths](paths.tex) given either of two distributions on the contracted point. With an exact Hamiltonian cycle law, the probability of using different ends of each path must be at least $4/53$. At $1/2$ the factor improves to **7/5**. With tours dominated by 1.05 times the contracted point, the probability of odd multiplicity at both ends must be at least $1/4$.
 
 ## What remains for general metric TSP
 
-The cut condition in Theorem 1.2 has two roles. A cut of value at least three can be covered by assigning at least $x_e/3$ to the parity correction on each edge. At a proper tight cut, four half labels permit the pair choices that coordinate the two sides. Section 11 handles both types of exceptions simultaneously in its class. Its correction gives at least $3x_e/8$ on each edge, enough for cuts of value at least $8/3$. Arbitrary cores and general values between two and three remain outside this argument.
+Proposition 13.3 gives one sufficient target. Fix any positive threshold, for example $1/100$. It suffices to round **every supplied feasible point** whose entries are all strictly between zero and the threshold and whose proper cuts all exceed two. A reduction by copying cities, perturbing and projecting transfers this guarantee to arbitrary points with no loss. The smaller class still has cuts arbitrarily close to two. A theorem requiring an optimal point in that class would not suffice since the perturbation need not preserve optimality.
+
+Theorems 13.1 and 13.2 place no restrictions on cut sizes or denominators. Their hypotheses can fail. Splitting every city into two and dividing each old edge equally among the four possible pairs of ends gives a feasible point. Contracting the unit edges recovers any starting point, including the six-city example of gap $10/9>1.05$. On that example neither required distribution exists on the contracted point. This concerns the hypotheses for a supplied point. It does not rule out a different optimum or a different rounding argument.
+
+The cut condition in Theorem 1.2 has two roles. A cut of value at least three can be covered by assigning at least $x_e/3$ to the parity correction on each edge. At a proper tight cut, four half labels permit the pair choices that coordinate the two sides. Section 11 handles both types of exceptions simultaneously in its class. Its correction gives at least $3x_e/8$ on each edge, enough for cuts of value at least $8/3$. Cuts crossing several blocks are handled by a separate argument in Section 11.5. This allows arbitrary rational core weights under the local probability conditions on the supplied cycles.
 
 For Pritchard's points there are cuts of value $2+2/F_t$, where $F_t$ is a Fibonacci number. Covering every nontight cut solely by a fixed lower bound $\lambda x_e$ would require $\lambda\ge 1/(2+2/F_t)$. When $F_t>49$ this exceeds $0.49$. With initial marginals $x$, this exceeds the entire expected correction budget on each edge. The limitation applies to this proof strategy. The tour lists show that the family itself admits a much stronger bound.
 

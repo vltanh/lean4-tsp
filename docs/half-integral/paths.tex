@@ -1,0 +1,331 @@
+\section{An elementary bound with no cut or denominator condition}\label{pathlaw}
+
+Here we give an independent reduction for general rational
+points. It makes no assumption on the values of cuts.
+It needs a particular distribution on a smaller graph.
+This section does not use the finite certificates.
+
+\begin{theorem}\label{pathmain}
+Start with at least three vertices and a supplied rational
+distribution of Hamiltonian cycles, with edge marginals
+\(x_e\). At any collection of vertices replace each vertex
+\(v\) by a nonempty path of unit edges. Partition its old
+incidences into two groups of mass one and attach each group
+to a different end of the path. Retain the old edge weights,
+allowing parallel edges. Write \(x\) also for the expanded
+point. Suppose that at each replaced vertex the probability
+\(p_v\) that the sampled cycle uses different ends is at
+least \(p>0\). Then a deterministic polynomial-time
+construction gives a distribution of tours dominated by
+\((1+q)x\), where
+\[
+ q=\max\left\{\frac{2-2p}{4-3p},\frac{1}{2+p}\right\}.
+\]
+In particular \(p\ge4/53\) gives \(1.49\) and
+\(p\ge1/2\) gives \(7/5\).
+\end{theorem}
+
+\begin{proof}
+Path replacement preserves feasibility by the internal
+cut argument of Section~\ref{thirds}. Take the sampled
+cycle with its endpoints moved as prescribed, and add one
+copy of every path. The result \(T\) is connected with
+marginals \(x\). Call a path good when both its ends
+receive one selected incidence each, and bad otherwise.
+The odd vertices of \(T\) are exactly the two ends of each
+bad path. Give the old edges correction \(q x_e\). On
+each edge of the path at \(v\) give correction
+\[
+  1-q\quad\text{if bad},\qquad
+  1-q-\frac{1-2q}{p_v}\quad\text{if good}.
+\]
+The expectation is \(q\). Since \(q\le1/2\), the first
+term in the maximum defining \(q\) ensures that every
+path edge gets at least \(q/2\).
+
+Consider a cut odd for \(T\). Counting path edges with
+multiplicity one, it crosses an odd number of bad path
+edges. If at least three path edges cross, one contributes
+\(1-q\) and two more together contribute at least \(q\).
+If just one crosses, feasibility gives at least one unit
+of old mass, which suffices as well.
+
+It remains to consider exactly two crossing path edges.
+One belongs to a bad path and the other to a good path,
+say at \(v\). In particular two distinct paths split, once
+each. Write \(h\) for the total old mass crossing the cut.
+We claim that
+\begin{equation}\label{hpath}
+                   h\ge 1-p_v .
+\end{equation}
+The cut is fixed in this calculation. Take a fresh draw
+of the original cycle. If there are intact vertices on
+both shores, a cycle with zero crossing old edges can
+change shores only at the two split vertices. Both must
+effect a change, so both must be good. Thus the expected
+number of crossing old edges is at least \(1-p_v\).
+If all intact vertices lie on one shore, the two groups
+on the other shore have total mass two. They can be
+joined to each other at most once in the sampled cycle.
+Such a join is impossible when the group at \(v\) receives
+no selected incidence. This has probability \((1-p_v)/2\)
+since the group has mean one and receives zero, one or
+two incidences. Subtracting twice the expected number of
+joins from two proves \eqref{hpath} again.
+
+The correction therefore totals at least
+\[
+ 2(1-q)-\frac{1-2q}{p_v}+q(1-p_v)
+   =1+(1-p_v)\left(q-\frac{1-2q}{p_v}\right)\ge1 ,
+\]
+where the second term in the maximum defining \(q\)
+gives the last inequality. Apply the join decomposition
+of Section~\ref{construct} to each outcome. All the
+computations are polynomial in the supplied description.
+\end{proof}
+
+\para{How this applies to an arbitrary point}
+If the unit edges already form a cycle, the point is
+integral. Otherwise the unit edges form disjoint paths.
+Contract them, keeping isolated vertices. Each path has
+two exterior groups of mass one, since interior vertices
+have no residual degree and no other edge can join its
+ends unless the path spans all cities. This follows by
+applying the subtour inequality to the path. The contracted
+point has degree two and inherits the cut inequalities.
+When it admits the stated distribution, the theorem applies
+directly. The hypothesis is substantive. Without unit edges
+it would require the point itself to be an average of
+Hamiltonian cycles. If just two paths remain after contraction, their
+end-to-end masses form a doubly stochastic two-by-two
+matrix. Decompose it into the two perfect matchings
+to get Hamiltonian cycles on the expanded graph. If one
+component is an isolated vertex, both path ends must
+attach to it with unit mass.
+
+\para{A family near the threshold}
+Take a cycle of at least four core vertices, with a path
+at each vertex. Give its ends names 0 and 1. For
+\(0<p<1\), with probability \(p\) choose a common
+uniform bit for all vertices and use that end for the
+outgoing edge and the other for the incoming edge.
+Otherwise choose a common uniform bit and use it for
+both incidences at every vertex. These are four labelled
+cycles on the contracted graph. Every end has mass one,
+and \(p_v=p\). To obtain cuts approaching two,
+mix two different cyclic
+orders, giving the second order weight \(\eta\). Choose
+a pair adjacent only in the first order. The two whole
+paths of the pair have cut value \(2+2\eta\). Each
+individual path still has cut value two with crossing
+weights of unrestricted denominator. The separate bit
+choice can be made in either order, so \(p_v\) stays
+fixed even as \(\eta\) tends to zero.
+
+\subsection{Allowing a distribution of more expensive tours}
+The smaller point can even lie outside the convex hull of
+Hamiltonian cycles. Here is a version in which the starting
+tour may repeat edges and visit vertices several times.
+
+\begin{theorem}\label{patheul}
+Let the core be any rational subtour point \(x\) on at
+least three vertices. Supply a rational distribution of
+tours dominated by \(1.05x\). Replace vertices by paths as
+in Theorem~\ref{pathmain}. At each replaced vertex \(v\),
+suppose the probability \(p_v\) that both groups have odd
+selected multiplicity is at least \(1/4\). Then one can
+construct in deterministic polynomial time a distribution
+of tours dominated by \(1.49\) times the expanded point.
+\end{theorem}
+\begin{proof}
+Set \(\alpha=1.05\), \(\epsilon=.05\). Call the odd-odd
+case good. Both groups have the same parity. Take a
+sampled core tour and one copy of each path as before.
+Give old edges correction \(.44x_e\), bad path edges
+\(.56\), and good path edges \(.56-.07/p_v\).
+Expected correction on path edges is \(.49\) and the
+minimum there is \(.28\). The same argument handles all
+odd cuts except those crossing one bad path edge and one
+good path edge.
+
+Let \(v\) denote the good vertex on this outcome and
+\(w\) the other split vertex. As in \eqref{hpath}, fix
+the cut and take a fresh core tour \(C\). Write \(H\)
+for its number of crossing old edges with multiplicity,
+and \(s_i=\deg_C(i)/2-1\). Then \(s_i\) is a nonnegative
+integer with expectation at most \(\epsilon\). We claim
+\[
+             \alpha h\ge \E H\ge1-p_v-5\epsilon .
+\]
+When both shores have intact vertices and \(H=0\), if
+both split vertices have degree two, both must be good.
+Indeed an Euler circuit visits each of them just once
+and must change shores twice. Thus the probability of
+\(H>0\) is at least \(1-p_v-2\epsilon\).
+
+Otherwise take the shore with no intact vertices. Let
+\(A,B\) be the selected multiplicities at its two groups
+at \(v,w\), and \(R\) the number of old edges joining
+these groups. We have
+\[
+ H=A+B-2R,\qquad
+ R\le\ind_{A>0}+s_v+s_w .
+\]
+For the latter inequality at least two incidences at
+\(v,w\) together must go to the rest of the core by
+connectedness and evenness. The inequality then follows
+from their degree sum if \(A>0\), and \(R=0\) otherwise.
+Since \(2\ind_{A>0}\le A+\ind_{A\ {\rm odd}}\) and
+\(\E B\ge2-\alpha\) by the opposite group's upper bound,
+taking expectations gives the claim.
+
+The correction on the cut is thus at least
+\[
+        1.12-.07/p_v+\frac{.44}{1.05}\max(0,.75-p_v).
+\]
+This is concave on each of \([1/4,3/4]\) and \([3/4,1]\).
+At \(1/4,3/4,1\) it exceeds \(1.04,1.02,1.04\),
+respectively. The join decomposition finishes the proof.
+\end{proof}
+
+For an example take the triangular prism of
+Section~\ref{fib} at \(t=3\). Let \(z\) be the average of
+the three Hamiltonian cycles that use two of its three
+within-pair edges. Each of the nine edges has mean \(2/3\).
+The point \(x=(5z+x^{(3)})/6\) has cost \(10-1/6\) under
+the sharpness metric, below every Hamiltonian cycle.
+Yet \(z\le1.05x\), since the smallest positive mass is
+\(23/36\). Split each incidence at one chosen vertex into
+two equal parallel copies, one for each end of its new path.
+Choose the copies of its two sampled edges uniformly and
+independently. Then \(p_v=1/2\) and Theorem~\ref{patheul}
+applies. Projection back to the prism excludes a Hamiltonian
+cycle distribution with the exact core marginals.
+
+\subsection{Why contraction alone cannot finish the proof}
+There is an exact reduction to points with a perfect matching
+of unit edges. It also shows that the small entries in this
+problem cannot simply be discarded.
+
+\begin{proposition}\label{lift}
+Fix any positive rational \(\tau\). For the coordinatewise
+\(1.49\) question on rational subtour points, it suffices to
+treat the following class on arbitrarily many cities.
+\begin{enumerate}
+\item A perfect matching has value one on every edge.
+All other entries are positive and less than \(\tau\).
+\item The only proper tight cuts isolate a matched pair
+up to complementation.
+\item The two matched cities have identical weights to
+each other city.
+\end{enumerate}
+The reduction also works for the polynomial-time task of
+finding a metric tour of cost at most \(1.49\,c\cdot x\)
+from a supplied point, and for constructing the dominating
+distribution in polynomial time if a polynomial-time
+construction is supplied for the restricted class.
+\end{proposition}
+
+\begin{proof}
+Take any subtour point \(x\) on \(n\ge3\) cities. Choose
+an even constant \(N\ge4\) with \(1/N<\tau\).
+Replace each city by a block of \(N\) copies. Pair them
+within the block, with value one on the matching.
+Put \(1/N\) on every other internal edge and \(x_{ij}/N^2\)
+on every edge between blocks \(i,j\). Call this lift \(z\).
+Every degree is two.
+
+A split block contributes at least one internally. Indeed
+with \(s\) cities on one side and \(j\) matching edges
+crossing, it contributes
+\[
+          s(N-s)/N+(1-1/N)j .
+\]
+For \(s=1,N-1\) use \(j=1\), and otherwise use
+\(s(N-s)\ge2(N-2)\). Thus two split blocks suffice.
+If one block splits and there are intact blocks on both
+shores, the edges between the two intact sides have mass
+at least one by adding their original cut inequalities.
+For a shore within a single block the cut mass is
+\(s(N-s+2)/N+(1-1/N)j\), at least two by the singleton
+case and concavity on \([2,N]\). Whole blocks inherit
+feasibility.
+
+On \(M=nN\) cities let \(w\) have the same matching
+and uniform value \(1/(M-2)\) off it. This is obtained
+by replacing every vertex of the uniform subtour point
+on \(M/2\) vertices by a matched pair and dividing each
+old edge into four equal parts. A union of pairs gives
+a tight cut only for a single pair or its complement.
+Two or more split pairs pay at least two on matching
+edges and a positive amount elsewhere. If exactly one
+pair splits with intact pairs on both sides, its incident
+nonmatching edges pay one and the edges between intact
+sides pay strictly more than zero. The remaining cuts
+are singletons or their complements. This proves the
+assertions for \(w\), hence for
+\(z_\delta=(1-\delta)z+\delta w\) with \(0<\delta<1\).
+
+Project any tour by identifying each block, deleting loops
+and retaining parallel edges. It remains connected and even.
+The projection of \(z\) is exactly \(x\). Thus distributions
+dominated by \(1.49 z_\delta\) project to distributions
+with bounds tending to \(1.49x\). Before taking a limit,
+reduce each multiplicity greater than two by pairs until
+it is one or two. This retains connectivity and parity
+and gives a fixed finite set of possible tours. Compactness
+of its probability simplex proves the existence assertion.
+
+For the algorithmic claim scale the original costs to
+integers, let \(C\) be their maximum and \(D\) a common
+denominator of \(x\). Use the cost of the original cities
+between copies, zero within each block, and add \(\delta\)
+to every off-diagonal cost to obtain a strict metric.
+The cost of \(z_\delta\) exceeds the old objective by at
+most \(\delta M(C+1)\). Choose
+\(\delta=1/(300DM(C+1))\). The projected tour, after
+shortcutting, has integer cost less than
+\(1.49\,c\cdot x+1/(100D)\), hence at most
+\(1.49\,c\cdot x\). The size and bit lengths are polynomial.
+For a constructive coordinatewise reduction, let
+\(m=\binom n2\), \(B=(m+1)!\,2^{m+1}\), and take
+\(\delta=1/(300DMB)\). Project and reduce the returned
+tours as above. On this finite list minimize \(s\ge0\)
+over probability vectors, requiring each edge mean to be
+at most \(1.49x_e+s\). The old probabilities give
+\(s\le1.49\delta M<1/(100DB)\). A positive optimum
+would be at least \(1/(100DB)\). Indeed there are only
+\(m+1\) equality rows after introducing slack variables,
+integer coefficients of magnitude at most two and right
+sides of common denominator \(100D\). Every basis determinant
+has magnitude at most \(B\) by expansion. Thus the optimum
+is zero by Cramer's rule. Both the perturbation and this
+linear program have polynomial encoding length.
+
+One can alternatively keep the small positive entries
+and remove every proper tight cut. Use the same blocks,
+replace their internal matching and other internal weights
+by the constant \(2/N\) on every internal edge, and take
+\(N>2/\tau\). The internal cut mass is \(2s(N-s)/N\)
+and the mass for a shore within one block is
+\(2s(N-s+1)/N\), so feasibility follows as before. Now
+perturb toward the uniform subtour point on all \(M\)
+cities, whose proper cuts all exceed two. The same
+projection and precision arguments apply. Consequently,
+even the case with no proper tight cuts and all entries
+arbitrarily small would suffice if the gap above two
+could be removed. The reverse directions are immediate
+by restriction.
+\end{proof}
+
+Even without the small-entry requirement, replacing each
+city by a single matched pair and dividing each old edge into
+four equal parts gives a feasible point by path replacement.
+Contracting the unit edges recovers the original point exactly.
+For example apply this to the six-city point of
+Section~\ref{fib}. Its contracted point cannot admit a
+distribution dominated by \(1.05x\), since its minimum
+tour costs ten while \(1.05\cdot9<10\). Thus a universal
+application of Theorem~\ref{patheul} fails even after all
+unit edges are contracted. This is an obstruction to that
+hypothesis, not to \(1.49\).
