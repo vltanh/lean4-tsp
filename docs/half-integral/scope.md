@@ -1,5 +1,7 @@
 # How far the rounding arguments reach
 
+The [general note](general/general.pdf) proposes a bound of $3/2-2.96\cdot10^{-18}$ without instance restrictions, using upstream estimates from Song's preprint. The two parameter choices and centering in that note cannot certify a saving as large as $5.6\cdot10^{-18}$ even if all repair costs were zero. Reaching a saving of $0.01$ calls for a different argument.
+
 The [manuscript](main.pdf) gives proposed guarantees relative to the cost of the supplied subtour point. To obtain an LP gap bound on a metric, we can apply the relevant guarantee to an optimum.
 
 - **1.48862** applies when every entry belongs to $\{0,1/2,1\}$. Every tight cut then has exactly four labels after splitting unit edges.

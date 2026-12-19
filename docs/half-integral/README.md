@@ -2,6 +2,16 @@
 
 [Manuscript](main.pdf) · [Main proof](main.tex) · [Fractional extension](fractional.tex) · [Thirds](thirds.tex) · [Fibonacci family](fibonacci.tex) · [Unit paths and general reduction](paths.tex) · [Near-tight cuts](near.tex) · [Blocks](blocks.tex) · [Shared corrections](shared.tex) · [Path endpoints](ends.tex) · [Scope](scope.md) · [Exact checks](checks/)
 
+## General metric TSP
+
+The separate six-page [research note](general/general.pdf) proposes an expected approximation factor and subtour gap bound of $3/2-2.96\cdot10^{-18}$ for **all symmetric metric instances**. The argument uses specific hierarchy, payment and sampling estimates from [Song, arXiv:2609.34600v1](https://arxiv.org/abs/2609.34600v1). The proposed improvement over Song's explicit saving of approximately $2.7862108\cdot10^{-18}$ is small in absolute terms. **The general factor 1.49 remains open.**
+
+When the sampled tree connects the inside of a polygon, the internal tree is conditionally independent of the reductions on its boundary. The proof charges the actual reductions on defective intervals. When the inside is disconnected, a single payment on each interface handles every interval assigned there. This lowers the coefficient for repairing one-sided cuts from more than 24 to 3.54. The two-sided estimate is unchanged.
+
+[Proof source](general/general.tex) · [Exact arithmetic](general/verify.py) · [Expected output](general/verify.txt). The script checks the new scalar estimates, including the 10,000-layer sum. The probability arguments and the upstream preprint have not been independently verified. Review should focus first on Lemma 2.1 and Theorem 3.2 of the note.
+
+## Stronger bounds for restricted points
+
 **Question.** How far below 1.5 can we round a supplied subtour point when tight cuts can nest arbitrarily?
 
 **Proposed answers.** The draft constructs a polynomial-size distribution of connected spanning even multigraphs with expected edge multiplicities bounded coordinatewise by $\rho x$. For rational metric costs, choosing a cheapest member and shortcutting gives a deterministic polynomial-time guarantee of $\rho$ times the cost of the supplied point.
@@ -58,14 +68,15 @@ An LP gap bound follows when the supplied point is optimal. Finding a qualifying
 
 ## Reproduce
 
-Use Python 3.10 or newer, Bash and diff. The 20 checks use only the Python standard library. Building the PDF separately requires TeX Live with pdfLaTeX, the AMS classes and fonts, Latin Modern, mathtools, booktabs, needspace, microtype and hyperref. From this directory run
+Use Python 3.10 or newer, Bash and diff. The 21 checks use only the Python standard library. Building the PDF separately requires TeX Live with pdfLaTeX, the AMS classes and fonts, Latin Modern, mathtools, booktabs, needspace, microtype and hyperref. From this directory run
 
 ```sh
 bash test.sh
 bash build.sh
+bash general/build.sh
 ```
 
-Each check compares its output with the corresponding text file under [checks](checks/).
+The first 20 checks compare their outputs with text files under [checks](checks/). The last compares the general bound calculation with [verify.txt](general/verify.txt).
 
 - [Constants](checks/check.py) checks the spectral errors, the 16 trees of the four-vertex clique, 1,763 terminal cases and the cycle inequalities with exact fractions.
 - [Hierarchy](checks/hierarchy.py) enumerates all 46,505 labelled four-regular, four-edge-connected loopless multigraphs of orders 3 through 7. It checks the representation of all tight cuts.

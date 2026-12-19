@@ -1,0 +1,6 @@
+repair coefficient < 3.54, two-sided coefficient < 10.000001
+row 10 A, (1-d0)bottom in units 1e-12, rounded down: 31074 30553
+row 20 A, (1-d0)bottom in units 1e-12, rounded down: 30780 36299
+saving lower bound 16925085849789929993/5714286008000000402800000140000000000
+in units 1e-18, rounded down to six places: 2.961889
+all 10000 layers agree with the arithmetic series

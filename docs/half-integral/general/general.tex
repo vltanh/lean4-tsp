@@ -1,0 +1,435 @@
+\documentclass[reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Conditioning the parity correction for general metric TSP}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\tr}{\mathcal T}
+\newcommand{\de}{\delta}
+\newcommand{\ar}[1]{\href{https://arxiv.org/abs/#1}{\texttt{arXiv:#1}}}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\title[Conditioning the parity correction]{Conditioning the parity correction\\for general metric TSP}
+\author{The-Anh Vu-Le}
+\date{Research draft, December 18, 2026}
+\begin{document}
+\begin{abstract}
+We propose a refinement of the maximum-entropy analysis for the
+symmetric metric traveling salesman problem. In a polygon of the
+near-minimum-cut hierarchy, we charge the realized reductions that
+need repair. If the induced subgraph is disconnected, a single
+payment on each internal interface covers all relevant cuts.
+Otherwise the induced tree is independent of the reductions on the
+boundary. This lowers the one-sided repair coefficient from more
+than \(24\) to \(3.54\). Using two parameter choices from Song's
+preprint, the resulting calculation gives a subtour gap bound of
+\(3/2-2.96\cdot10^{-18}\) for arbitrary metrics. The argument
+depends on the upstream payment and hierarchy estimates in that
+preprint. It has not been independently verified.
+\end{abstract}
+\maketitle
+
+\section{Statement and scope}
+
+Write \(L\) for the optimum of the symmetric subtour relaxation,
+with degree two and every nontrivial cut of mass at least two.
+Karlin, Klein and Oveis Gharan established an improvement below
+\(3/2\) by maximum-entropy sampling and parity correction
+\cite{algorithm,gap}. Song \cite[Lemma 4.58]{song} gives an
+explicit saving of approximately \(2.7862108\cdot10^{-18}\).
+We keep the algorithm and change the accounting for one class of
+cuts. The gain is small in absolute terms.
+
+\begin{theorem}\label{main}
+Using the upstream estimates specified below, the maximum-entropy
+algorithm for general metric TSP admits a randomized polynomial-time
+implementation of expected cost at most
+\[
+                (3/2-2.96\cdot10^{-18})L .
+\]
+The same factor bounds the integrality gap. There is no
+hypothesis on the denominators of the optimum, the overlap of its
+small cuts or a rounding of a smaller instance.
+\end{theorem}
+
+\subsection*{Dependencies}
+We use the versions in the bibliography. From \cite{song} we use
+the setup and approximation transfer in Section 3, the reduction
+events and payments through Lemma 4.48, the geometry of Lemma 4.49,
+the two-sided repair of Lemma 4.52 and the unaltered degree-parent
+calculation in the proof of Lemma 4.55. In particular we take the
+probability and payment estimates in rows 10 and 20 of Definition
+4.2 as inputs. We explain how to apply the last calculation with
+the new bottom-edge guarantee. We replace the one-sided repair in
+Lemmas 4.53--4.54, use a simpler centering and give our own finite
+sum. We do not rely on the numerical value of the earlier final sum.
+All new numerical comparisons can be made with rational arithmetic.
+
+\section{Which random variables need to be independent?}
+
+Use the zero-cost split of one city in \cite[Lemma 3.1]{song}.
+The two copies are joined by a distinguished unit edge \(e_0\).
+Write \(x\) for the remaining LP vector, \(E\) for its support,
+and \(T\) for the exact maximum-entropy spanning tree with
+marginals \(x\). For an edge set \(D\) write \(N_D=|D\cap T|\).
+In the hierarchy the distinguished vertices are identified on the
+root side. We orient every cut considered here away from them.
+For such a nonempty shore \(U\), put
+\(\epsilon_U=x(\de U)-2\) and let \(\tr_U\) mean that \(T[U]\)
+is a tree. Counting internal edges gives
+\begin{equation}\label{forest}
+   \PP(\tr_U^c)\le |U|-1-x(E(U))=\epsilon_U/2 .
+\end{equation}
+
+Fix \(0<u\le H=1.4\cdot10^{-9}\) and call a cut small if its
+mass is less than \(2+u\). Use the hierarchy and classification of
+\cite[Lemma 4.49]{song}. Its geometric error is at most \(7u\),
+and its payment error parameter is \(d=14u\le d_0=2\cdot10^{-8}\).
+In particular \(H\) is within the stated domain of Lemma 4.49.
+The final grid used in \cite{song} stops slightly earlier.
+All the local estimates we invoke are uniform for \(d\le d_0\).
+
+Fix one of the two rows, and a payment amplitude \(\beta>0\).
+Write the initial payment as \(s^{\rm pay}=I-r\), where \(I\ge0\)
+and \(r\) is the vector of reductions. From \cite[Section 7]{algorithm}
+and \cite[Lemmas 4.31, 4.43, 4.47]{song}, for either row
+\begin{equation}\label{rare}
+   0\le r_e\le\beta x_e,\qquad
+   \E r_e\le \nu\beta x_e,\qquad \nu=2\cdot10^{-5}.
+\end{equation}
+Indeed the two rates are \(p\) and \(sp\), both below \(\nu\).
+Bad edges have reduction zero. We fix the hierarchy, deterministic
+partitions, matching and bundle choices before sampling.
+
+Let \(P\) be a polygon node, including the two-child triangle
+case. Use \(a_1,\ldots,a_k\) for its ordered non-root children and
+\(a_0=V\setminus P\). Between different children all edges
+have the same polygon reduction indicator \(R_P\), so
+\(r_e=\beta x_eR_P\) there. For
+\[
+ A=E(a_1,a_0),\quad B=E(a_k,a_0),\quad
+ C=\de P\setminus(A\cup B),
+\]
+the event \(R_P=1\) requires \(\tr_P\) and \(N_C=0\).
+For triangles \(C\) is empty. We use \(E(U,W)\) for edges between
+disjoint sets.
+
+\begin{lemma}\label{product}
+Conditionally on \(\tr_P\), the internal tree \(T[P]\) is
+independent of the entire vector of reductions on \(\de P\)
+and between the children of \(P\).
+\end{lemma}
+\begin{proof}
+Given \(\tr_P\), any internal tree and any tree of the contracted
+graph combine to a spanning tree. The conditional law is a product.
+For a direct proof even on a face, replace the conditional law by
+the product of its two marginals, leaving the complementary event
+untouched. This preserves every edge mean and the probability of
+\(\tr_P\). Unless the factors were independent it would strictly
+increase entropy.
+
+It remains to check measurability. At \(P\) the max-flow event
+tests \(\tr_P\), the remainder count, the chosen boundary pair and
+an auxiliary coin \cite[Definition 5.8]{algorithm},
+\cite[Lemmas 4.30--4.31]{song}. Thus on \(\tr_P\) it uses only the
+outside configuration and independent coins. For an edge of
+\(\de P\), its reduction is zero or is determined at a strict
+ancestor of \(P\). Each tested child there is disjoint from or
+contains \(P\). Counts on its boundary, including counts on fixed
+parts of that boundary, do not use edges internal to \(P\).
+The test that such a set induces a tree is invariant under
+replacing one tree on \(P\) by another. This follows directly by
+counting internal edges in the forest. These are all the tests
+in the \(2\)-\(2\), \(2\)-\(1\)-\(1\) and paired \(2\)-\(2\)-\(2\)
+events \cite[Definitions 5.19 and 5.26, Section 7]{algorithm}.
+The same argument applies to an ancestor polygon. The independent
+thinning of \cite[Lemma 4.43]{song} may use the same coin for a
+synchronized pair. None of these coins reads \(T[P]\).
+This proves the assertion about reductions. No independence of
+the increases \(I\) is used.
+\end{proof}
+
+\section{A shared repair on a polygon}
+
+For each polygon \(P\), consider the relevant small intervals
+\(S\) of its children, as in \cite[Definition A.7]{gap}, including
+relevant single children. These are proper nonempty intervals of
+\(a_1,\ldots,a_k\). For triangles use the relevant children.
+A boundary interval touches one end of the order, an interior
+interval neither. Put
+\[
+ F=E(S,P\setminus S),\qquad G=E(S,a_0),\qquad
+ h=\begin{cases}1&\text{boundary},\\2&\text{interior}.\end{cases}
+\]
+Exactly \(h\) consecutive internal bundles \(E(a_i,a_{i+1})\)
+cross this interval. Assign it to one of them so that each
+bundle has at most four assignments, as in
+\cite[Lemma A.8]{gap}. Here is a direct justification. Index the
+\(k+1\) positions between children, including the two ends.
+Draw each relevant interval as an edge between its end positions.
+The two one-sided families are noncrossing separately, since
+in a crossing pair one interval is crossed on the left and the
+other on the right. Draw them on opposite sides of a line.
+Single children give consecutive pairs along the line. The graph
+is simple since there are no inside atoms. For any \(j\ge1\)
+internal positions the induced graph on them and the two ends
+has at most \(3j\) edges by planarity. No interval uses only
+the two ends. Hall's theorem with three copies of each internal
+position therefore suffices. The two-child case needs at most
+two assignments. We retain the looser bound four. The bundles have mass at least \(1-7u\) and the
+children and \(P\) have excess at most \(7u\), by
+\cite[Theorem A.3]{gap} and \cite[Lemma 4.49]{song}.
+For a triangle use the cut identity for its two children.
+All bounds use geometric error \(7u\), including for the union
+of the non-root children, which is complementary to the root atom.
+
+\begin{lemma}\label{defect}
+For each relevant interval, \(x(G)\le 1+8u\), and for an
+interior interval \(x(G)\le15u\). Moreover
+\[
+                     \PP(N_F\ne h)\le57u .
+\]
+\end{lemma}
+\begin{proof}
+A boundary interval contains the first or last child, so
+\(x(G)\ge1-7u\) by root adjacency. For a triangle the same
+bound follows from the three cut masses. In both cases the
+total mass of \(F\) outside its \(h\) consecutive bundles is
+at most \(2+u-2(1-7u)=15u\). Subtracting the consecutive
+bundles alone gives the claimed upper bounds on \(G\).
+
+For a consecutive pair \(X,Y\), the excess of \(X\cup Y\)
+is at most \(28u\), by subtracting twice the bundle mass from
+the sum of the child cuts. If \(X,Y,X\cup Y\) all induce trees,
+exactly one bundle edge is selected. By \eqref{forest} the
+failure probability is at most \((7+7+28)u/2=21u\).
+A union bound over at most two bundles and Markov's inequality
+for the remaining internal edges give \(42u+15u=57u\).
+\end{proof}
+
+\begin{theorem}\label{repair}
+There is a nonnegative repair \(r^{(1)}\), supported on bottom
+edges, such that \(s^{\rm pay}+r^{(1)}\) has nonnegative sum on
+every relevant one-sided odd cut, and
+\[
+                   \E r^{(1)}_e\le3.54u\beta x_e .
+\]
+\end{theorem}
+\begin{proof}
+The degree-parent cuts are already covered by
+\cite[Lemma 4.48(b)]{song}. The hierarchy root is even almost
+surely. For the remaining cuts use the polygon classification
+in \cite[Lemmas 4.49 and 4.54]{song}.
+
+On \(\tr_P^c\) pay \(\beta(1+8u)\) on \emph{each} internal
+consecutive bundle, distributing the amount in proportion to
+\(x_e\). This single payment per bundle covers all assigned
+intervals. Indeed \(R_P=0\), so all their reductions are on
+\(G\), of mass at most \(1+8u\). The expected payment per
+bundle from this case is at most \(7u\beta(1+8u)/2\).
+
+On \(\tr_P\), for each interval assigned to a bundle, pay on
+that bundle the amount
+\begin{equation}\label{pay}
+  {\bf1}_{N_F\ne h}\,r(\de S)
+    +{\bf1}_{h=2}{\bf1}_{N_G>0}\,\beta x(G).
+\end{equation}
+Again distribute the amount proportionally. The first term pays
+all reductions if \(N_F\ne h\). Otherwise, on an odd interior
+cut we have \(N_G>0\), hence \(R_P=0\) since \(G\subseteq C\).
+The second term suffices. On a left boundary cut with \(N_F=1\),
+oddness implies that the polygon is not left happy. In fact
+\(G=A\cup G'\) with \(G'\subseteq C\), and left happiness
+requires \(N_A\) odd and \(N_C=0\). The deterministic inequality
+of \cite[Lemma 4.48(a)]{song} applies to \(F\), since
+\(x(F)\ge1-7u=1-d/2\), all its edges have parent \(P\), and
+the contribution of \(G'\) is bounded below by the sum of
+negative payments on \(C\). Thus the initial payment suffices.
+The right boundary follows by reversing the order.
+
+Let \(D=\{N_F\ne h\}\). This event uses only edges internal
+to \(P\). By Lemmas~\ref{product} and \ref{defect},
+\[
+ \E[{\bf1}_{\tr_P}{\bf1}_D r(\de S)]
+ =\PP(D\mid\tr_P)\E[{\bf1}_{\tr_P}r(\de S)]
+ \le \frac{57u}{1-7u/2}\nu\beta(2+u).
+\]
+For an interior interval the other term in \eqref{pay} costs at
+most \(\beta x(G)^2\le225u^2\beta\) in expectation. The parent
+of a bottom edge is unique. Using the four assignments per
+bundle and dividing by its mass gives the coefficient, in
+units of \(u\beta x_e\),
+\[
+ \frac{(7/2)(1+8u)+
+   4\bigl(57\nu(2+u)/(1-7u/2)+225u\bigr)}{1-7u}<3.54 .
+\]
+This bound is increasing up to \(H\). No independence has been
+used when the polygon fails to induce a tree.
+\end{proof}
+
+\section{An unrestricted numerical bound}
+
+\subsection*{Expected credit}
+Use units \(\lambda=10^{-9}\). For a row of \cite[Definition
+4.2]{song}, let \(a,a_{\rm bot}\) be the top and bottom
+coefficients of Lemma 4.47 there. With the new repair put
+\[
+ W=s^{\rm pay}+r^{(1)},\qquad b=a_{\rm bot}-3.54u .
+\]
+The mean of \(W_e\) is at most \(-b\beta x_e\) on bottom
+edges, at most \(-a\beta x_e\) on good top edges, and zero
+on bad edges. We will have \(b>a>0\) on the whole range.
+Write
+\[
+ \begin{split}
+ \alpha&=2d_0,\quad V=1/2+k_{\rm good}h,\quad
+ a_4=p\bigl(1-(1-\chi)(1+\alpha)\bigr),\\
+ A_0&=\frac{a(2-\alpha(2+d_0))}{1+a/p},\qquad
+ A_1=a_4(3/2-h-V)+aV .
+ \end{split}
+\]
+Here \(h\) is the half-bundle parameter of the row, unrelated
+to the number of interfaces in Section 3.
+The expected credit \(-\E W(\de S)/\beta\) on the one-sided
+cuts under consideration is at least
+\[
+   A_*=\min(A_0,A_1)\quad\text{for a degree parent},\qquad
+   B_*=(1-d_0)b\quad\text{otherwise}.
+\]
+
+For clarity, this use of \cite[proof of Lemma 4.55]{song} does
+not assume its estimates of the earlier repair cost. For a
+child of a degree parent, write \(U,D\) for the upward mass and
+its bad part. The horizontal bundles are top bundles, so their
+payment identities are unchanged. With no incident horizontal
+bad bundle, the proof there gives the two lower bounds
+\(a(2-D)\) and \(p(D-\alpha(2+d_0))\) on the credit. Their
+weighted average with weights proportional to \(p,a\) gives
+\(A_0\). With a bad horizontal bundle, the horizontal estimate
+in equation (7) there gives at least
+\(a_4(3/2-h-U)+aD\), using the same bound on the coefficient of
+\(D\). Adding \(a(U-D)\) for the upward good edges and using
+\(U\le V,\ a_4\ge a\) gives \(A_1\).
+These applications use only the top identities and the lower
+credit bound \(a\) on every good edge. For the other relevant
+cuts the consecutive internal bundle alone has mass at least
+\(1-7u\ge1-d_0\) and all other credits are nonnegative, giving
+\(B_*\).
+
+Here are the needed strict lower bounds. Each row refers to the
+entire parameter tuple in \cite[Definition 4.2]{song}.
+\[
+\begin{array}{c|ccc}
+  \text{row}& a/\lambda & A_*/\lambda & (1-d_0)a_{\rm bot}/\lambda\\
+ \hline
+ 10 &20.753 &31.074 &30.553\\
+ 20 &20.557 &30.780 &36.299
+\end{array}
+\]
+To reproduce these comparisons substitute the specified row's
+\(h,r,k_{\rm good},p,s\) into the following formulas from that
+definition, where \(d'=d_0\).
+\begin{align*}
+ \theta&=(1-r)(1-2r-2d')/(1+d')-\lambda,\qquad
+ \chi=\theta r,\qquad \sigma=\chi+2\chi^2+d',\\
+ \rho&=1-\frac{\sigma+5d'+2d'\sigma+6(d')^2}{1-\sigma-2d'},\\
+ a&=rp(\theta\rho-2d'/r-\lambda),\\
+ a_{\rm bot}&=p\left(s-(1+d')(7/4+h/2+3d'/2)-2d's\right).
+\end{align*}
+The same substitutions give \(a<a_4\) and
+\(a<a_{\rm bot}-3.54H\) for both rows.
+
+\subsection*{Two rows on a common hierarchy}
+At \(z=u/H\), use weight \(w=.91-.82z\) for row 10 and
+\(1-w\) for row 20. Use the same tree, hierarchy and cut
+classification. Form the weighted average \(W\) of the two
+repaired vectors. On every relevant one-sided cut the credit
+is at least
+\[
+                   M(z)=\lambda(31.047-.241z).
+\]
+Indeed the two lower bounds to compare with \(M(z)\) are
+\[
+ \lambda(31.074w+30.780(1-w)),\quad
+ \lambda(30.553w+36.299(1-w))-3.54Hz .
+\]
+Both are affine. Their minimum is \(31.04754\lambda\) at
+\(z=0\) and \(30.80646\lambda\) at \(z=1\), so each dominates
+\(M\) throughout.
+
+Let \(c=M(z)/(2+u+M(z))\). Center the payment by taking
+\[
+              q=(1-c)(W-\E W)-c\beta x .
+\]
+Every coordinate is at least \(-\beta x_e\), since
+\(W_e\ge-\beta x_e\) and \(\E W_e\le0\).
+On a one-sided small odd cut, Theorem~\ref{repair} and the
+credit imply \(q(\de S)\ge\beta((1-c)M(z)-c(2+u))=0\).
+Use \cite[Lemma 4.52]{song} with amplitude
+\((2+u)\beta/(1-u)\) on the two-sided small cuts. Adding
+this nonnegative vector to \(q\) gives a vector \(V_u\)
+with the same coordinate floor and nonnegative sum on all
+small odd cuts. Its mean satisfies
+\[
+   \E(V_u)_e\le-\beta x_e K(z),\qquad
+   K(z)=\frac{M(z)}{2.0000001}-10.000001Hz .
+\]
+Indeed \(2+u+M(z)<2.0000001\) and
+\(5(2+u)/(1-u)<10.000001\). This is where the cost of the
+two-sided repair still enters the proof.
+
+\subsection*{Proof of Theorem~\ref{main}}
+Use \(N=10000,\ u_i=iH/N\) for \(0\le i\le N\), and
+\(f(u)=u/(4+2u)\). On the same tree use each positive threshold
+with amplitude \(\beta_i=f(u_i)-f(u_{i-1})\). Write \(Z\) for
+the sum of these vectors. For a cut with excess \(t\ge0\)
+and odd tree boundary, layers with \(u_i>t\) are nonnegative
+on the cut. The others lose at most \(f(t)(2+t)=t/2\) in
+total by the coordinate floor. Hence \(x/2+Z\) covers every
+such cut. It is nonnegative since \(f(H)<1/2\). Give \(e_0\)
+value one to cover every cut separating its ends.
+
+The affine function \(K\) is positive throughout. As
+\(f'(u)=1/(2+u)^2\), the saving is bounded below by
+\begin{align*}
+ \sum_{i=1}^N\beta_i K(i/N)
+ &\ge \frac{H}{(2+H)^2}K\left(\frac{N+1}{2N}\right)\\
+ &> 2.9618\cdot 10^{-18}.
+\end{align*}
+The last comparison is rational. The script
+\texttt{verify.py} also checks the finite sum of the affine
+lower bounds directly. The mean cost of the tree is \(L\),
+and the minimum join for its odd-degree vertices costs at
+most the displayed fractional correction under the original
+metric. Shortcutting an Euler circuit then proves the gap
+claim. For the algorithm, use the finite-precision transfer
+in \cite[Lemmas 3.1--3.2 and proof of Theorem 4.1]{song},
+for instance with a loss at most \(10^{-21}L\). Only the tree
+and minimum join must be computed. This leaves a saving
+greater than \(2.96\cdot10^{-18}\). \hfill\(\square\)
+
+\subsection*{Limit of this calculation}
+With these two rows, even discarding all repair costs cannot
+raise the certified degree-parent minimum above \(32\lambda\)
+using the stated \(A_*\) estimates. The total amplitude is
+less than \(H/4\). Thus this centering and these estimates yield
+a saving of less than \(5.6\cdot10^{-18}\) even with free
+repairs. A target of \(1.49\) would require a different
+source of credit or a different analysis. This limits only the certificate. The algorithm might perform better.
+
+\begin{thebibliography}{9}
+\bibitem{algorithm} A. R. Karlin, N. Klein and S. Oveis Gharan,
+\emph{A (slightly) improved approximation algorithm for metric
+TSP}, \ar{2007.01409v6}.
+\bibitem{gap} A. R. Karlin, N. Klein and S. Oveis Gharan,
+\emph{A (slightly) improved bound on the integrality gap of
+the subtour LP for TSP}, \ar{2105.10043v3}.
+\bibitem{song} Z. Song,
+\emph{A sharper explicit bound on the subtour-LP integrality gap
+for metric TSP}, \ar{2609.34600v1}.
+\end{thebibliography}
+\end{document}
