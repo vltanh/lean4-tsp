@@ -1,0 +1,214 @@
+\section{An exact test for choosing the ends of unit paths}\label{ends}
+
+We return to Section~\ref{pathlaw}. There the chosen tour
+on the smaller graph came with its endpoint labels.
+Here we pool the edges between two contracted vertices.
+We choose their endpoint labels \emph{jointly}, preserving
+the full prescribed distribution on each individual
+edge. This will allow a factor as large as \(1.49\)
+already on the smaller graph.
+
+Fix a connected even tour \(H\) on the quotient.
+Treat repeated occurrences of an edge separately.
+At each vertex in a set \(R\), expand the vertex into
+a path of one or more unit edges with ends \(0,1\).
+On each occurrence \(e=vw\) prescribe a probability
+table \(P_e\) on the labels \((b_{ev},b_{ew})\in\{0,1\}^2\).
+A label at an unexpanded vertex is always zero.
+There is no independence requirement, either within or
+across tables. A vertex \(v\in R\) is good when
+\(\sum_{e\ni v} b_{ev}\) is odd. This gives odd multiplicities
+at \emph{both} ends, since the degree in \(H\) is even.
+
+For \(\varnothing\ne S\subseteq R\) define
+\[
+ a_e(S)=\Pr_{P_e}\left(\sum_{v\in S\cap e} b_{ev}
+                                      \text{ is odd}\right),\qquad
+ D_j(S)=\min_{\substack{f\in\{0,1\}^{E(H)}\\
+                \sum_e f_e\equiv j\pmod 2}}
+           \sum_e |a_e(S)-f_e| .
+\]
+Each distance is found by rounding to nearest bits and,
+if necessary, changing a least costly rounding decision.
+
+\begin{theorem}\label{labelchoice}
+Let \(1/2\le p\le1\). There is a joint choice of the
+labels with the prescribed tables, making each expanded
+vertex good with probability at least \(p\), if and only if
+\[
+      D_{(|S|+1)\bmod 2}(S)\ge 1-|S|(1-p)
+                \qquad(\varnothing\ne S\subseteq R).
+\]
+For \(p\le2/3\) the complete test consists of
+\[
+          D_0(\{v\})\ge p,\qquad
+          D_1(\{v,w\})\ge 2p-1
+\]
+at single vertices and pairs, respectively.
+For rational data, feasibility and construction of a
+polynomial list take deterministic polynomial time even
+for variable \(p\).
+\end{theorem}
+\begin{proof}
+If all vertices of \(S\) are good, the vector of
+realized occurrence parities on \(S\) differs from
+every string of parity opposite to \(|S|\). Its expected
+number of discrepancies with any such string is at least
+the probability all are good. A union bound proves necessity.
+
+\para{A parity polytope}
+We recall the elementary consequence of the join theorem
+we need. An edge vector \(z\in[0,1]^E\) is a mixture of
+edge subsets with odd set \(Q\), for \(|Q|\) even, if and
+only if on each cut \(\delta U\) its sum of distances to
+every binary string of parity opposite to \(|Q\cap U|\)
+is at least one. Necessity follows by counting discrepancies.
+For sufficiency, minimize an arbitrary signed linear cost.
+Complement exactly the coordinates of negative cost and
+toggle \(Q\) by the odd set of those edges. The transformed
+vector still satisfies the tests with the new odd set,
+since the complementations change both parities alike.
+The all-zero strings on odd cuts prove that it covers
+those cuts. Hence under the transformed nonnegative cost
+some join is no more expensive. Undoing the toggles gives
+the same assertion for the original objective. Separation
+proves membership, and Section~\ref{construct} supplies
+the constructive decomposition by signed optimization.
+One may always work on a connected auxiliary graph.
+
+\para{The auxiliary graph}
+Use a root \(r\). Put \(t=1-p\). If \(D_1(\{v\})<t\),
+the probability of even parity at \(v\) is already less
+than \(t\) under \emph{any} coupling, by comparison with
+a nearest odd string. Identify these vertices and all
+unexpanded vertices with \(r\). Keep all occurrence labels
+distinct. At each retained vertex put an edge to \(r\)
+of mean \(t\), called its slack edge.
+
+Subdivide every occurrence \(e=vw\) by its own vertex \(h_e\).
+On the two halves prescribe the means of \(b_{ev},b_{ew}\).
+Add an edge \(h_e r\) of mean
+\(\Pr_{P_e}(b_{ev}\ne b_{ew})\). Parallel edges keep
+their identities. Require even degree at each \(h_e\),
+odd degree at every retained original vertex and the
+unique compatible parity at \(r\). Thus the three bits
+at \(h_e\) are the two labels and their exclusive or.
+Their means determine the entire table, since twice
+the probability of \(11\) is the sum of the two label
+means minus the third mean. A retained vertex is bad
+exactly when its slack edge is selected.
+
+\para{Checking all cuts}
+Orient any cut away from the root and let \(S\) be its
+retained original vertices on the chosen shore. If
+\(S\) is empty, every crossing triple individually has
+the even law just described. Any wrong string is odd
+on some triple and costs at least one in distance.
+
+Otherwise consider the crossing edges at each \(h_e\)
+as one group. The parity of this group in the three-bit
+law is exactly the occurrence parity defining \(a_e(S)\),
+whether \(h_e\) lies inside or outside. Against any fixed
+binary string on the group the expected number of
+disagreements is at least the probability of a parity
+disagreement. This bounds its distance from below by
+\(|a_e(S)-f_e|\), where \(f_e\) is the string's group
+parity. This also holds for empty groups.
+
+If the wrong string is zero on all slack edges, the
+total distance is at least
+\(|S|t+D_{(|S|+1)\bmod 2}(S)\ge1\).
+With a one on a slack edge and \(|S|\ge2\), the slack
+edges alone give at least \(1-t+(|S|-1)t\ge1\).
+For a singleton with its slack bit one, the remaining
+string is odd and contributes at least \(D_1(S)\ge t\)
+by retention. This proves all the parity polytope tests.
+Decompose the resulting vector to obtain the required
+law. Membership and decomposition use polynomial-time
+optimization over joins, so they need no enumeration of
+large sets \(S\). The singleton and pair statement
+follows since \(3(1-p)\ge1\) in that range.
+\end{proof}
+
+\begin{corollary}\label{endexpansion}
+Suppose disjoint unit paths have been contracted to a
+quotient of at least three vertices. Pool the edges of
+each vertex pair and supply a distribution of quotient
+tours dominated by \(\rho\) times these pooled weights,
+\(4/3\le\rho\le3/2\). On every occurrence use the table
+of original edge weights in its pool divided by their
+sum. If the singleton and pair tests of
+Theorem~\ref{labelchoice} hold on each supplied tour
+at \(p=2-\rho\), the expanded point admits the
+\emph{same} factor \(\rho\), constructively.
+
+In particular the tests hold if at each expanded end
+of each pool, the fraction going to that end lies in
+\([p/2,1-p/2]\). For \(1.49\) this interval is
+\([.255,.745]\). Correlations between opposite endpoints
+of the same pool are unrestricted.
+\end{corollary}
+\begin{proof}
+Use the coupling separately on each tour. Put one copy
+of the path at each good vertex and two at each bad one.
+This is connected and even. The expected multiplicity
+on each path edge is at most \(2-p=\rho\). On pooled
+edges the table proportions preserve the original bound.
+
+Under the interval hypothesis every incidence at a
+singleton contributes at least \(p/2\) to the distance.
+For a pair use the occurrences leaving the pair, each
+of which contributes at least \(p/2\) as well. Both
+cuts contain at least two occurrences by connectivity
+and evenness, so the distances are at least \(p\),
+which also dominates \(2p-1\).
+\end{proof}
+
+This excludes any such reducible collection of paths
+from a smallest counterexample to coordinatewise \(1.49\),
+by applying the hypothetical smaller guarantee on the
+quotient. In particular the matching construction in
+Proposition~\ref{lift} admits this expansion, with
+conditional fractions \(1/2\). Its quotient can still
+encode the general problem.
+
+\para{Why both tests matter}
+On a triangle with each edge doubled, expand vertices
+\(v,w\) and leave the third vertex intact. On each of
+the two occurrences between \(v,w\), use \(00,11\)
+with equal probabilities. On the two remaining incidences
+at \(v\) prescribe \(0,0\) and at \(w\) prescribe \(0,1\).
+Both singletons have \(D_0=1\), but the pair has \(D_1=0\).
+Exactly one of the two vertices is good on every draw.
+This is an example for the fixed-tour test.
+
+The size cutoff is sharp for that test. On a triangle
+with all vertices expanded and every edge equally likely
+to use \(00\) or \(11\), both singleton and pair
+distances in the test are one. The number of good vertices
+is even, so their common probability cannot exceed \(2/3\).
+Each choice of one edge, together with its complement,
+gives two good vertices. Mixing the six outcomes uniformly
+attains the bound.
+
+\para{An exact optimization for a supplied quotient list}
+The proportional tables are optional. One can use
+a separate copy of the auxiliary parity polytope per
+tour, retaining every expanded vertex and allowing all
+means, including the slack means, to vary. On each
+occurrence the four label probabilities are affine
+functions of the three incident means at its subdivision
+vertex. Bound their sums, weighted by the supplied tour
+probabilities, by \(\rho\) times the original edge
+weights, with zero on forbidden labels. Fix bits at
+unexpanded vertices to zero. Bound each weighted mean
+of slack by \(\rho-1\). This gives a polynomial-time
+test by separation on the product of the polytopes
+and rational linear optimization. Decompose in each
+factor for the constructive direction. Conversely any
+coupling using the supplied tours and one or two copies
+of each path gives precisely such a feasible point.
+Thus the test is exact for this expansion rule, even
+with different conditional tables and success probabilities.
+It does not allow changes to the quotient tour list or
+omission of path edges.

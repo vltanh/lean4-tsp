@@ -1,0 +1,25 @@
+Ordinary pair Bernstein row 0 177/400 22247/48000 4117/8640 2171/4500 2893/6000
+Ordinary pair Bernstein row 1 2893/6000 70337/144000 105331/216000 8651/18000 2107/4500
+Terminal pair quadratic 0 maximum 16294441/33000000
+Terminal pair quadratic 1 maximum 705409/1320000
+Terminal pair quadratic 2 maximum 183043609/297000000
+All 41 vertices of the terminal allocation polytope are integral
+Terminal graphs, types and companion matchings 1763 minimum capacity slack 3/4000
+Degree-transition corner vectors 64
+Net reduction initial 1991/10000 margin 1391/10000
+Net reduction ordinary 791/10000 margin 191/10000
+Net reduction K5 3273/40000 margin 873/40000
+Net reduction D up to one 74651/1000000 margin 14651/1000000
+Net reduction D up to two 164201/2000000 margin 44201/2000000
+Net reduction D three 791/10000 margin 191/10000
+Net reduction interior 2209/20000 margin 1009/20000
+Net reduction end with D 1459/20000 margin 259/20000
+Net reduction end depth 2 55073281/800000000 margin 7073281/800000000
+Net reduction end depth >=3 21863/320000 margin 2663/320000
+Net reduction C none at 0 112151/1000000 margin 52151/1000000
+Net reduction C f at 0 112151/1000000 margin 52151/1000000
+Net reduction C g or k at 0 276251/2000000 margin 156251/2000000
+Net reduction C none at 2591/10000 1328264859/20000000000 margin 128264859/20000000000
+Net reduction C f at 2591/10000 3449247/50000000 margin 449247/50000000
+Net reduction C g or k at 2591/10000 342631/4000000 margin 102631/4000000
+All inequalities passed. Minimum cycle slack 128264859/20000000000

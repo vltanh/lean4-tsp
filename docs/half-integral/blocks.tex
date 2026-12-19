@@ -1,0 +1,239 @@
+\section{Expansion without loss in the approximation factor}\label{blocks}
+
+The previous argument uses separate charges for separate
+cuts. Here a different construction handles whole families
+of crossing cuts at once. It also avoids the \(1.05\)
+requirement in Theorem~\ref{patheul}, at the expense of
+an internal connectivity assumption on the expanded sets.
+
+\begin{theorem}\label{bloc}
+Let \(x\) be a rational subtour point. Partition the
+cities into blocks, each either a singleton or a set \(A\)
+of at least four cities satisfying the following conditions
+for one row of the table. The rows may vary by block.
+\begin{itemize}
+\item Each city of \(A\) has mass at most \(a\) going
+outside \(A\). Each individual edge within \(A\) has
+mass at most \(b\).
+\item Every cut in the induced weighted graph on \(A\)
+with at least two cities on each side has mass at least \(g\),
+counting only internal edges.
+\end{itemize}
+\[
+\begin{array}{ccc|c}
+ a&b&g&\text{internal factor at most}\\ \hline
+ .005&.05&2.5&1.49000\\
+ .01&.10&3&1.48700\\
+ .02&.05&3.5&1.48800\\
+ .025&.01&3.8&1.48800
+\end{array}
+\]
+Contract the blocks, retaining the identities of the
+crossing edges with their original weights. Suppose a
+rational distribution of tours on this quotient is supplied,
+with edge means at most \(\rho\) times those weights,
+\(\rho\le1.49\). Then a deterministic polynomial-time
+construction gives a distribution on the full graph with
+the same bound on crossing edges and the indicated bounds
+on internal edges. In particular the factor \(1.49\) is
+preserved. The last three rows also preserve \(1.48862\).
+A single block may start from the empty tour on one vertex.
+\end{theorem}
+
+\begin{proof}
+First suppose there are at least two blocks.
+Write \(X\) for the restriction to internal edges of one
+nonsingleton block, \(l=2-a\) and \(k=2/l\). Its internal
+degrees lie in \([l,2]\). We first find a rational
+spanning-tree point \(z\) with
+\begin{equation}\label{treebox}
+                        X\le z\le kX .
+\end{equation}
+The vector \(X\) is in the forest polytope by the original
+subtour inequalities. Every nontrivial internal cut has
+mass at least \(l\), so the \(kX\)-mass between the parts
+of any partition into \(r\ge2\) parts is at least \(r\).
+To see sufficiency, maximize total mass over the forest
+polytope with the box in \eqref{treebox}. At a maximizer
+take the maximal vertex sets with tight forest inequalities,
+including singletons when needed. Intersecting tight sets
+have tight union by supermodularity of internal mass, so
+the maximal sets partition the vertices. If there are
+\(r>1\) sets, every edge between them must be at its upper
+bound, since otherwise it could be increased. This gives
+total mass at least \(|A|-r+r\), impossible in a forest
+polytope. The maximizer is a tree point. Optimization
+uses the ordinary forest polytope separation algorithm.
+
+Move the endpoints of a sampled quotient tour back to
+their actual cities. Independently in each block sample
+a spanning tree with marginals \(z\) by the rational
+construction of Section~\ref{generalproof}. The union is
+connected. The set of its odd cities in each block has
+even cardinality because the quotient tour has even
+degree there. We correct it using only internal edges.
+In particular, cuts made up of whole blocks, regardless
+of their number, crossings or masses, create no further
+obligation.
+
+Consider a main determinantal component with marginals
+within \(\eps\) of \(z\). An internal star has trace in
+\([l-\eps,2k+\eps]\), and the symmetric difference of
+the two stars at the ends of an edge has trace in
+\([2l-2kb-\eps,4k+\eps]\). By the same forced-parameter
+calculation as in Section~\ref{pairnear}, valid on all
+four rows, negative sign magnitudes are bounded by
+\begin{align*}
+ L_1&=\max\{\exp(-2(l-\eps-1)),(2k+\eps-2)^2\},\\
+ L_2&=\max\{\exp(-2(2l-2kb-\eps-3)),
+                         (1-(5-4k-\eps)/2)^4\}.
+\end{align*}
+For the second formula the three-upper-parameter case
+uses the lower trace and the five-upper-parameter case
+uses the upper trace. One or at least seven upper
+parameters give smaller exponential bounds.
+Thus both ends have even internal tree degree with
+probability at least \((1-2L_1-L_2)/4\).
+With probability at least \(1-2(1.49)a\), neither end
+has any crossing incidence from the quotient tour, by
+the expectation bound and the union bound. This event
+is independent of the internal tree.
+
+Use the correction \(X_e/g\) when both ends have even
+degree in the union, and \(X_e/l\) otherwise.
+Each odd singleton receives at least one, and the internal
+cut condition covers every proper cut. In exceptional
+components just use \(X/l\). By the join theorem the
+expected total internal multiplicity is bounded by
+\(X_e\) times
+\[
+ k+1/l-(1-\eps)(1-2(1.49)a)
+                  (1/l-1/g)(1-2L_1-L_2)/4.
+\]
+The four upper bounds follow by the degree-18 Taylor
+comparison as before. Sampled quotient outcomes can
+be treated one at a time, and the internal parity tests
+use only two stars. Compress and decompose the internal
+joins as in Section~\ref{construct}.
+
+If the block is the whole vertex set, \(X=x\) has mass
+\(n\), so we use \(z=(1-1/n)x\) instead of
+\eqref{treebox}. For \(n\le76\), adding \(x/2\) suffices
+for all four rows. Otherwise use the preceding correction
+with \(l=2\). At target traces \(2\) and
+\(4-2x_e\in[3.8,4]\), respectively, the negative sign
+magnitudes are at most \(.136\) and \(.202\). Moving
+to the actual traces as in Section~\ref{pairnear} gives
+joint even probability at least
+\((1-2(.136)-.202)/4-4/n-3\eps/2>.13-4/n\).
+There are no exterior incidences. The factor is at most
+\[
+  3/2-1/n-(1-\eps)(1/2-1/g)(.13-4/n),
+\]
+which is below \(1.49\) for \(g\ge2.5\) and below
+\(1.487\) for \(g\ge3\). This finishes all cases.
+\end{proof}
+
+\para{Using a theorem on a smaller subtour point}
+The quotient need only have cut values at least two.
+For at least three quotient vertices it can be converted
+to a subtour point without losing a coordinatewise tour
+guarantee. We include the argument to address the
+degree excess at contracted vertices.
+
+At a vertex \(v\) of degree greater than two, consider
+tight shores avoiding \(v\). The union of two intersecting
+ones is tight by submodularity. Consequently the maximal
+ones are disjoint. If all neighbors are in a single such
+shore, its boundary contains all the incidences of \(v\),
+which is impossible. If there are at least two neighbors,
+choose distinct neighbors \(a,b\) lying together in no
+tight shore. Simultaneously decrease \(va,vb\) by the
+same amount and increase \(ab\) by that amount. On
+shores avoiding \(v\) only those containing both neighbors
+lose mass, twice the amount. Continue up to the first
+edge exhaustion, new tight cut, or degree two at \(v\).
+If \(v\) has only one neighbor \(a\), its edge can be
+decreased to two, since any cut it crosses contains its
+full mass. This preserves every lower bound.
+
+At a fixed \(v\) no existing tight shore is lost. Each
+new tight cut stopping a split merges two old maximal
+classes, counting uncovered vertices as singletons, or
+creates a tight class containing both neighbors. A new
+class can contain a previously covered neighbor only by
+containing its whole maximal class after taking unions.
+Hence the number of iterations is polynomial. Constrained
+minimum cuts find the pairs and step lengths. No other
+degree increases and no vertex of degree two can lose
+degree. Denominators need at most one further factor of
+two per step. Reverse the splits on the resulting tours
+by replacing a new edge by its two-edge walk through
+\(v\), keeping parallel labels or allocating them
+proportionally by mass. With pooled edges a simultaneous
+choice of labels with the required conditional marginals
+can be made using one shared uniform variable and its
+polynomial list of breakpoints, first reducing edge
+multiplicities to at most two. After each reverse step compress the list
+using edge upper bounds given by the prescribed rational
+capacities, keeping the support and bit lengths polynomial.
+For two quotient vertices take two crossing edges with
+probabilities proportional to their masses, with replacement.
+
+Thus any minimal counterexample to coordinatewise \(1.49\)
+contains no proper nonsingleton block satisfying the
+table. This implication uses a hypothetical smaller
+instance guarantee. To obtain an actual algorithm one
+still needs a rounding method on the remaining quotient.
+
+\subsection{A test with crossing cuts and a non-Hamiltonian obstruction}
+Use the six-city point of Section~\ref{fib}. Replace a
+within-pair unit edge by a path of unit edges, obtaining
+\(r\ge9\) quotient cities. We construct points with quadratically many
+interval cuts whose values tend uniformly to two.
+
+Replace each quotient city by \(M\ge128\) cities. Between
+two blocks \(i,j\) distribute mass \(x_{ij}+\eta/(r-1)\)
+uniformly among their \(M^2\) pairs, for rational
+\(0<\eta<1/(10r)\). Within each block put weight
+\[
+           \frac{2-(2+\eta)/M}{M-1}
+\]
+on each pair. The degree is two. The third row of
+Theorem~\ref{bloc} applies since the external degree is
+\((2+\eta)/M\), and the least proper internal cut has
+twice \(M-2\) times the displayed weight. Every proper
+cut is strictly above two. For whole blocks this follows
+from the added positive mass. Two split blocks or a proper
+internal split suffice by internal mass alone. For a single
+singleton split and intact blocks on both sides, adding the
+two exterior cut inequalities gives at least
+\(1-\eta/2\) between the intact sides. If all intact blocks
+are on one side, the only remaining proper case has
+\(M-1\) vertices on the other side, giving additional
+boundary mass \((M-1)(2+\eta)/M\).
+
+Apply Theorem~\ref{main} on the subdivided point,
+which is half-integral, and choose labels uniformly
+on each original bundle. The added mass only increases
+capacities. This gives \(1.48862\) on the full example.
+Any interval of \(s\) successive internal path vertices
+gives a lifted cut of mass
+\(2+\eta s(r-s)/(r-1)\). These include crossing intervals
+and quadratically many distinct cuts. Taking, for example,
+\(\eta=1/(100r^2)\) makes their excesses tend uniformly to
+zero. The entries of the full point are all positive and
+can be made arbitrarily small by increasing \(M\).
+
+In contrast, there is no distribution of tours dominated
+by \(1.05\) times this full point. Identify all copies of
+each city and identify the inserted path vertices with one
+end of the subdivided edge. Use the six-city metric there.
+Every projected tour has cost at least ten, while the
+fractional cost is at most \(9+3r\eta/2\), whose product
+with \(1.05\) is less than ten. There are no unit edges
+in the full point, so contracting its unit paths cannot
+help Theorems~\ref{pathmain}--\ref{patheul}. The same
+instances defeat the counting condition of
+Section~\ref{nearclass} for fixed \(M\) and sufficiently
+large \(r\).

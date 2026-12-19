@@ -1,0 +1,7 @@
+geometry and repair inequalities passed
+row 1 lower margins in units 1e-9 (regular, marked, triple): 2951 3464 1878
+row 3 lower margins in units 1e-9 (regular, marked, triple): 2267 2971 825
+integral lower bound 2015119705969990199/400000020792000039992040019602000000
+in units 1e-18, rounded down to six places: 5.037799
+target arithmetic passed; the 0.225 packing bound is open
+unit metric: 3125 trees, 32 signed cofactors and lost capacity passed

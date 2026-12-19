@@ -1,0 +1,547 @@
+\section{An extension to fractional subtour points}\label{generalproof}
+
+We prove Theorem~\ref{general}. In this section the target is
+\(t=.06\). Replace each unit edge by two labels of mass \(1/2\)
+and keep all smaller entries as single labels of their original
+mass \(x_e\). By the two-city cuts, each label has mass at
+most \(1/2\) for \(n\ge4\). The three-city case is a cycle.
+Retain each degree-two equation in mass units. Write \(z_e=2x_e\)
+and use the correction
+\[
+              y_e=x_e(1/2-d_e/6),\qquad d_e\le1 .
+\]
+It suffices that \(\E d_e\ge t\) on each label, that the
+sampled connected graph have marginals \(x_e\), and that
+\(\sum_{e\in\de S}z_ed_e\le0\) on every odd tight cut.
+Indeed every other cut has mass at least three and \(y_e\ge x_e/3\).
+The expected total multiplicity is at most
+\(x_e(3/2-t/6)=1.49x_e\). We give a separate argument below
+if there is no proper tight cut.
+
+\subsection{Where non-half-integral entries can occur}
+Split along proper tight cuts as in Lemma~\ref{hier}, retaining
+labels at every contraction. Each cut of a piece lifts to a
+cut of the original point. Every marker has four half labels,
+and in a final piece with at least four vertices every proper
+cut has mass at least three. The total mass joining any two
+vertices is then at most \(1/2\), so there is at most one
+edge between them. Indeed any parallel labels created by
+contraction touch a marker and have mass \(1/2\) each.
+Every three-vertex piece is a doubled triangle. Each of its
+three links has mass one and is incident to a marker or joins
+two original singletons, in which case the unit edge was split.
+
+Merge aligned doubled cycles as before. For precision, a
+nontrivial internal cut of a shore with four exterior half
+labels has mass at least one. Equality requires two exterior
+labels on each side. The induction in Lemma~\ref{hier} still
+applies with internal mass one in place of two labels. At a
+degree piece, a union of intact children of internal boundary
+one must have two exterior labels on each side. Since the
+exterior half labels have distinct neighbors, this would give
+a proper tight cut in the piece. If a child \(v\) splits,
+the other children remain connected in \(B-\{r,v\}\). Otherwise
+their components each need mass two to \(r,v\), exhausting
+the available mass four. Each would be a singleton by the
+proper cut bound, impossible since two incident edges supply
+at most one. The split child has at most half a unit incident to the
+exterior, so at least \(3/2\) goes to the intact children.
+This contradicts equality. The cycle argument and the
+crossing test at an interface use only the four half labels, so they are unchanged.
+
+If an interface remains, start there with two placeholders
+and choose two of its four labels uniformly. Expand both
+sides independently. This treats the interface itself as an
+even cut. The two adjacent pieces, if both cycles, already
+satisfy the crossing rule. Both expansions start at depth zero.
+If no interface remains after a proper split, the graph is
+a doubled cycle and Theorem~\ref{main} applies.
+Thus all incoming labels, all cycle links, and all labels
+incident to a child that will be expanded are half labels.
+Non-half labels may occur inside degree pieces between
+unexpanded vertices. Such vertices may have arbitrarily
+large support degree.
+
+\subsection{A weighted 2-factor law}
+Let \(B\) be a degree piece of weighted degree two, with
+proper cuts of mass at least three. A prescription is needed
+only at vertices with four half labels, including the exterior.
+
+\begin{lemma}\label{weightedfactor}
+There is a polynomially constructible random spanning
+2-factor \(F\) on \(B\) with marginals \(x_e\) and probability
+at least \(2/3\) of taking one edge from each prescribed pair
+at each prescribed vertex.
+\end{lemma}
+\begin{proof}
+At each prescribed vertex split the pairs into ports \(A,B'\).
+Add two vertices \(a,b\) joined to both ports. The demands
+are one at \(a,b\) and two everywhere else. Give \(Aa,B'b\)
+value \(5/6\) and \(Ab,B'a\) value \(1/6\). Keep the old
+edge values. This vector \(p\) has the required degrees.
+By the capacitated perfect \(b\)-matching theorem \cite{Sch}
+it remains to prove
+\[
+ p(\de U\setminus J)+\sum_{e\in J}(1-p_e)\ge1
+ \quad\text{if the demand in }U\text{ plus }|J|\text{ is odd},
+ \qquad J\subseteq\de U .
+\]
+Minimize the auxiliary contribution by including in \(J\)
+precisely the crossing large auxiliary edges. A gadget with
+separated ports pays \(1/3\). With ports together it pays
+\(1/3\) for each misplaced auxiliary vertex. Any departure
+from this choice costs at least \(2/3\) more on a nonempty
+auxiliary cut, so suffices.
+
+Write \(s\) for the number of separated port pairs and \(j\)
+for the number of original edges in \(J\). The large auxiliary
+edges match ports to auxiliary vertices, so the parity test
+is \(s+j\) odd. Since each original edge in \(J\) pays at least
+\(1/2\), only \((s,j)=(0,1),(1,0)\) need attention.
+In the first case the original cut has mass at least two
+and replacing \(p_e\) by \(1-p_e\) cannot decrease it. In
+the second, the original cut with one port split has mass
+at least one. Indeed contract that pair to either side.
+If both sides have other original vertices the resulting cut
+has mass at least two and at most one unit was moved. Otherwise
+the isolated port has original degree one.
+This proves the inequalities. Decompose by polynomial-time
+weighted \(b\)-matching and \cite[Chapter~6]{GLS}. Undoing
+the gadgets gives degree two. A prescription can fail only
+if at least one of its two small auxiliary edges was used.
+\end{proof}
+
+Set \(w=(2x+\ind_F)/3\) on \(B\). The weighted degree is two.
+On any proper shore \(U\) with at least two vertices on either
+side, \(x(E(U))\le |U|-3/2\) and \(|F\cap E(U)|\le |U|\).
+Thus \(w(E(U))\le|U|-1\), also true for a singleton or
+its complement. Consequently the restriction of \(w\) to
+\(K=B-r\) is a tree point. As before, on \(K_5\) use the
+uniform tree on \(K_4\), since all ten masses must be halves.
+
+\subsection{Rational implementation with arbitrary denominators}
+We use a slightly stronger version of Lemma~\ref{rational}.
+For any rational tree point \(w\) on \(m\) labels we can
+preserve \(w\) exactly by a polynomial mixture in which, except
+for total mass \(\eps\), each component is determinantal with
+\(\|q-w\|_1\le\eps\), for \(\eps=10^{-6}\).
+To see this, let \(N=\lceil 4m/\eps\rceil\).
+Intersect \(N\) times the tree polytope with the coordinate
+box from \(\lfloor Nw\rfloor\) to \(\lceil Nw\rceil\).
+Its vertices are integral. Here is a direct justification.
+Use the graphic matroid rank inequalities with right sides
+scaled by \(N\). Tight rank sets are closed under unions and
+intersections by submodularity. In a maximal chain from the
+empty set to the whole ground set no tight set can split a
+successive difference, since intersecting with the upper member
+and adjoining the lower would refine the chain. The chain
+therefore spans the tight rank equations. On each difference
+the sum is integral, and at a vertex at most one coordinate
+there can be free of tight box bounds. This proves integrality.
+
+The intersection has polynomial separation by tree-polytope
+separation and the box constraints. Decompose \(Nw\) into
+its vertices and divide by \(N\), giving targets \(v\) with
+\(\|v-w\|_1\le m/N\). All nontight tree inequalities at
+\(v\) have slack at least \(1/N\).
+To find the smallest face, decompose \(v\) into trees.
+For every tree of positive weight draw an arc \(i\to j\)
+when replacing tree edge \(i\) by nontree edge \(j\) gives a
+tree. By the spanning-tree exchange criterion, a score maximizes
+at \(v\) precisely when \(a_i\ge a_j\) on all arcs. Assign
+distinct decreasing integer scores in topological order on
+the strongly connected components, constant inside each.
+These scores expose exactly the smallest face. Indeed for
+any other maximizing score \(a'\), the score \(a-\delta a'\)
+still satisfies the inequalities for small \(\delta>0\).
+Thus every maximizer for \(a\) maximizes \(a'\) as well.
+Scores in \(\{0,\ldots,m-1\}\) suffice.
+
+Use the coefficient computation of Lemma~\ref{rational} with
+this face and target \(v\). Use step \(\eta=\eps/(4mN)\),
+updating when \(q_e>v_e+\eta\). The inequality
+\(-\log(1-\eta)\le\eta+2\eta^2/3\) for \(\eta\le1/4\)
+follows by summing the power series from the quadratic term.
+It gives potential decrease at least \(\eta^2/3\) even for
+\(v_e=1\). At termination \(\|q-v\|_1\le\eps/(2N)\);
+the residual target differs from \(v\) by at most \(1/(2N)\)
+in this norm. The same repair now works with polynomial bit
+complexity independently of the original denominators.
+Averaging over \(v\) proves the assertion.
+
+A parity constraint on an arbitrarily large star still costs
+only one sign. To compute its signed mass under any prefix,
+negate the corresponding edge weights in the matrix-tree
+coefficient calculation, including forced weights. For a
+bounded number of parities, expand their indicators as products
+of \((1\pm(-1)^{|T\cap J|})/2\). Each term is a single sign
+on a symmetric difference. Thus the prefix procedure of
+Section~\ref{construct} works with a bounded number of parity
+queries in place of a bounded number of individual bits.
+All reductions below have this form.
+
+\subsection{Parity bounds for unrestricted support degree}
+For trace error \(d\), a bound at an exact target trace
+may be relaxed by \(2d\) for signs. Indeed the Bernoulli
+parameters can be moved monotonically to that trace, leaving
+one forced unit parameter fixed on a nonempty cut. The
+product of the signs is \(2\)-Lipschitz in the sum norm.
+In our applications the target is between one and the
+number of parameters. Allow a further \(2\eps\) for the
+residual law. The mass-\(1/2\) labels on expanded stars
+therefore satisfy all estimates of Lemma~\ref{stars} and
+the pair-sign bound \(.112\) of Lemma~\ref{pairs}, using
+Lemma~\ref{weightedfactor}. The exterior matching is chosen
+as before. We do not use complement symmetry in this section.
+
+\begin{lemma}\label{ordinarywide}
+Every ordinary vertex has even probability at least \(.432\).
+For two adjacent ordinary vertices the joint even probability
+exceeds \(.06\). With one ordinary vertex and one terminal
+it is at least \(.216\). Conditional on the incoming choices,
+each terminal has odd probability at most \(.695\).
+Here a terminal, as before, has one incoming half label,
+and an ordinary vertex has none.
+\end{lemma}
+\begin{proof}
+In addition to the forced unit parameter an ordinary star
+has target sum one. Its sign is at least \(-e^{-2}\) at
+the target, by \(1-2a\le e^{-2a}\) on the lower parameters.
+Two further parameters strictly above \(1/2\) are impossible.
+Here and below \(e\) in an exponential denotes the natural
+base. An independent incoming bit gives the mixed estimate.
+At a terminal the remaining target sum is \(s=1/3\) or \(2/3\),
+equally likely. Its horizontal odd probability is at least
+\(1-s\) by the union bound and at most \((1+e^{-2s})/2\)
+by the same sign estimate. Averaging at the target gives a
+lower bound \(1/2\) and an upper bound
+\(1/2+(e^{-2/3}+e^{-4/3})/4<.695-4\eps\), as required.
+
+For the adjacent ordinary stars write \(a=x_{uv}\) and
+\(q_*=w_{uv}\). Their symmetric difference has target trace
+\(4-2q_*\) and contains a forced unit parameter. Its sign
+is bounded below at this trace by \(-f(q_*)\), where
+\[
+ f(q)=\begin{cases}
+ e^{-2(1-2q)},&q\le1/2,\\
+ (2-2q)^2,&q\ge1/2.
+ \end{cases}
+\]
+Indeed for three upper parameters use the excess on the
+lower parameters, or the deficit on the two free upper ones.
+For one or at least five upper parameters the discrepancy
+is at least one and the exponential bound suffices.
+
+We record why the two individual signs cannot both be too
+negative when \(q_*\ge1/2\). In the main law let the actual
+shared marginal be \(q\). Each star supports a unit vector
+in the range of the tree projection, by its forced parameter.
+Write \(s,t'\) for their squared coordinates at the shared
+edge. The vectors overlap only there. Projecting that coordinate
+axis onto their span gives
+\[
+ q\ge\frac{s+t'-2st'}{1-st'}.
+\]
+The denominator is positive since \(q<1\). At least one
+of \(s,t'\), say \(s\), is at most \(q/(2-q)\). In that
+star, after the forced direction, some remaining eigenvalue
+is at least \((q-s)/(1-s)\ge q/2\), by the Rayleigh
+quotient of the remaining component of the coordinate axis.
+At the target star trace we may therefore take a parameter
+of at least \(.247\), allowing for the tiny trace adjustment.
+If this parameter exceeds \(1/2\) the sign is nonnegative.
+Otherwise its negative magnitude is at most
+\[
+             (1-2(.247)) e^{-2(1-.247)}<.113.
+\]
+Since \(e^{-2}<.1354\), we may bound the sum of the two
+negative magnitudes by \(2(.1354)-.022\) in this case.
+
+For \(a\le1/4\), the mean of \(f(q_*)\) is at most
+\((1-a)e^{-2+8a/3}+a\le .448\), since the expression
+increases up to \(1/4\). For \(a\ge1/4\)
+write \(z=4a-1\). The second factor choice, of probability
+\(a\), has \(q_*\ge1/2\). Including the gain just proved,
+the quantity to bound is
+\[
+ (1-a)e^{(-4+2z)/3}+a\bigl((1-z/3)^2-.022\bigr)
+ \le .489 .
+\]
+Use the linear interpolant through \(.264,.368,.514\) at
+\(z=0,1/2,1\) as an upper bound on the exponential by convexity.
+The degree-four Bernstein coefficients of the two resulting
+polynomials on their respective half intervals are bounded
+above, in order, by the rows
+\[
+ \begin{pmatrix}
+ .4426&.4635&.4766&.4825&.4822\\
+ .4822&.4885&.4877&.4807&.4683
+ \end{pmatrix}.
+\]
+These numbers follow by substituting \(z=(i+u)/2\) for
+\(i=0,1\) and replacing \(u^k\) in coefficient \(j\)
+by \(\binom jk/\binom4k\), zero for \(j<k\).
+All exponential comparisons here and below follow, for
+example, by the degree-18 Taylor upper bound for \(e^{-x}\)
+at the indicated nonnegative arguments. Expanding the joint
+even indicator gives the lower bound
+\[
+        (1-2(.1354)-.489-12\eps)/4>.06 .
+\]
+\end{proof}
+
+\begin{lemma}\label{terminalwide}
+Two adjacent terminals have joint even probability at least
+\(.095\). For independent incoming bits it equals \(1/4\).
+\end{lemma}
+\begin{proof}
+Equation~\eqref{two} holds with \(J\) now the entire horizontal
+cut of the two vertices. Only an exceptional incoming pair
+needs attention. For fixed \(F\) put \(a=x_{uv}\), let \(i\)
+count selected root edges of the pair and let \(d=\ind_{uv\in F}\).
+The target trace is
+\[
+                \mu=4-(2+i)/3-(4a+2d)/3 .
+\]
+Rows \(i=0,1,2\) occur with probabilities \(p,1-2p,p\)
+for \(p\le1/6\), and \(\E d=a\). For a positive sign
+there are two or at least four upper parameters. With two,
+the forced parameter leaves the bound
+\(e^{-2(\mu-2)}\) above trace two and
+\(\max(0,1-2(2-\mu))\) below it. With four or more,
+\(e^{-2(4-\mu)}\) suffices.
+
+For \(a\le1/4\) and \(d=0\) these bounds give at most
+\(.264\) except in row two, where \(.514\) suffices.
+For \(d=1\) use one. Their average is at most
+\(.264+.25/6+.25(1-.264)<.49\).
+For \(a\ge1/4\) put \(z=4a-1\) and
+\[
+ A=.514+.486z,\qquad B=.264+.250z,\qquad C=1-2z/3.
+\]
+Upper bounds at the target traces, with columns \(d=0,1\),
+are
+\[
+                   \begin{pmatrix}.264&A\\ B&C\\ A&1/3\end{pmatrix}.
+\]
+For the exponential terms use chords between the endpoints.
+Start with row one on all outcomes, giving
+\(B+(C-B)a\). The corrections on rows zero and two are at
+most \(p\max(.264-B,A-C)\) and \(p(A-B)\), respectively,
+since \(1/3\le C\). Taking \(p=0,1/6\) and both alternatives
+in the maximum gives three quadratics, all below \(.617\)
+on \([0,1]\), by completing the square. Allowing \(4\eps\)
+gives \(\sg(J)<.62\), as needed for \eqref{two}.
+\end{proof}
+
+\subsection{Weighted payments}
+Use the same reduction rules as in Sections~\ref{red}--\ref{cycle}
+with the following changes of means and cap:
+\[
+ \begin{array}{c|cccccc}
+ & K_5 &\text{ordinary pair}&\text{mixed}&\text{weak}
+ &\text{other terminal pair}&L\\ \hline
+ & .15 & .06 & .131 & .095 & .15 & .61
+ \end{array}
+\]
+Here \(K_5\) means the five-vertex degree piece.
+Here the weak edges are again those with two type \(D\)
+terminals or two companion incoming labels. Terminals have
+horizontal mass \(3/2\), but their number of horizontal
+neighbors can now exceed three.
+On a mixed edge prioritize \(G_u\) only if the ordinary
+endpoint is a cycle child. Otherwise use a constant multiple
+of the joint even indicator. The bounds
+\(.61(.216)>.131\) and \(.131-.61b/2<.09\)
+give the needed capacities and \eqref{prioritize} where used.
+All means are attainable by Lemmas~\ref{ordinarywide}
+and \ref{terminalwide}.
+
+At a terminal we must distribute at most \(.15(.695)=.10425\)
+in expectation for type \(D\) and \(b/2=.12955\) for type
+\(C\). Now the capacity on each edge is \(z_e(\E R_e-t)\).
+Use units of weighted reduction, so an amount \(p_e\) paid
+on label \(e\) subtracts \(p_e/z_e\) from \(d_e\).
+At \(K_5\) equal thirds work as \(.15-b/3>.06\).
+
+Outside \(K_5\) the six interterminal weights \(z_{ij}\)
+are a convex combination of incidence vectors of triangle-free
+graphs on the four terminals. Indeed each lies in \([0,1]\)
+and on every triangle the sum is at most two by the proper
+cut of those terminals together with \(r\). For completeness
+write \(y_{ij}=1-z_{ij}\) and view the four triangles as
+vertices, each pair linked by their common edge. The constraints
+on \(y\) are degree at least one in this copy of \(K_4\)
+and the unit box. At a fractional vertex of this polytope
+every vertex of tight degree incident to a fractional edge
+has at least two fractional incidences. Independence of the
+fractional columns on the tight rows then forces every such
+degree to have exactly two fractional incidences and all
+fractional endpoints to be tight. Hence the fractional edges
+form cycles. An even cycle admits alternating perturbation,
+and a triangle leaves the fourth vertex unable to meet its
+degree requirement. This proves the assertion.
+
+For each triangle-free graph in the combination assign
+capacities as in Section~\ref{pay}. With \(d\) terminal
+neighbors the total mixed capacity is \((3-d)(.071)\).
+The weak and other shared capacities are \(.035,.09\).
+For at most one terminal neighbor the mixed capacity alone
+is at least \(.142\). For two neighbors the guarantees are
+\(.071+.035=.106\) for type \(D\) and
+\(.071+(.035+.09)/2=.1335\) for type \(C\).
+With three neighbors one has the entire shared capacities,
+at least \(.105\) or \(.035+2(.09)\), respectively.
+Average these allocations, pooling mixed edges at each
+terminal. Its available mixed capacity is exactly the mean
+of the displayed pooled capacities since the horizontal
+\(z\)-degree is three. Spread the pool in proportion to
+the individual mixed capacities. Use these fixed proportions
+on every outcome. This proves both the expected bounds and
+the weighted odd-cut inequalities for the children.
+
+At the entrance to a cycle every label has \(z_e=1\), so
+the earlier pointwise maximum calculations are unchanged.
+For an ordinary child the bound \(2(.09)\) still holds on
+the expected half-payment. For \(K_5\) it is at most
+\(b/4+.60(3/16)\). With \(k_0=.15,w_0=.095,L=.61\),
+the net reductions in \eqref{dnew} and \eqref{cnew} exceed
+\(.074\) and \(.066\), respectively. At consecutive cycles
+the proof of \eqref{overlap}--\eqref{positive} applies directly.
+This completes the proof with proper tight cuts.
+
+\subsection{No proper tight cut}
+In this case all proper cuts have mass at least three.
+Put \(\kappa=1-1/n\). For \(n\le100\), take a spanning
+tree with marginals \(\kappa x\) and correction \(x/2\).
+The tree inequalities follow from \(x(E(U))\le|U|-1\)
+on nonempty proper sets. This costs at most \(1.49x\)
+coordinatewise. For \(n>100\) use the entire graph as
+\(B\), with no exterior vertex. Draw \(F\) as above and
+use the tree target \(\kappa w\), feasible by the same
+internal mass bounds and the total mass equation.
+
+All vertices are ordinary. In Lemma~\ref{ordinarywide}
+the two star traces now differ from their unscaled targets
+by at most \(2/n+\eps\) each, and the joint trace by at
+most \(4/n+\eps\). For \(q_*\ge1/2\) the eigenvalue used
+there is still at least \((\kappa/2-\eps)/2>.247\), and
+moving the star trace back up to two need not decrease it.
+Thus the joint even probability is at least \(.06-4/n\).
+Take \(d_e\) equal to the indicator of two even endpoints.
+It vanishes on every incident odd singleton, and the expected
+total on each edge is at most
+\[
+        x_e\bigl(\kappa+1/2-(.06-4/n)/6\bigr)\le1.49x_e .
+\]
+The parity-query procedure and compression apply unchanged.
+All cut tests in the hypothesis can be implemented in
+polynomial time. Decompose \(\kappa x\) into spanning trees.
+Any cut of mass below three crosses some listed tree at most
+twice, by averaging. Enumerate the cuts given by deleting
+one or two edges in each such tree and taking unions of
+components. The same procedure on contracted pieces finds
+the splits in the hierarchy. This proves Theorem~\ref{general}. \qed
+
+\section{A fractional optimum outside the half-integral hull}\label{example}
+We give a family to distinguish Theorem~\ref{general} from
+averaging Theorem~\ref{main}. The construction uses the
+following replacement at a vertex with four half labels.
+Split it into two vertices joined by a unit edge, retaining
+two labels at each, or equivalently use two half labels for
+the new unit. Such a split preserves feasibility. A cut
+separating the children pays one internally. If all other
+vertices agree in side, two exterior half labels also cross.
+Otherwise the remaining vertices have an internal cut of
+mass at least one by adding their two cut inequalities and
+subtracting the four half labels.
+
+A useful four-port piece has two disjoint unit edges
+\(12,34\) and two half edges \(13,24\), with one external
+half label per vertex. Obtain it by one split followed by
+splitting both children across the previous pairs.
+When the unit edges are saturated and the entire piece
+has a tight cut, the external entries necessarily have
+the form \(a,1-a,a,1-a\), by the degree equations.
+Now join two such pieces by two half edges. Use ports \(1,3\)
+on the first and \(1,2\) on the second. This eight-vertex
+replacement itself arises by splitting once and installing
+the two four-port pieces, since all exposed labels have
+mass \(1/2\). When both four-port boundaries are tight
+and all units are saturated, the two joining values are
+equal at one end and sum to one at the other. Both must
+be halves. This fixes all internal and external entries.
+Call this replacement a block.
+
+Start with six vertices indexed modulo six and six additional
+vertices \(p_0,\ldots,p_5\). Put a quarter on each edge of
+the triangles \(012\) and \(345\). Join \(p_i\) to
+\(i,i+1,i+2\) modulo six by half edges and join each
+\(p_i\) to \(p_{i+3}\) by a half edge, counting each
+undirected edge once. Degrees in mass are two. Every proper
+cut has mass at least three. Here is a small reproducible
+enumeration for this last assertion, with a hand argument
+below. In units of quarters assign weight one to the six
+triangle edges and two to the 21 other edges. For each
+subset of size \(k=2,\ldots,6\) take \(8k\) minus twice
+its internal weight. The minima are
+\[
+                       12,\quad 14,\quad 14,\quad 14,\quad 14 .
+\]
+
+Replace all six \(p_i\) by blocks. For a direct cut check
+on the resulting 54 vertices, a split block can be moved
+wholly to either side without increasing cut mass. Indeed
+the internal cut pays at least the larger of the two masses
+of exposed labels on its sides, by feasibility and total
+exterior mass two. Thus if any rounding of the split blocks
+gives a proper base cut, the cut has mass at least three.
+Otherwise, up to complement the shore is confined to one
+block or to a single original vertex. For a shore inside
+a block all edges involved are halves or units, giving
+integer cut mass by the degree equations. A singleton
+requires no extra condition. This proves the hypotheses.
+
+To see uniqueness, forbid all unsupported edges, saturate
+the indicated units and impose tightness of all four-port
+boundaries. The block calculation fixes every half edge.
+The three residual degree sums on either triangle are each
+\(1/2\), forcing quarters. These valid equalities expose a
+unique LP optimum for a metric. Take as costs the indicators
+of unsupported edges plus the sum of the indicated cut
+indicators minus the indicators of the unit edges. Adding a
+common constant of ten to all off-diagonal costs gives a
+strict metric with costs between nine and thirteen. Its LP
+optimum is \(10(54)+2(12)-24=540\).
+The point is therefore outside the convex hull of feasible
+half-integral points. Arbitrary subdivisions of the unit
+edges preserve the example. Assign the new path vertices to
+the same four-port piece and saturate every path edge.
+A cut on an expanded path pays at least the cut contribution
+of the old edge. Any extra payment is an even integer, and
+a nonempty shore involving only internal path vertices pays
+at least two with only unit crossings. If an old singleton
+cut with quarters becomes proper, it incurs such an extra
+payment, since the singleton has no incident unit edge.
+Thus we have examples of every order at least 54, in particular
+above the range where scaling a tree alone gives \(1.49\).
+
+\para{Base cut calculation}
+For a shore with \(i\) original vertices and \(j\) of
+the \(p\)'s, \(2\le i+j\le6\), the internal weight in
+quarters is at most
+\[
+  \min\{\tbinom i2,i\}+
+  2\min\{ij,3i,3j\}+2\lfloor j/2\rfloor .
+\]
+The bound is at most \(4(i+j)-6\) except for the four pairs
+\((2,2)\), \((2,3)\), \((3,2)\) and \((3,3)\).
+If two of the chosen \(p\)'s are matched, their triples are
+disjoint. Together they see only \(i\) incidences, and the
+possible third sees at most \(i\) more, which suffices in
+all four cases. Without a matched pair drop the last term.
+For \((2,2),(2,3)\) this suffices immediately. For \((3,2)\)
+and \((3,3)\), at most one of the distinct cyclic triples
+sees all three original vertices. Thus the number of incidences
+is at most \(2j+1\), which suffices. The table of minima is
+independently checked by the accompanying script.

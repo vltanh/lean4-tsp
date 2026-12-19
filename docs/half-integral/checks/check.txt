@@ -1,0 +1,22 @@
+Parity envelopes with rational tree repair, error 1/1000000 passed
+All 16 spanning trees of K4 passed
+Terminal graphs, types and companion matchings 1763 minimum capacity slack 39/200000
+Degree-transition corner vectors 64
+Consecutive cycle exact overlap identities 24
+Net reduction initial 9541/50000 margin 6127/50000
+Net reduction ordinary 791/10000 margin 541/50000
+Net reduction K5 3123/40000 margin 1959/200000
+Net reduction D up to one 381459/5000000 margin 40059/5000000
+Net reduction D up to two 3863377/50000000 margin 449377/50000000
+Net reduction D three 6831/100000 margin 3/100000
+Net reduction interior 2209/20000 margin 4217/100000
+Net reduction end with D 717/10000 margin 171/50000
+Net reduction end depth 2 55073281/800000000 margin 449281/800000000
+Net reduction end depth >=3 21863/320000 margin 67/1600000
+Net reduction C none at 0 575209/5000000 margin 233809/5000000
+Net reduction C f at 0 575209/5000000 margin 233809/5000000
+Net reduction C g or k at 0 1363909/10000000 margin 681109/10000000
+Net reduction C none at 2591/10000 6892953981/100000000000 margin 64953981/100000000000
+Net reduction C f at 2591/10000 8864739981/125000000000 margin 329739981/125000000000
+Net reduction C g or k at 2591/10000 5296693/62500000 margin 1029193/62500000
+All inequalities passed. Minimum cycle slack 3/100000

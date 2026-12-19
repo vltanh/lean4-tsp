@@ -1,0 +1,10 @@
+row 0 [Fraction(2, 1), Fraction(0, 1), Fraction(2, 1), Fraction(0, 1)]
+row 1 [Fraction(0, 1), Fraction(6, 1), Fraction(0, 1), Fraction(6, 1)]
+row 2 [Fraction(6, 1), Fraction(0, 1), Fraction(6, 1), Fraction(0, 1)]
+row 3 [Fraction(0, 1), Fraction(2, 1), Fraction(0, 1), Fraction(2, 1)]
+floor 0 fixed-price ratio 4/3
+floor 1/10 fixed-price ratio 7/5
+floor 1/8 fixed-price ratio 17/12
+floor 1/6 fixed-price ratio 13/9
+floor 1/4 fixed-price ratio 3/2
+All 384 samples on eight cities passed

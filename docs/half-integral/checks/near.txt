@@ -1,0 +1,15 @@
+pairs 2.32 .01 mean margin in billionths 39315
+pairs 2.36 .05 mean margin in billionths 208829
+pairs 2.41 .10 mean margin in billionths 33896
+pairs 2.50 .15 mean margin in billionths 126624
+pairs 2.64 .20 mean margin in billionths 109937
+pairs 2.90 .25 mean margin in billionths 14400
+pairs 3.00 .26 mean margin in billionths 165036
+pairs 3.40 .29 mean margin in billionths 109290
+variance 2.10 .00001 saving in billionths 10004750
+variance 2.11 .0001 saving in billionths 10415229
+variance 2.12 .0005 saving in billionths 10096908
+variance 2.15 .0015 saving in billionths 10054538
+variance 2.30 .0035 saving in billionths 11397041
+variance 2.35 .004 saving in billionths 10923557
+14 cities, 8191 cuts, 15 listed, internal tree cut strictly above two

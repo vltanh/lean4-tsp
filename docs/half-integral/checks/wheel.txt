@@ -1,0 +1,3 @@
+Face repair passed for 24 maximizing trees out of 45
+octahedron cities 6 outcomes 270 cuts 31 tight 6 min noninitial reduction 4103307/45125000
+octahedron with two cycle children cities 8 outcomes 1776 cuts 127 tight 10 min noninitial reduction 4103307/45125000

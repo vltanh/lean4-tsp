@@ -1,0 +1,3 @@
+Base minimum cut weights for sizes 2 through 6 in quarters 12 14 14 14 14
+Six blocks, 1524 nonempty strict subsets, both rounding directions passed
+54-city strict metric, support rank 87 unique LP value 540

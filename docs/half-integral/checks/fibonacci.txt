@@ -1,0 +1,10 @@
+t 3 cities in certificate 6 tours 9 denominator 9 largest ratio 10/9
+t 4 cities in certificate 8 tours 12 denominator 19 largest ratio 21/19
+t 5 cities in certificate 10 tours 15 denominator 59 largest ratio 65/59
+t 6 cities in certificate 12 tours 20 denominator 188 largest ratio 52/47
+t 7 cities in certificate 14 tours 23 denominator 306 largest ratio 169/153
+t 8 cities in certificate 16 tours 26 denominator 418 largest ratio 21/19
+t 9 cities in certificate 16 tours 23 denominator 9564 largest ratio 884/797
+t 10 cities in certificate 16 tours 22 denominator 1288 largest ratio 715/644
+Path substitution and interpolation passed for t = 9 through 50, 100 and 200
+Six-city sharp example: LP 9, tour 10

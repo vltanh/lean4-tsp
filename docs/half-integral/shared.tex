@@ -1,0 +1,440 @@
+\section{Sharing a correction across crossing cuts}\label{share}
+
+We next identify a limitation of \eqref{chargeLP} inside
+the small-entry class of Proposition~\ref{lift}. It is
+important to distinguish the separate charges from what
+is attainable with the very same trees.
+
+\subsection{A stronger test}
+For a rational list of spanning trees \(T_i\) of probabilities
+\(p_i\) and mean \(\kappa x\), minimize \(s\) subject to
+\begin{equation}\label{sharedLP}
+ \begin{split}
+       y^i&\ge0,\qquad \sum_i p_i y^i_e\le s x_e
+                                      \quad(e\in E),\\
+       y^i(C)&\ge1\qquad (|C\cap T_i|\text{ odd}).
+ \end{split}
+\end{equation}
+Here \(C\) denotes a cut. The value is at most \(1/2\)
+and certifies a factor of \(\kappa+s\). This is an
+ordinary polynomial-time linear optimization with
+minimum odd cut separation or, equivalently, optimization
+over the join dominant as in Section~\ref{construct}.
+One can also write its value as
+\[
+       \max_{c\ge0,\ c\cdot x=1}\ \sum_i p_i\,\tau_i(c),
+\]
+where \(\tau_i(c)\) is the minimum cost of a join of the
+odd vertices of \(T_i\) on the support. This follows
+by dualizing the edge bounds and using integrality
+of the join dominant. Thus a single price vector must
+witness failure across all trees. Solving this program
+after the conditional-mean compression can only improve
+the certified factor if that compression preserves both
+the tree and the proposed correction means. Preserve those
+two vectors separately when applying this test.
+
+\begin{theorem}\label{cyclefailure}
+There are rational full-support points \(x\) with
+arbitrarily small entries and all proper cuts strictly
+above two, and rational tree laws with marginals \(\kappa x\),
+for which the following hold simultaneously.
+\begin{enumerate}
+\item For every \(2<g\le4\), \eqref{chargeLP} fails
+to certify \(1.49\), even allowing all preliminary tables
+with values in \([0,\beta]\), with no bound on the number
+of parities queried.
+\item Sharing the correction certifies \(1.475\) with
+the same trees. A polynomial list can be constructed
+deterministically retaining both conclusions.
+\end{enumerate}
+The same comparison of expected corrections holds for
+the exact maximum-entropy tree law on these points.
+\end{theorem}
+
+\begin{proof}
+Take a cycle of \(q\ge128\) blocks each of size \(M\ge128\),
+put \(n=qM\), and let \(z\) have weight \(2/M\) within
+each block, \(1/M^2\) between consecutive blocks and zero
+elsewhere. This is the second lift in
+Proposition~\ref{lift}. Write \(u\) for the uniform
+subtour point on \(n\) cities. Use
+\[
+ x=(1-\xi)z+\xi u,\qquad \xi=1/(1000n^2).
+\]
+This gives the stated positivity, cut and entry properties.
+An interface consists of the edges between two consecutive
+blocks. A chord joins nonconsecutive distinct blocks.
+
+\para{The tree law}
+With probability \(1-\xi\) take a weighted spanning tree
+on the support of \(z\), with conductance \(A=2(n-1)\)
+inside blocks and one on each interface. With probability
+\(\xi\) take a uniform spanning tree of the full clique.
+For now call the first component the main event.
+Let \(Y_i\) count selected edges on interface \(i\).
+
+Here is the count calculation, also valid with any common
+positive internal conductance \(A\) and interface conductance
+one. Mark every edge on interface \(i\) by a variable
+\(z_i\), with subscripts modulo \(q\). The generating
+polynomial on the main event, up to normalization, is
+\begin{equation}\label{cyclepgf}
+ \left(\sum_i \prod_{j\ne i}z_j\right)
+        \prod_{i=1}^q(A+z_{i-1}+z_i)^{M-1}.
+\end{equation}
+Indeed the Laplacian acts by \(M(A+z_{i-1}+z_i)\)
+on the zero-sum subspace within block \(i\). On vectors
+constant on each block it acts by \(M\) times the weighted
+cycle Laplacian. Apply the matrix-tree theorem to the
+product of nonzero eigenvalues. In particular
+\[
+         Y_i=1-\ind_{i=L}+N_i
+\]
+in law, where \(L\) is uniform on the interfaces and
+independent of the nonnegative count vector \(N\) from
+the product in \eqref{cyclepgf}. For \(A=2(n-1)\)
+the mean total extra count is \(2q(M-1)/(A+2)=1-1/M\).
+Thus each interface has mean \(\kappa\). Symmetry and
+the total tree size give marginals \(\kappa z\), proving
+the desired mixture identity.
+
+For the maximum-entropy version, \(\kappa x\) is strictly
+inside the tree polytope relative to its affine hull.
+Indeed all entries are positive and the proper internal
+forest inequalities on sets of size at least two are
+strict by scaling. A positive distribution on all trees
+exists by relative interior, so entropy maximization
+has a positive solution. Lagrange multipliers give product
+weights. By uniqueness the law is invariant under the
+cycle symmetries and arbitrary permutations within blocks.
+Average the logarithms of the weights over these symmetries
+to get the same law with common weights on each orbit.
+Take the main event now to be the absence of selected
+chords. Its complement has probability at most \(n\xi\)
+by the marginals. Conditional on the main event, rescale
+the common interface weight to one. This gives
+\eqref{cyclepgf} again. We will not need the value of \(A\)
+in this case.
+
+\para{Failure of separate charges}
+On the main event the probability that all \(Y_i\) have
+the same parity is at most \(1/q\). Indeed, for fixed \(N\)
+changing \(L\) flips two coordinates, and at most one
+choice can make all parities equal. If the parities are
+not all equal, every interface belongs to an odd cut of
+a whole interval of blocks. Pair that interface with one
+of opposite parity. Every such interval cut has mass at
+most \(2+n\xi\) and \(s_C\le n\xi/4\).
+
+Let \(D\) be the set of all interblock edges, including
+chords. Sum the edge inequalities of \eqref{chargeLP}
+over \(D\). The whole charge of each interval cut must
+be paid within \(D\). When \(g>2+n\xi\), all interval
+cuts are listed. On the main event with unequal parities,
+each interface edge's preliminary reduction is therefore
+canceled up to rate \(n\xi/4\), since at least one odd
+interval charges its excess over \(s_C\). Formally, sum
+the realized \(H_C\) over intervals before taking means.
+The total mass of chords is at most \(n\xi\) and
+\(x(D)\ge1\). Consequently
+\[
+ t\le n\xi/4+\beta(1/q+2n\xi).
+\]
+If \(g\le2+n\xi\) then \(t\le\beta\le n\xi/4\)
+directly. Since \(\beta\le1/4\), both bounds give
+\(t+1/n<.01\).
+
+\para{One correction for all intervals}
+Off the main event use \(x/2\). On the main event add
+one uniform edge to each interface with even \(Y_i\).
+Now every block has even degree in the quotient. These
+edges simultaneously settle parity on every union of
+whole blocks. The unconditional probability of adding
+an edge on a specified interface is at most
+\[
+              2/q+2n\xi .
+\]
+Indeed \(Y_i\) even requires \(L=i\) or \(N_i\ge1\).
+The mean of \(Y_i\) restricted to the main event, with
+zero contribution outside, is bounded by the unconditional
+mean \(\kappa x(\text{interface }i)\le1+n\xi\).
+Subtract the main-event probability times \(1-1/q\)
+to bound the corresponding mean of \(N_i\). The patch
+therefore uses at most \((2/q+2n\xi)/M^2\) per interface
+edge in expectation. Since \(x_e\ge(1-\xi)/M^2\) there,
+the total expected correction on any interblock edge,
+including the fallback, is below \(.017 x_e\).
+
+Within each block use the correction of
+Theorem~\ref{bloc} with \(l=1.98,\ g=3.5\), applied to
+the odd cities after the additions. These internal degrees
+and proper cut lower bounds hold because the internal
+edges have weight at least \(2(1-\xi)/M\). To bound
+the mean, before adding edges the probability that two
+given cities of one block both have even degree is at
+least \(.144\). Indeed in either component of the rational
+mixture, or in the unconditioned maximum-entropy law,
+the individual traces are \(2\kappa\) and the symmetric
+difference trace lies in \([3.96,4]\). The negative
+sign bounds are \(.136\) and \(.147\) by the forced
+unit calculation. The probability of the main event and
+both degrees still even is at least
+\[
+             .144-n\xi-4(2/q+2n\xi)/M > .143 .
+\]
+This uses the uniform choice of an extra edge and the
+two interfaces at each vertex. On that event the internal
+rate is \(1/3.5\), and on all other events it is at most
+\(1/1.98\), including the fallback. Hence the expected
+rate is at most
+\[
+             1/1.98-.143(1/1.98-1/3.5)<.475 .
+\]
+Each cut odd for the initial tree either contains
+an added edge or is still odd after the additions. In the
+latter case at least one block's internal cut is odd for
+its local join demand. The additions and internal
+corrections therefore give a feasible vector in
+\eqref{sharedLP}, averaging any extra randomness
+conditional on the tree. Adding the sampled tree proves
+the stated bound.
+
+\para{Finite support}
+For the rational mixture, the choices of added edges may
+use independent uniform coins, one per interface.
+Each internal correction depends on two star parities,
+at most two interface parities and the two corresponding
+coins. Preserve the tree marginals, the correction
+means, the component probabilities and, for each \(i\),
+the probability of being in the first component with
+\(Y_i=0\) and \(Y_{i+1}\) odd. These events are disjoint,
+since a connected tree without chords cannot miss two
+interfaces. Each query just deletes an interface and
+tests one parity, even under a prefix. Their conditional
+probabilities given the first component sum to at least
+\(1-2/q\), since it suffices that \(N_L=N_{L+1}=0\)
+and each extra count has mean less than \(1/q\),
+independently of \(L\). Thus after compression the
+failure calculation still works with \(2/q\) in place
+of \(1/q\). All other required means are obtained by
+the prefix procedure of Section~\ref{construct}.
+This gives a polynomial list satisfying both conclusions.
+\end{proof}
+
+The example concerns the treatment of shared obligations.
+In fact the displayed point itself is an average of
+Hamiltonian cycles. For \(z\) traverse the blocks cyclically
+using independent uniform permutations within them, and
+for \(u\) take a uniform Hamiltonian cycle. The obstruction
+therefore says nothing adverse about the integrality gap
+on this family. The contribution is the separation of
+two proof methods on the same tree law.
+
+\subsection{Separation away from the Hamiltonian cycle hull}
+The preceding example gives the separation for an entropy
+law. We now give a second example with a different purpose.
+The input itself will require a nontrivial integrality
+factor. We construct the tree law explicitly.
+
+\begin{theorem}\label{wedge}
+For an infinite family of rational full-support points
+with all proper cuts strictly above two and maximum
+entry tending to zero, there is a polynomial list of
+trees with mean \(\kappa x\) such that
+\begin{enumerate}
+\item no tour distribution is dominated by \(1.05x\),
+\item separate charges \eqref{chargeLP} fail to certify
+\(1.49\) for all \(2<g\le4\), and
+\item the shared program \eqref{sharedLP} certifies \(6/5\).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Take a \(q\)-cycle with \(q\ge256\), and identify one
+vertex, called the anchor, with a vertex of the triangular
+prism of Section~\ref{fib}. Give the ring edges weight
+one. On the prism put the average of \(x^{(3)}\) and
+the uniform average of the three Hamiltonian cycles
+using two within-pair edges. Call the within-pair edges
+rungs and the other six edges sides. Their respective
+weights are \(5/6\) and \(7/12\). Write \(d_i\) for the
+weighted degree, four at the anchor and two elsewhere.
+All cuts have mass at least two since they split at least
+one of the two pieces.
+
+Replace each of the \(q+5\) vertices by a block of the
+same prime size \(M>q+5\). Set \(n=(q+5)M\).
+Spread each old weight uniformly over its \(M^2\) copies.
+Inside block \(i\) use weight \((2-d_i/M)/(M-1)\).
+This defines \(z\), and let \(x=(1-\xi)z+\xi u\) with
+\(u,\xi\) as in Theorem~\ref{cyclefailure}.
+Here is a feasibility check for \(z\). Each city has
+degree two. Two split blocks or one proper internal
+split give more than two. If the only split isolates
+one city within its block, move that city to the side
+of its block. This removes internal mass \(2-d_i/M\)
+and adds at most \(d_i/M\). If this would trivialize
+the cut, the original cut was a singleton. This proves
+feasibility, and \(u\) makes all proper cuts strict.
+Project back to the prism, identifying the entire ring
+with the anchor. The cost under the six-city metric is
+at most \(9.5+3n\xi\), whereas every tour costs at least
+ten. This proves the first assertion.
+
+\para{Tree projection on the prism}
+We prescribe the edges between blocks first, temporarily
+ignoring the locations of their endpoints. With probability
+\(6/n\) take a tree of mean \(5/6\) times the prism
+weights. Concretely, with probability \(1/12\) use
+three rungs and two sides, and otherwise two rungs and
+three sides, uniformly applying the prism symmetries to
+a fixed spanning tree of that type. Take all rungs
+and a path along one row, or take the first two rungs,
+a path along one row, and a side in the other row joining
+the second and third columns. The mean number of rungs is \(25/12\), as required.
+
+With the remaining probability \(1-6/n\), take one
+of two unicyclic graphs with equal probabilities.
+First, use a uniform Hamiltonian cycle of the three
+specified above. Second, use all rungs and one side
+for each pair of columns of the prism. For the two sides
+incident to the anchor column choose opposite rows in
+uniform order. Choose the row of the third side independently
+and uniformly. The latter graph has means \(x^{(3)}\).
+It has a cycle through the anchor, since its two sides
+there use opposite rows. Exactly one nonanchor column
+uses the same row for both incident sides, and its two
+cities are the only odd vertices. Each nonanchor column
+is this one with probability \(1/2\). The overall edge
+means on the prism are \(\kappa\) times the specified
+weights.
+
+\para{Where to break the cycles}
+For each sampled unicyclic piece designate one block on
+its cycle. On the prism designate each of the five
+nonanchor vertices with unconditional probability
+\((M-1)/n\), only in the Hamiltonian case. This fits
+since \(5(M-1)/n<(1-6/n)/2\). Otherwise designate
+the anchor when there is a prism cycle.
+
+Give the ring an orientation. With probability
+\(R_i=(M-1)/n\) at each nonanchor ring vertex or
+\(R_i=(6M-1)/n\) at the anchor, designate \(i\) and
+add an extra copy of its outgoing ring edge. These are
+mutually exclusive choices summing to \(1-q/n\).
+Independently omit a single original ring edge \(L\),
+choosing the outgoing edge at \(i\) with probability
+\(R_i+1/n\). The mean on each ring edge is \(\kappa\).
+Without an extra edge the ring becomes a tree. With an
+extra edge it is unicyclic, with either a doubled edge or
+a full cycle, and the designated vertex lies on that cycle.
+
+Let \(s_i\) count the designations at block \(i\).
+Then
+\[
+            \E s_i=M-1-\kappa(M-d_i/2).
+\]
+Indeed nonanchor blocks have mean \((M-1)/n\), while
+the anchor has mean \(1+(M-2)/n\).
+Within each block leave \(s_i\) isolated cities and join
+the rest by a path. For each designation, redirect one
+incident edge of that cycle at the designated block to
+its own isolated city. All other incidences go to the
+path, for instance to its first city. The result is a
+tree. In each piece one has broken its cycle by replacing
+one cycle edge by a pendant edge, and the two pieces
+meet at the anchor path. This works also for two
+designations at the anchor.
+
+\para{Parity correction}
+On the ring add one copy of each edge of even multiplicity.
+The resulting ring degrees are even. The probability of
+adding any particular ring edge is at most
+\(2R_i+1/n\le12/(q+5)\).
+On a Hamiltonian prism draw do nothing. On the other
+unicyclic draw join the two odd cities by their rung with
+probability \(2/3\), or by the two sides to the anchor
+column and its rung with probability \(1/3\). Averaged
+over the non-Hamiltonian unicyclic case, each rung gets mean \(1/3\)
+and each side at most \(1/6\). On a prism tree draw with
+three rungs repeat the tree. With two rungs each row has
+an even number of odd cities, so use at most one side
+within each row. Thus the overall extra means are at most
+\[
+ \frac{1-6/n}{6}+\frac{6/n}{12}\le1/6
+       \quad\text{on rungs},\qquad
+ \frac{1-6/n}{12}+6/n < 7/60
+       \quad\text{on sides}.
+\]
+These bounds are at most one fifth of the corresponding
+initial masses. Attach these new incidences to the first
+city of the respective path. Within each block pair up
+the remaining odd cities arbitrarily. Only the two path
+ends and the at most two designated isolated cities can
+be odd, so at most two edges are added internally.
+
+\para{Symmetrization and perturbation}
+Symmetrize the endpoints within and across blocks.
+A short list suffices. Identify the cities
+of each block with the field of order \(M\), take distinct
+field elements \(i\) for the blocks and use the permutations
+\(j\mapsto aj+b+ci\), where \(a\ne0,b,c\) are uniform
+with independent choices. Two distinct
+cities of a block have uniform distinct images, and the
+endpoints of an edge between blocks have independent
+uniform images. The former follows
+from uniform multiplier and translation, the latter from
+the two independent translations conditional on \(a\).
+
+Thus an internal edge has tree marginal
+\((M-1-\E s_i)/\binom M2=\kappa z_e\), and its mean
+correction is at most \(2/\binom M2\le z_e/5\).
+The same two bounds hold across blocks by construction.
+With probability \(\xi\) replace the entire procedure
+by a random Hamiltonian cycle with edge marginals \(u\),
+deleting one of its edges uniformly to get a path and
+using that edge as correction. These have means
+\(\kappa u\) and \(u/n\), respectively. For a short
+cycle list start at a triangle, insert each new vertex
+on a uniformly selected edge, and compress after each
+insertion preserving the uniform edge means. Indeed an
+old edge survives with probability \(1-1/k\) at order
+\(k\) and each new edge has probability \(2/k\).
+This proves the shared bound, including on edges absent
+from \(z\). The entire law has polynomial support. Each
+realized correction contains a join for the odd vertices
+of the corresponding tree.
+
+\para{The separate charges}
+Use all ring intervals avoiding the anchor. Any pair of
+ring interfaces bounds such an interval, whose mass in
+\(z\) is exactly two. Let \(D\) consist of interblock
+edges incident to at least one nonanchor ring block.
+Thus \(D\) contains every edge of these interval cuts,
+and apart from the interfaces has \(x\)-mass at most
+\(n\xi\). In the unperturbed procedure the interface
+parities differ unless the extra edge is present and
+coincides with \(L\). The probability of coincidence
+is at most \(\max_i(R_i+1/n)=6/(q+5)\). Consequently
+the calculation of Theorem~\ref{cyclefailure} gives
+\[
+ t+1/n\le 1/n+n\xi/4+
+       \frac14\left(\frac{6}{q+5}+2n\xi\right)<.01.
+\]
+This completes the proof.
+\end{proof}
+
+\para{What this leaves open}
+The tree law matters even for the shared program.
+For even \(n>100\), choose a uniform center for a
+spanning star on the complete graph. Its marginals
+are \(\kappa u\). All cities are odd on every draw,
+so summing singleton inequalities forces total correction
+at least \(n/2\) and \(s=1/2\). Thus no argument using
+only the tree marginals can give the desired guarantee.
+A sufficient general target would be to find, for each
+point in the small-entry class of Proposition~\ref{lift},
+a polynomial list with \(s\le .49+1/n\). Even an
+existence proof for the entropy law in this class would
+give the corresponding gap bound. The examples above
+neither prove nor disprove that assertion.

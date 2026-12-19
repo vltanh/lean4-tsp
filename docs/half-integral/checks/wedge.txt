@@ -1,0 +1,4 @@
+7-block ring, all 56 omission and extra-edge cases passed
+256 ring blocks 263 copies 68643 cities, upper saving in millionths 5762 shared factor 6/5
+500 ring blocks 509 copies 257045 cities, upper saving in millionths 2975 shared factor 6/5
+1000 ring blocks 1009 copies 1014045 cities, upper saving in millionths 1494 shared factor 6/5

@@ -1,0 +1,4 @@
+Cities 7 labels 14 initial outcomes 840
+Retained outcomes 13 distinct tours 92
+Maximum expected label multiplicity 512957773821845926037132860570999860729178991/706179959347773237538667224435568675532000000 certificate 74431/100000
+Every tour is connected, spanning and even. All label bounds passed.

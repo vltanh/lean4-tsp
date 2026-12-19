@@ -1,0 +1,473 @@
+\section{A different certificate allowing thirds and cuts below three}\label{thirds}
+
+We now allow both phenomena excluded in Theorem~\ref{general}.
+The restriction instead concerns how the point can be built.
+The proof uses a finite rational certificate. It controls a
+distribution of signed corrections throughout the hierarchy.
+
+\subsection{The class and the bound}
+A third-integral point has \(3x\) integral. We also allow
+arbitrary rational entries in the starting graph called
+the core. A link is a set of three labels of mass \(1/3\)
+joining consecutive vertices of a path or cycle when
+introduced. Keep the names when endpoints are expanded.
+Use either of the following starting graphs.
+\begin{enumerate}
+\item A cycle of length at least three with a link on each
+step. Select one uniform label per link independently.
+\item A loopless graph on at least three vertices with a
+supplied rational distribution of Hamiltonian cycles.
+Use its edge marginals as the core masses. At each vertex
+to be expanded, group its incidences into six ports of
+mass \(1/3\) each, with at most one selected incidence
+in each port on every outcome. Any two specified ports
+are both used with probability at most \(1/6\). The two
+selected ports lie in any given triple with probability
+at most \(1/4\). Parallel edges are allowed. There is no
+restriction on the masses of cuts in the core.
+\end{enumerate}
+In the first option each incident label is a port, and
+the same bounds hold. The second option includes doubled
+\(K_4\) with one port per incident label. Use a uniform
+Hamiltonian cycle and a uniform copy on each step. The
+probability for two different neighbors and specified
+copies is \(1/12\), and each triple contains at most
+three pairs.
+
+Treat a port as one label at its vertex, moving all
+incidences of that port together in every expansion. A
+core edge may have different port groupings at its two ends.
+Replace a vertex by a path of at least two children with
+a link at each step. Assign its six incoming labels in two
+triples to the two ends. At a vertex already incident with
+two groups of three from a path or cycle, each new triple
+must meet both old groups. Thus the intersection sizes are
+one and two. There is no such requirement at the first
+split of a vertex in the second core option.
+We permit arbitrary depth, including expansions at interior
+vertices of paths. Aligned pairs of cycles can be merged
+beforehand as in Lemma~\ref{hier}.
+
+\begin{theorem}\label{thirdmain}
+Given this description, a deterministic polynomial-time
+algorithm constructs a polynomial-size distribution of tours
+dominated by \(1.49x\). The input length includes the
+initial distribution when the second core option is used.
+\end{theorem}
+
+This includes third-integral points admitting a full
+hierarchy of binary tight splits. Indeed, split to triangles,
+each of whose three sides has mass one, and merge aligned
+cycles. Jin, Klein and Williamson \cite[Section~4]{JKW}
+asked about extending their \(4/3\) result for half-integral
+cycle cuts beyond half-integrality. Our bound for thirds is
+weaker numerically and uses a different invariant. It does
+not establish their conjectured extension.
+
+\para{Cuts within one block}
+Call all descendants of a core vertex a block. Every
+expansion preserves degree two and cut feasibility. A cut
+splitting the new path pays at least one on the path.
+If it splits the exterior it pays at least one there as
+well, by adding the two cut bounds in the old graph. If
+the exterior is intact, either two links cross or at least
+one incoming triple crosses. This argument works also for
+a path of unit edges with arbitrary incoming groups of mass
+one each.
+
+Consider a cut with one shore confined to a single block.
+Contract the exterior to a marker. The six ports are now
+six labels of mass \(1/3\) at the marker. All degrees in
+label counts are six. Hence cuts have even size and
+nontight cuts have mass at least \(8/3\). Tight cuts are
+intervals or whole placeholders, by the cycle proof of
+Lemma~\ref{hier} with three labels per group. In detail,
+an internal cut of a descendant set has at least three
+labels by adding the cut bounds on its two parts. Equality
+requires three exterior ends on each side. At a path of
+intact children such a cut separates the two end groups.
+If it splits one child, that child uses all three crossing
+labels. By induction it separates its two groups, and the
+crossing rule forces another crossing label at an adjacent
+intact child. This argument works from either side of a
+path interface by rooting the tree of cycles there. A
+tight cut crossing an interface would use three labels
+on each side and no interface label, forcing aligned
+groups. This also proves that any internal cut of mass
+one in a block crosses exactly one whole link of its
+first path and separates the two port triples.
+
+\subsection{A common signed correction for each path}
+In each expansion choose one uniform label on each new link,
+independently of the past and of all other new choices.
+The resulting graph \(T\) stays connected with marginals
+\(x_e\). Give each link a score \(d\in[-1,1]\) decided
+before its label choice. All new links in a single
+expansion have the same score. Give every core edge the
+constant score \(t=2/25\). Use the fractional join vector
+\[
+                y_e=x_e(1/2-d_e/8).
+\]
+It gives at least \(3x_e/8\) on every edge and exactly
+\(.49x_e\) on the core. Mean score \(t\) gives expected
+total multiplicity at most \(1.49x_e\). Within one block
+it suffices to require nonpositive total score on the six
+labels of any odd tight cut. We treat cuts meeting multiple
+blocks separately below.
+
+Core tight cuts are even. At an expansion let \(A,B\) be
+the two new end groups of incoming labels. Write \(a,b\)
+for their average scores. A group is even if it contains
+an even number of selected labels. The largest permissible
+common score from the interval constraints is
+\begin{equation}\label{limitthird}
+ D=\min\bigl(\{1\}\cup\{-a:A\text{ even}\}\cup
+                         \{-b:B\text{ even}\}\bigr).
+\end{equation}
+Indeed an interval meeting exactly one end is odd precisely
+when that end group is even. An interior interval has two
+selected labels crossing it. The cut of the entire expansion
+was treated earlier. The key point is that negative scores
+assigned earlier remain available in \eqref{limitthird}.
+
+\para{The distributional invariant}
+Let \(W\) have the following law, of mean \(t\).
+\[
+ \begin{array}{c|rrrrr}
+ w&-1&-1/2&0&1/2&1\\ \hline
+ 200\pr(W=w)&36&32&49&30&53
+ \end{array}
+\]
+Write \(m_j(v)=\min(v,j)\) for
+\(j\in J=\{-1/2,0,1/2,1\}\). Require on every link
+\begin{equation}\label{orderthird}
+       \E m_j(d)\ge \E m_j(W)\quad(j\in J),
+       \qquad \E d=t .
+\end{equation}
+A constant \(t\) satisfies this by concavity. The following
+finite lemma is proved below.
+\begin{lemma}\label{local3}
+At every expansion below a core vertex,
+when one incoming group of three is a whole link and the
+new groups cross the old ones, we have
+\[
+       \E m_j(D)>\E m_j(W)+1/2000\qquad(j\in J).
+\]
+The same conclusion holds at the first split of a core vertex.
+\end{lemma}
+
+Here is why the lemma suffices. Round \(D\) down to
+a multiple of \(1/4000\), calling the result \(L\).
+Each truncated mean loses at most \(1/4000\). Choose
+\(u\in[-1,1]\) with \(\E\min(L,u)=t\). This exists
+by continuity and the bound at \(j=1\). For \(j\le u\)
+the truncated mean is unchanged by clipping at \(u\).
+For \(j>u\) it is \(t\), which suffices. If needed, mix the
+two adjacent grid levels bracketing \(u\) to obtain this mean
+exactly. All four truncated means interpolate linearly there
+because the knots and the values of \(L\) are grid points.
+This gives a grid score at most \(D\) satisfying
+\eqref{orderthird}.
+
+\subsection{The local configurations}\label{localconfig}
+At a first split of a core vertex, the two selected labels
+are separated with probability at least \(1/2\). This follows
+from the two triple bounds, which also hold for the cycle
+core since a triple then contains at most two pairs from
+different links. Hence \(D\) is one with probability at least
+a half, and otherwise \(-t\). Substitution proves the lemma
+in this case. Use the following exact score at this first
+split. Write \(p_v\ge1/2\) for the probability that the
+two selected ports are separated. Use \(-t\) when they are
+together and \(t(2-p_v)/p_v\) otherwise. This is the
+clipping rule without grid rounding and satisfies
+\eqref{orderthird} by the same argument. The two values
+are rational and at most \(.24\).
+
+At every subsequent expansion there is a whole incoming
+link \(F\) with score \(f\) and three other labels called old.
+At an interior vertex choose the later of the two links in
+a fixed exposure order. At a path end use the new link.
+At the time of its introduction the choice on \(F\) is
+uniform independently of the old labels, their scores and
+\(f\). The old triple may include core labels.
+Let \(s\) be its distinguished label, the one accompanying
+two labels of \(F\) in group \(A\). Let \(P\) be the score
+of \(s\) and \(Q\) the sum for the other two old labels.
+Then
+\[
+              a=(2f+P)/3,\qquad b=(f+Q)/3.
+\]
+If the number selected in the old triple is even then the
+whole vertex cut is odd, so the already established constraint is
+\begin{equation}\label{carry}
+                     3f+P+Q\le0.
+\end{equation}
+Let \(x_0\) be the selection bit of \(s\), and \(y_0\) the
+parity of the selections on the other two. In
+\eqref{limitthird} use parities \((1-x_0,y_0)\) with
+probability \(2/3\) and \((x_0,1-y_0)\) with probability
+\(1/3\). Denote the resulting two caps by \(D_A,D_B\).
+The function to lower bound in expectation is therefore
+\[
+                g_j=(2m_j(D_A)+m_j(D_B))/3 .
+\]
+
+\para{Old labels from separate link choices}
+Collect old labels from the same link. Order the distinct
+source links by exposure time. Their retained sizes
+\(k=(k_1,\ldots,k_r)\) are a composition of three.
+A single old core label can be treated as the earliest
+source of size one, since it is selected with probability
+\(1/3\) and has constant score. If source \(i\) contains
+\(s\), put it first within that source. Let the symbol
+\(b_i\) be zero if no retained label was chosen, and
+otherwise the index chosen within that source. The joint
+symbol \(b\) has probability \(w_b/3^r\) with
+\[
+          w_b=\prod_i \begin{cases}3-k_i&b_i=0,\\
+                                      1&b_i\ne0.\end{cases}
+\]
+Discard zero weights. Here \(x_0=1\) exactly when the source
+of \(s\) has symbol one. All retained labels of source
+\(i\) have a common score \(v_i\).
+
+The following zero-mean terms retain the dependence allowed
+by the order of exposure. For each prefix \(p\) strictly
+before coordinate \(i\), write \(w_p\) for the total weight
+of its completions. For each completion \(c\) except the
+lexicographically last, use the four functions
+\begin{equation}\label{mart}
+ (w_p\ind_{b=c}-w_c\ind_{b\text{ extends }p})m_j(v_i).
+\end{equation}
+Their means vanish because \(v_i\) is fixed before its own
+choice and all subsequent choices. We impose no independence
+between \(v_i\) and the earlier choices.
+
+\para{Two or three old core labels}
+With two, their bits \((i_1,i_2)\) have probabilities
+\(1/3+p,1/3-p,1/3-p,p\) in binary order,
+where \(0\le p\le1/6\). Their scores are \(t\).
+The other old label comes from a link, with score \(h\)
+and selection bit \(z\) of probability \(1/3\).
+Conditional on the core outcome and \(h\), that bit is
+still fair among the three positions. Use the zero-mean
+terms \(\ind_{(i_1,i_2)=c}(3z-1)m_j(h)\) for each pair
+of bits \(c\). The distinguished label is either the first
+core label or the link label.
+
+With three, use as symbols the bit of \(s\) and the count
+on the other two. The five possible symbols and probabilities
+are
+\[
+ \begin{array}{c|ccccc}
+ &00&10&01&11&02\\ \hline
+ &p&1/3-u&2/3-2p+u&u&p-u .
+ \end{array}
+\]
+Indeed \(p\) is the probability of two selections in the
+triple, also the probability of none by its mean one.
+Here \(0\le u\le p\le1/4\). Only \(f\) is variable.
+No zero-mean terms are needed. In both cases we use a
+common inequality for all allowed symbol probabilities.
+
+\subsection{Exact verification of Lemma~\ref{local3}}
+The verification uses only piecewise linear functions of at
+most four real variables. We give the details to make the
+finite part reproducible independently of the coefficient
+search.
+
+For each symbol, take the box \([-1,1]\) for every variable
+score and intersect with \eqref{carry} when applicable.
+Subdivide at all the knots of \(W\) in each coordinate.
+The functions in \eqref{mart} and all individual truncated
+scores are affine on each resulting cell. For a fixed symbol,
+\(g_j\) is concave since each cap is the minimum of affine
+functions. To bound \(g_j\) below by an affine expression
+it therefore suffices to check the vertices. These are the
+box corners satisfying the constraint, together with the
+intersections of box edges with its boundary. This remains
+valid for a lower-dimensional intersection.
+
+For clarity we specify the integer normalization of the
+accompanying certificates. Scale scores and knots by 12.
+Let \(\Phi\) list the four truncated scaled scores for each
+variable in order, ending with \(f\), followed by the centered
+terms above in the same scale. For a given knot the file
+supplies an integer vector \(a\) of coefficients. On the
+uncentered terms its entries must be nonnegative except for
+the exact means at the last knot. Put \(M=10^8\). For
+each symbol compute
+\[
+      L_b=\min_{\text{listed vertices}}
+          (108 M g_j-a\cdot\Phi).
+\]
+This is a valid lower bound throughout the cells by concavity.
+The factor 108 is 12 for the scale and 9 for the two averages
+over thirds. For each variable the first four moment bounds
+in this normalization are
+\[
+           B=(-1416,-624,-126,192)/200 .
+\]
+Write \(B^*\) for these entries repeated for each variable
+and followed by zeros. Taking expectations gives the test
+\[
+         \frac{\sum_b \pr(b)L_b+a\cdot B^*}{108 M}
+                     -\E m_j(W)>1/2000 .
+\]
+For the two core cases minimize the sum over symbol
+probabilities at the two interval endpoints or the three
+triangle vertices respectively. This uses the same \(a\)
+at all endpoints. No conditional moment bound at a particular
+endpoint is assumed.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Old sources & Cases & States & Minimum slack in millionths\\
+\midrule
+One link & 1 & 75 & 17222\\
+Sizes \((1,2)\) & 2 & 1284 & 21018\\
+Sizes \((2,1)\) & 2 & 1284 & 19320\\
+Sizes \((1,1,1)\) & 3 & 12504 & 874\\
+Two core labels & 2 & 344 & 24184\\
+Three core labels & 1 & 19 & 18000\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column is rounded down. The scripts
+\texttt{thirds.py} and \texttt{thirds\_core.py} implement
+these tests with integers and fractions on the two supplied
+coefficient files. They prove the 44 inequalities above.
+The optional linear programming search is unnecessary for
+verification. This proves Lemma~\ref{local3}. \qed
+
+\subsection{Cuts across the core}\label{across}
+We now verify all remaining odd cuts, even when the core
+itself has cuts arbitrarily close to two. Write \(h\)
+for the mass of crossing core edges after their endpoints
+are moved. It equals the expected number crossing in a
+fresh draw of the core cycle, with the cut fixed. Each
+split block contributes at least one unit of internal
+mass. If it contributes exactly one, call it simple for
+this cut. It crosses a single link on its first path.
+By the score formula above this link gives correction
+\(.51\) if the chosen ports are together and
+\(.51-.02/p_v\ge.47\) if separated.
+
+If no block splits, the cut is even. At least three split
+blocks suffice by the lower bound \(3x/8\). With one
+split block, the case of an intact exterior was treated
+within the block. Otherwise \(h\ge1\), since deleting the
+split vertex from any core cycle leaves a spanning path
+through the exterior. If the block is simple, oddness
+requires that its selected ports be together, so the
+correction totals at least \(.51+.49=1\). If its internal
+mass is \(4/3\), the ports on one shore have mass \(a\)
+equal to \(2/3\) or \(4/3\). Indeed the two local cut
+inequalities give \(2/3\le a\le4/3\), and \(3a\) is even
+by label parity. Assigning the entire split block to each
+side in turn gives core cuts of mass at least two, so
+\(h\ge2-\min(a,2-a)=4/3\). Internal mass of \(5/3\)
+or more suffices immediately.
+
+With two split blocks, only two cases have total internal
+mass below \(8/3\). If both are simple, the two links
+have two selected labels in total. Thus oddness requires
+exactly one split vertex to have its selected ports
+separated. The two-path calculation \eqref{hpath} in
+Section~\ref{pathlaw} applies to the port triples.
+For the separated vertex \(v\) it gives \(h\ge1-p_v\).
+Consequently the correction is at least
+\[
+             1.02-.02/p_v+.49(1-p_v)\ge1 .
+\]
+If the masses are one and \(4/3\), the latter block has
+port masses \(2/3,4/3\). When intact vertices occur on
+both shores, a core cycle with zero crossing core edges
+must switch shores at both split vertices. At the latter
+vertex this has probability at most \(2/3\), by the mean
+on its smaller group. Hence \(h\ge1/3\). If all intact
+vertices are on one shore, the port masses on the other
+shore differ by \(1/3\). Any edges joining these two groups
+consume equal mass on each, so again \(h\ge1/3\). The
+correction is at least \(.47+.5+.49/3>1\). This exhausts
+the cuts.
+
+\subsection{Polynomial support and examples}
+Here the score of a link can depend on an unbounded history.
+We describe explicitly how to keep the distribution small.
+Maintain a rational list of partial outcomes. For the
+cycle core start with a single empty outcome and expose
+its links one by one with constant score \(t\), compressing
+as below. In that case the core outcome in the constraints
+refers to the empty outcome. Treat the original cycle links
+as ordinary earlier source links in the local calculation.
+For the second core option retain the supplied cycle law,
+treating its ports as core labels. At each
+expansion, choose the new score by the first-split formula
+or the grid clipping rule, then sample the new link choices one at a time. After
+each operation compress by a basic feasible solution on
+the resulting outcomes, with the following constraints.
+\begin{itemize}
+\item Maintain the input law of the core. For each subset
+of at most four exposed link choices, retain their joint
+uniform product law independent of that core outcome.
+\item Maintain \eqref{orderthird} on every assigned score.
+For any such subset of choices, require that the conditional
+truncated means of any assigned score, given the core
+outcome and these choices, depend only on choices preceding
+the score.
+\item For each exposed link, given the core outcome and any
+at most three earlier links with their scores, its own
+choice is uniform conditional also on its own score.
+\end{itemize}
+The last condition means that joint probabilities for the
+three possible choices with the specified data are equal.
+For the second condition use the analogous linear equalities
+on sums of truncated scores, with equal counts of completions.
+Scores shared by a path precede every link choice on that
+path. All these relations hold when adding a new score or
+a new independent choice. In particular, if earlier links
+share that score, the additional conditioning on its value
+is already included in the last condition. A new score
+itself needs no independence from choices already exposed.
+
+These constraints suffice for the proof. The second gives
+the centered identities, and the third gives the conditional
+average defining \(g_j\). The path constraints hold on
+every outcome retained. There are polynomially many rows
+since at most four links occur per query and each score
+has a fixed grid or two prescribed first-split values. Right sides can be fixed in advance from the input,
+the first-split values, the grid and \(W\), using homogeneous equations for conditional
+uniformity. A basic feasible solution therefore has polynomial
+support and encoding length. Clipping and splitting the
+weights between compressions take polynomial time. At the
+end apply the join decomposition in Section~\ref{construct}.
+This proves Theorem~\ref{thirdmain}. \qed
+
+\para{Examples}
+In the nine-city example of the accompanying scope note
+use a triangle with vertex sets \(067,28,1345\), writing
+digits for cities. Expand them into the paths
+\((6,0,7)\), \((2,8)\), and \((14,35)\), then split the
+two remaining pairs. The optimum has twelve cuts of value
+\(8/3\) up to complement, and the tight cut at \(1345\)
+has four crossing entries of \(1/3\) and one of \(2/3\).
+The earlier half-integral substitution loses too much on
+this example. Theorem~\ref{thirdmain} applies directly.
+
+The second example starts from doubled \(K_4\). The checker
+\texttt{thirds\_examples.py} lists all edges and expansions
+on eleven cities. It verifies the two full-rank systems on
+the supported edges, with ranks 14 and 18, and all tight
+cuts on every outcome of the two constructions. To see
+why the optima are unique, price all unsupported edges by
+one and add all tight cut indicators. Equality forces the
+support and tight equations used in the rank checks.
+Adding a large constant to every off-diagonal entry gives
+a strict metric. Subdividing a unit edge and imposing
+tightness on its new two-vertex cuts preserves uniqueness
+and gives examples of unbounded order. Equivalently, insert
+vertices into the corresponding path, saturating the unit
+edges and extending old tight cuts across the path.

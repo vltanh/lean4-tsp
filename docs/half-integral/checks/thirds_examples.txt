@@ -1,0 +1,2 @@
+9 cities, rank 14 tight cuts 16 cuts of value 8/3 12 outcomes 24
+11 cities, rank 18 tight cuts 18 cuts of value 8/3 23 outcomes 48

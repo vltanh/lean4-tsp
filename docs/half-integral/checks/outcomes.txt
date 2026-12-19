@@ -1,0 +1,5 @@
+two-cliques cities 8 outcomes 1536 cuts 127 tight 9 min noninitial reduction 31/300
+clique-chain cities 8 outcomes 1512 cuts 127 tight 12 min noninitial reduction 2209/20000
+chain-clique-chain cities 7 outcomes 840 cuts 63 tight 9 min noninitial reduction 2059/30000
+long-chain cities 8 outcomes 640 cuts 127 tight 28 min noninitial reduction 11817/50000
+deep-crossing cities 8 outcomes 896 cuts 127 tight 13 min noninitial reduction 88051/800000

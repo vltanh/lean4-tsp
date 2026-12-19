@@ -1,0 +1,5 @@
+p 4/53 eta 1/100003 factor 149/100 two-path cuts tested 56
+p 1/2 eta 1/1009 factor 7/5 two-path cuts tested 56
+p 1/3 eta 1/128 factor 13/9 two-path cuts tested 56
+p 1/20 eta 1/10007 factor 115/77 two-path cuts tested 56
+Prism core outside the cycle hull, p = 1/4 and 1/2, passed

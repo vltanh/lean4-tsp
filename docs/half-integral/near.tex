@@ -1,0 +1,419 @@
+\section{Charging cuts of value arbitrarily close to two}\label{near}
+
+We give a different approach to the case isolated in
+Proposition~\ref{lift}. There is no assumption that the
+point is optimal, that its entries have bounded denominators
+or that a tour distribution on a contraction is supplied.
+There is still a restriction on how the small cuts share
+edges. We first give a test for a completely general point,
+then give two sufficient conditions using different corrections.
+
+\subsection{A linear program for arbitrary cuts}\label{nearlp}
+Fix a rational \(2<g\le 4\), put \(\beta=1/2-1/g\), and
+list all cuts \(C\) of mass \(m_C=x(C)<g\), including the
+singleton cuts, once up to complement. Use only the support
+of \(x\). Put
+\[
+     s_C=1/2-1/m_C,\qquad \kappa=1-1/n .
+\]
+The vector \(\kappa x\) is in the spanning-tree polytope.
+Each listed cut crosses some tree of any decomposition
+at most three times. Thus the list can be found in polynomial
+time by deleting at most three edges from each tree in a
+short decomposition and taking unions of components.
+
+Use a rational random spanning tree \(T\) with marginals
+\(\kappa x\), and write \(I_C\) for the indicator that
+\(|T\cap C|\) is odd. Suppose probabilities of prefixes
+of the tree choices jointly with constantly many parities
+can be computed in polynomial time and bit length. A
+polynomial list of trees suffices. We will also use the
+rational law from Section~\ref{generalproof}.
+
+For each edge \(e\) take any polynomial list of functions
+\(r_{ek}\) with values in \([0,\beta]\), each a table of a
+bounded number of the parities. Include zero. One possible
+list uses each pair of cuts containing \(e\), with four
+values taken from \(\{0,\beta\}\) and the two corresponding
+\(s_C\)'s. This includes the minimum rule used below.
+Use nonnegative coefficients \(\lambda_{ek}\) summing to
+one at each edge. The following linear program has one
+variable \(p_{Ce}\ge0\) per cut incidence. With
+\((z)_+=\max(z,0)\) it maximizes \(t\) subject to
+\begin{align}
+ A_C&=\sum_{e\in C}x_e\sum_k\lambda_{ek}
+                     \E[I_C(r_{ek}-s_C)_+],\nonumber\\
+ \sum_{e\in C}p_{Ce}&=A_C,\qquad
+ x_e\sum_k\lambda_{ek}\E r_{ek}
+        -\sum_{C\ni e}p_{Ce}\ge t x_e .
+ \label{chargeLP}
+\end{align}
+All coefficients are evaluated before optimization.
+
+\begin{theorem}\label{arbtest}
+For every rational subtour point the optimum of
+\eqref{chargeLP} certifies a deterministic polynomial-time
+tour distribution dominated by \((3/2-1/n-t)x\).
+In particular \(t\ge .01-1/n\) suffices for \(1.49\).
+The optimum is nonnegative. No laminarity is needed.
+\end{theorem}
+\begin{proof}
+Use the preliminary rate \(R_e=\sum_k\lambda_{ek}r_{ek}\).
+The realized charge of cut \(C\) is
+\[
+       H_C=I_C\sum_{e\in C} x_e
+                     \sum_k\lambda_{ek}(r_{ek}-s_C)_+ .
+\]
+Deduct \(p_{Ce}H_C/A_C\) from \(x_e R_e\) at each
+incidence, with zero deduction if \(A_C=0\). Write
+\(x_ed_e\) for the result. Expectations are as in
+\eqref{chargeLP}. On each odd listed cut the deductions
+give \(\sum_{e\in C}x_ed_e\le m_C s_C\) since its own
+charge already suffices and all other deductions are
+nonnegative. Hence
+\[
+                   y_e=x_e(1/2-d_e)
+\]
+covers that cut. All other odd cuts are covered by
+\(y_e\ge x_e/g\). Apply the join theorem and use
+\(\E T=\kappa x\). The zero tables give feasibility at
+\(t=0\).
+
+Every entry of \(y\) is a polynomial sum of functions of
+boundedly many parities, even when the number of cuts
+containing one edge is large. Prefix conditional means
+are computed term by term and the compression of
+Section~\ref{construct} applies. The LP and the final
+decompositions have polynomial encoding length.
+\end{proof}
+
+For a particular metric one can instead maximize the sum
+of the left sides of the edge inequalities weighted by
+\(c_e\), omitting their right sides and the variable \(t\).
+The same proof subtracts that objective from
+\((3/2-1/n)c\cdot x\). This is useful when a difficult
+edge has small cost. Neither optimization is asserted to
+attain the desired saving on every point.
+
+\subsection{A sufficient condition on the sharing of edges}\label{pairnear}
+An assignment splits the mass of each support edge into
+portions and assigns each portion to two distinct listed
+cuts containing that edge. Write \(w_{ij}=w_{ji}\) for
+the total mass assigned to cuts \(i,j\), \(h_i=\sum_j w_{ij}\)
+and \(u_i=m_i-h_i\). A cut sees every portion of every
+edge crossing it, including those assigned elsewhere.
+In particular \(u_i\) is the mass seen but not assigned
+to \(i\). All assignment conditions below are linear in
+the portions for fixed parameters. A forbidden pair is
+simply omitted. Lists and feasibility checks are polynomial.
+Write \(b_{ij}=x(C_i\cap C_j)\), independent of the
+assignment.
+
+\begin{theorem}\label{moderate}
+Suppose an assignment has \(u_i\le a\) at each listed cut.
+Require \(b_{ij}\le a\) only for assigned pairs with
+\(\min(m_i,m_j)<2.064\) and \(\max(m_i,m_j)<2.152\).
+For any column of the following table there is a deterministic
+polynomial-time distribution dominated by \(1.49x\).
+\[
+\begin{array}{c|rrrrrrrr}
+g&2.32&2.36&2.41&2.50&2.64&2.90&3.00&3.40\\
+a&.01&.05&.10&.15&.20&.25&.26&.29
+\end{array}
+\]
+\end{theorem}
+
+\begin{proof}
+For \(n\le100\) use \(\kappa x\) and \(x/2\). Otherwise
+use the rational law of Section~\ref{generalproof} on
+\(\kappa x\). Except for total weight at most
+\(\eps=10^{-6}\), it is a mixture of projection
+determinantal tree laws whose marginal vectors differ
+from \(\kappa x\) by at most \(\eps\) in sum norm.
+Condition on such a component. On exceptional components
+take correction \(x/2\). Only the full mixture needs
+to have the exact tree marginals.
+
+For a portion assigned to \(i,j\) use the table
+\[
+    r=\min\bigl(\{\beta\}\cup\{s_i:I_i=1\}
+                                 \cup\{s_j:I_j=1\}\bigr).
+\]
+We claim that in each main component its expectation is
+at least
+\[
+ \mu=.010005\,\frac{2-a}{2-3a}-.9/n-\eps .
+ \tag{*}
+\]
+We justify this estimate first. Assume \(m_i\le m_j\).
+For a cut of target mass \(m\) between two and \(2.152\),
+at trace \(m\) the sign is bounded below by \(-.13534\).
+Indeed a nonempty cut has a forced unit parameter. With
+one upper parameter use \(-\exp(-2(m-1))\), and with
+three use the deficit on the two free upper parameters,
+giving negative magnitude at most \((m-2)^2\).
+Five or more upper parameters are impossible at that trace.
+As in Section~\ref{generalproof} the sign loses at most
+\(2(m/n+\eps)\) at the actual trace. Extra zero parameters
+may be appended for this comparison.
+
+If \(m_i\ge2.064\) then \(r\ge .0155\). Otherwise, if
+\(m_j\ge2.152\), the event that cut \(i\) is even gives
+at least \(.0353\), with probability at least
+\(.432-2.064/n-\eps\). Both bounds imply \((*)\).
+
+In the remaining case the symmetric difference of the two
+cuts is a cut with target trace
+\[
+          m=m_i+m_j-2b_{ij}\in[4-2a,4.216].
+\]
+At this trace the magnitude of a negative sign is at most
+\(L=\max(.137,\exp(-2(1-2a)))\). With three upper
+parameters use the excess over three. With five, the
+forced unit leaves at most \((1-(5-4.216)/2)^4<.137\).
+One or at least seven upper parameters give smaller
+bounds by the exponential estimate on the discrepancy.
+Expanding the two even indicators, we obtain
+\[
+ \E r\ \ge\
+ \frac{\beta}{4}(1-2(.13534)-L)
+       -\frac{\beta}{2}\bigl(8.432/n+3\eps\bigr).
+\]
+The loss is at most \(.9/n+\eps\). In each column the
+first term and the two earlier bounds before trace loss
+are at least \(.010005(2-a)/(2-3a)\). These comparisons
+use only the degree-18 Taylor upper bound for the exponential
+at negative arguments. This proves \((*)\).
+
+Mix each table with zero to give mean exactly \(\mu>0\),
+using the computed mean in the component. Average over
+portions of an edge using their mass fractions. An
+assigned cut incurs no charge on that portion. Thus
+\(A_i\le\mu u_i\). Pay it on the portions assigned to
+\(i\), in proportion to mass. Each portion receives at
+most \(\mu a/(2-a)\) from each of its two assigned cuts.
+The expected net rate is at least
+\[
+        \mu\frac{2-3a}{2-a}
+                 \ge .010005-.9/n-\eps .
+\]
+After allowing the exceptional weight this exceeds
+\(.01-1/n\). The proof of Theorem~\ref{arbtest} applies
+componentwise, then averages before adding the tree cost.
+\end{proof}
+
+\subsection{A variance bound for many small interactions}\label{diffuse}
+When the mass is spread over many neighboring cuts, the
+previous table wastes correction on an edge whenever
+just one assigned cut is odd. Instead, we first place
+correction on edges assigned to two odd cuts. We add a
+small amount to cover fluctuations in the supply at each cut.
+
+For an assignment with \(h_i>0\), define
+\[
+ B=\max_i\frac{1-m_i/g}{\beta h_i},\qquad
+ d=\max_{i,e}\frac{\sum_{j:e\in C_j}w_{ij}}{h_i}.
+\]
+Here \(e\) ranges over support edges. The parameter \(d\)
+bounds how much of the mass paired with \(i\) can be
+affected by any one edge, including an edge outside \(C_i\).
+
+\begin{theorem}\label{diffthm}
+Let \(2<g\le2.35\), \(n>100\), and suppose such an
+assignment is supplied. Put
+\[
+ p=.571,\qquad V=2(g+\eps)d,\qquad
+ F=B\left(p+\frac{\ell}{2}+\frac{V}{2p\ell}
+                                 +\frac{3V}{p}\right)
+\]
+for any positive rational \(\ell\). If \(F\le1\),
+a deterministic polynomial-time construction gives a tour
+distribution dominated by
+\[
+ \bigl(3/2-1/n-(1-\eps)\beta(1-F)\bigr)x .
+\]
+\end{theorem}
+\begin{proof}
+Use the same tree mixture and condition on a main component
+with projection matrix \(K\). Its traces on listed cuts lie
+between \(1.98-\eps\) and \(2.35+\eps\). At one upper
+parameter the negative magnitude of the sign is at most
+\(e^{-2(.98-\eps)}<.142\), and at three it is at most
+\((.35+\eps)^2<.142\) by the forced unit parameter.
+Consequently every odd probability is at most \(p\).
+Using independent extra coins, change some zero indicators
+to one to get indicators \(J_i\ge I_i\) with
+\(\E J_i=p\). Specifically flip a zero with probability
+\((p-\E I_i)/(1-\E I_i)\).
+
+\para{Dependence between the parities}
+For disjoint edge sets \(U,W\), the covariance of the two
+odd-count indicators is bounded in absolute value by
+\(\sum_{e\in U,f\in W}|K_{ef}|^2\). To see this, write
+each parity indicator as an alternating sum of the
+indicators that the count reaches \(k\), for \(k\ge1\).
+Every covariance between threshold indicators on the two
+sets is nonpositive by negative association of projection
+determinantal measures \cite[Theorem~6.5]{Lyons}. The triangle inequality
+bounds the absolute covariance by minus the covariance of
+the counts. Expanding the two-by-two minors gives the stated
+sum. For overlapping sets remove their intersection from
+the first. The covariance changes by at most the probability
+of selecting any edge in that intersection. The independent
+extra coins multiply off-diagonal covariances by factors
+in \([0,1]\). Hence, also on the diagonal by \(m_i\ge2\),
+\[
+ |\operatorname{Cov}(J_i,J_j)|
+ \le \sum_{e\in C_i\cap C_j}K_{ee}
+           +\sum_{e\in C_i,f\in C_j}|K_{ef}|^2 .
+\]
+For fixed \(i\), put \(q_j=w_{ij}/h_i\),
+\(Z_i=\sum_j q_jJ_j\). For any listed cut \(k\),
+\[
+ \sum_j q_j|\operatorname{Cov}(J_k,J_j)|
+ \le d\sum_{e\in C_k}\left(K_{ee}+\sum_f|K_{ef}|^2\right)
+ \le 2d(g+\eps)=V.
+\]
+We used \(K^2=K\). In particular \(\E Z_i=p\),
+\(\operatorname{Var} Z_i\le V\) and
+\(|\operatorname{Cov}(J_i,Z_i)|\le V\).
+
+\para{Paying for the deficit}
+Write \(P_{ij}=\E J_iJ_j\) and
+\(c_{ij}=\min(1/p,p/P_{ij})\), taking \(1/p\) for a
+zero probability. On the portion assigned to \(i,j\),
+the first contribution is \(c_{ij}J_iJ_j\), of mean
+at most \(p\). To it add the following nonnegative
+amount from cut \(i\), and the analogous amount from \(j\):
+\[
+ D_i=\frac{J_i}{p}\frac{(p-Z_i+\ell)^2}{4\ell}
+             +J_i\sum_j q_j(1/p-c_{ij})J_j .
+\]
+For \(J_i=1\), averaging the first contribution and
+\(D_i\) over the portions assigned to \(i\) gives at least
+one. Indeed the second term restores the unclipped
+coefficient, and \((z+\ell)^2/(4\ell)\ge z\) for every
+real \(z\). The expected second term is at most
+\(\sum_j q_j(P_{ij}-p^2)_+/p\le V/p\). Expanding the
+square and using \(J_i\le1\) on its quadratic term gives
+\[
+       \E D_i\le\frac{\ell}{4}+\frac{V}{4p\ell}
+                               +\frac{V}{2p}+\frac{V}{p}.
+\]
+On a portion of mass \(w\) give correction
+\[
+            w/g+\beta B w(c_{ij}J_iJ_j+D_i+D_j).
+\]
+Every odd listed cut receives at least
+\(m_i/g+\beta B h_i\ge1\), and the first term suffices
+on larger cuts. The mean correction per unit mass is
+at most \(1/g+\beta F\). Average with the exceptional
+components where \(x/2\) is used. All expressions expand
+into polynomial sums with at most three indicators per
+term. Thus the same prefix compression applies, including
+the extra coins. This proves the theorem.
+\end{proof}
+
+\begin{corollary}\label{smalltable}
+Suppose \(u_i\le a\) for all listed cuts and
+\(\sum_{j:e\in C_j}w_{ij}\le2a\) for every \(i,e\).
+The following columns each give a factor at most \(1.49\).
+\[
+\begin{array}{c|rrrrrr}
+g&2.10&2.11&2.12&2.15&2.30&2.35\\
+a&.00001&.0001&.0005&.0015&.0035&.004\\
+\ell&.0086&.0272&.0609&.1063&.1681&.1816
+\end{array}
+\]
+\end{corollary}
+\begin{proof}
+Use \(B\le2/(2-a)\) and \(d\le2a/(2-a)\) in
+Theorem~\ref{diffthm}. Substitution gives
+\((1-\eps)\beta(1-F)>.01\) in each column.
+For \(n\le100\) use the scaled tree alone with \(x/2\).
+\end{proof}
+
+\subsection{What the hypotheses allow}\label{nearclass}
+For a simple sufficient condition, take all the listed
+cuts to be pairwise noncrossing. Orient their shores away
+from one fixed city. They form a laminar family. Make the
+inclusion tree with the whole set at the top, treating
+the root city as a leaf. Suppress the degree-two top so
+that an edge corresponds to each distinct listed cut.
+Root the resulting tree at an internal vertex. At every
+internal vertex suppose that between any two distinct
+incident branches the total mass of edges is at most
+\(a\). For an edge of the original graph assign its mass
+to the two child cuts at the lowest common ancestor of
+its endpoints. For a cut at a child, the unassigned mass
+goes to the parent branch of that ancestor and is at
+most \(a\). The shared mass of two assigned cuts is the
+mass between their child branches. For a fixed child
+the other assigned cuts are siblings, so an edge occurs
+in at most two of them. This proves both types of
+assignment bounds. In particular there is no dependence
+on the depth of the tree.
+
+\para{Explicit instances}
+Take any tree with \(k\ge4\) incident branches at every
+internal vertex and with the cities as its leaves.
+Between two leaves whose path contains \(r\) internal
+vertices put mass \(2/(k-1)^r\). From a leaf, sending
+two units of flow and splitting uniformly at each step
+proves the degree equations. In every direction of every
+tree edge the flow from the leaves on that side is two,
+by induction from the leaves. Thus all tree cuts are
+tight, with mass \(2/(k-1)\) between any two branches
+at an internal vertex.
+
+For clarity, feasibility follows by starting with a
+uniform clique and expanding one leaf at a time into
+\(k-1\) children, sharing its incident mass equally and
+putting \(2/(k-1)\) between each two children. A cut
+splitting the children pays internally at least
+\(2(k-2)/(k-1)>1\). If the exterior splits, it pays
+at least one there. Otherwise a shore of \(j\) children
+pays \(2j(k-j)/(k-1)\ge2\).
+
+Every cut other than a tree cut has mass at least
+\(4-4/(k-1)\). Indeed, the minimal subtrees spanning
+the two shores intersect, since otherwise an edge on the
+path between them displays the split. At a common
+internal vertex each shore occurs in at least two branches.
+Put each mixed branch wholly on one side, leaving at least
+two branches on either side. Such a choice exists since
+there are at least four branches. This does not increase
+the cut mass. Within a mixed branch of exterior mass two,
+the internal boundary is at least the larger of the two
+sides' exterior contributions, by the two cut inequalities.
+The resulting cut of the clique on the branches gives
+the bound.
+
+For example take \(k=8\) with \(g=3.40,a=.29\), or
+\(k=200002\) with \(g=2.10,a=.00001\). Mix the point
+with a sufficiently small positive rational multiple of
+the uniform subtour point, keeping total mixture weight
+one. The tree cuts other than singletons move strictly
+above two. All thresholds persist by strict margins and
+finiteness. For an example retaining some tight cuts,
+average the original point with a small fraction of a
+copy obtained by exchanging one leaf of each of two
+sibling subtrees. The boundaries of the two subtrees
+increase if their new splits were not displayed, while
+the cut of their union with the other siblings is
+unchanged. These examples demonstrate the cut hypotheses.
+
+\para{Remaining difficulty}
+The assignment conditions are sufficient. For example, a
+necessary condition for \(u_i\le a\) is
+\(\sum_i(m_i-a)\le2n\), since each edge portion is
+assigned just twice. The lifted points of
+Proposition~\ref{lift} can violate this badly after
+perturbation. Even without a counting obstruction,
+two neighboring large clusters can share almost a unit
+of mass, although each individual edge is tiny. The
+linear program \eqref{chargeLP} has no assignment
+requirement. The missing general argument is to obtain a
+large enough saving in the presence of these interactions
+or to find a different correction. Small individual
+entries alone do not imply small interactions.

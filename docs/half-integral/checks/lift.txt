@@ -1,0 +1,2 @@
+matching True cities 16 proper tight cuts 8 projection passed
+matching False cities 16 proper tight cuts 0 projection passed

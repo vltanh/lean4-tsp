@@ -1,0 +1,8 @@
+internal bound .005 .05 2.5 upper millionths 1489848
+internal bound .01 .10 3 upper millionths 1486475
+internal bound .02 .05 3.5 upper millionths 1487366
+internal bound .025 .01 3.8 upper millionths 1487497
+crossing family 1152 cities 6 intervals
+crossing family 2432 cities 91 intervals
+crossing family 9252 cities 465 intervals
+double-assignment obstruction 128000 cities 494515 intervals

@@ -1,0 +1,794 @@
+\documentclass[reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Pricing odd cuts for general metric TSP}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\tr}{\mathcal T}
+\newcommand{\de}{\delta}
+\newcommand{\ar}[1]{\href{https://arxiv.org/abs/#1}{\texttt{arXiv:#1}}}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\title[Pricing odd cuts]{Pricing odd cuts for general metric TSP}
+\author{The-Anh Vu-Le}
+\date{Research draft, December 18, 2026}
+\begin{document}
+\begin{abstract}
+We analyze the minimum parity correction through the prices of
+odd cuts in its linear programming dual. The saving below \(3/2\)
+is an integral of unused edge capacity. To lower bound this
+integral, we send each degree-cut obligation to a cheapest
+eligible edge. A subset inequality leaves enough capacity to
+cover missing reductions on bad bundles. We also condition the
+repair of polygon cuts on connectivity of the induced tree.
+Using probability estimates from Song's preprint, these arguments
+give a proposed subtour gap bound of \(3/2-5.03\cdot10^{-18}\)
+for general metric TSP. A separate sufficient condition for
+\(1.49\) uses joint parity probabilities and no cut hierarchy.
+We do not establish that condition.
+\end{abstract}
+\maketitle
+
+\section{Statement and scope}
+
+Let \(L\) be the optimum of the symmetric subtour relaxation
+with degree two and all nontrivial cuts of mass at least two.
+Karlin, Klein and Oveis Gharan proved a bound strictly below
+\(3/2\) by maximum-entropy sampling and parity correction
+\cite{algorithm,gap}. Song \cite[Lemma 4.58]{song} gives an
+explicit saving of approximately \(2.7862108\cdot10^{-18}\).
+We keep the sampling algorithm. The changes concern the proof.
+
+\begin{theorem}\label{main}
+Using the upstream estimates specified below, the maximum-entropy
+algorithm for general metric TSP admits a randomized polynomial-time
+implementation of expected cost at most
+\[
+                (3/2-5.03\cdot10^{-18})L .
+\]
+The same factor bounds the subtour integrality gap.
+\end{theorem}
+
+No assumption on denominators, support or cut overlap is
+made. This research draft depends on the preprint \cite{song}
+and awaits independent verification. We use its Section 3,
+the event and probability estimates through Lemma 4.46 for
+rows 1 and 3 of Definition 4.2, the bottom-edge calculation
+of Lemma 4.47, the deterministic polygon inequality of Lemma
+4.48 and the two-sided estimate of Lemma 4.52. We spell out
+the particular endpoint estimates from the proof of Lemma 4.55
+in Section~\ref{pricing}. We replace the horizontal matching,
+one-sided repair and final combination of thresholds.
+
+\section{The cost of the minimum join}\label{dual}
+
+Use the zero-cost split of one city in \cite[Lemma 3.1]{song}.
+The two copies are joined by a distinguished unit edge \(e_0\).
+Write \(x\) for the remaining LP vector, \(E\) for its support,
+and \(T\) for the exact maximum-entropy spanning tree with
+marginals \(x\). For an edge set \(D\) write \(N_D=|D\cap T|\).
+In the hierarchy the distinguished vertices are identified on the
+root side. We orient every cut considered here away from them.
+For such a nonempty shore \(U\), put
+\(\epsilon_U=x(\de U)-2\) and let \(\tr_U\) mean that \(T[U]\)
+is a tree. Counting internal edges gives
+\begin{equation}\label{forest}
+   \PP(\tr_U^c)\le |U|-1-x(E(U))=\epsilon_U/2 .
+\end{equation}
+
+
+Use the full split metric \(c\), so \(c_{e_0}=0\) and
+\(\sum_{e\in E}x_ec_e=L\). Assume \(L>0\), the other case being
+immediate. Write \(\tau(T)\) for the minimum cost of a join
+for the odd-degree vertices of \(T\). By integrality of the join
+dominant and LP duality (see \cite[Proposition 2.4]{gap}),
+\[
+ \tau(T)=\max\left\{\sum_S y_S:
+        y\ge0,\quad \ell_e(y):=\sum_{S:e\in\de S}y_S\le c_e
+                              \ \text{for every metric edge }e\right\}.
+\]
+Only odd cuts, those with \(N_{\de S}\) odd, are allowed in
+this packing. A cut separating the two copies has zero price.
+Orient all remaining shores as above. In particular the full
+hierarchy root has price zero since the two distinguished vertices
+have degree one almost surely.
+
+For a fixed choice of optimal \(y=y(T)\), define the residual
+capacity at threshold \(u>0\) by
+\[
+ G(u)=L-\E\sum_{\epsilon_S<u}(2+\epsilon_S)y_S.
+\]
+This is nonnegative and nonincreasing. Even though the optimal
+packing can depend on the whole tree, a single choice for each
+tree works across thresholds.
+
+\begin{lemma}\label{integral}
+The expected saving on the join is
+\[
+                 L/2-\E\tau(T)=\int_0^\infty
+                          \frac{G(u)}{(2+u)^2}\,du .
+\]
+\end{lemma}
+\begin{proof}
+The term \(L\) integrates to \(L/2\). Each \(y_S\) is subtracted
+with coefficient \(\int_{\epsilon_S}^\infty
+(2+\epsilon_S)/(2+u)^2\,du=1\). The tree and cut spaces are finite.
+\end{proof}
+
+We will bound \(G(u)\) for every packing, so no comparison
+between optimizers at different thresholds is required. First
+we specify the geometry and the part of the argument which is
+independent of costs.
+
+\section{Hierarchy and conditioning}\label{geometry}
+
+Put \(\lambda=10^{-9}\), \(H=1.98\lambda\), and fix \(0<u\le H\).
+A small cut has mass less than \(2+u\). As in \cite{gap}, call a
+small cut one-sided if crossed on at most one side, two-sided
+otherwise. Use the hierarchy in the proof of
+\cite[Theorem B.3]{gap}. For the one-sided family, insert the
+singleton components. For each nonsingleton component insert
+the non-root atoms and their union. The nodes with two children
+are treated as triangles.
+
+\subsection*{Error parameter}
+We need the construction past \(1.4\lambda\), the endpoint
+in \cite[Lemma 4.49]{song}. Here is the domain check.
+By \cite[Theorems 6.2 and A.3, Fact B.4]{gap}, the hierarchy
+is laminar, each inserted cut has excess at most \(7u\), the
+mass between adjacent atoms including the root atom is at least
+\(1-7u\), and the polygon remainder has mass at most \(7u\).
+These structural estimates use \(u\le1/10\). For the union of
+non-root atoms use the cut of the root atom. For a triangle
+the three pair masses are at least \(1-7u/2\) by the three
+cut equations, and the remainder is empty. This verifies
+\cite[Definition 4.31]{algorithm} with the uniform parameter
+\[
+               d=d_0=20\lambda>7H .
+\]
+The hierarchy is built on \(x\) itself. There is no need to
+double the geometric error. In particular for every proper
+nonempty union \(S\) of children of \(P\),
+\begin{equation}\label{interface}
+  x(E(S,P\setminus S))
+   =\tfrac12\big(x(\de S)+x(\de(P\setminus S))-x(\de P)\big)
+   \ge1-7u/2\ge 1-d/2.
+\end{equation}
+This checks the stronger size requirement for the deterministic
+payment inequality as well. We use the local estimates in
+\cite{song} for a valid hierarchy with parameter \(d_0\).
+We use neither its final threshold range nor an extension of
+its numerical probability estimates beyond \(d_0\).
+
+Fix one of the two rows, and a payment amplitude \(\beta>0\).
+Write the initial payment as \(s^{\rm pay}=I-r\), where \(I\ge0\)
+and \(r\) is the vector of reductions. From \cite[Section 7]{algorithm}
+and \cite[Lemmas 4.31, 4.43, 4.47]{song}, for either row
+\begin{equation}\label{rare}
+   0\le r_e\le\beta x_e,\qquad
+   \E r_e\le \nu\beta x_e,\qquad \nu=2\cdot10^{-5}.
+\end{equation}
+Indeed the two rates are \(p\) and \(sp\), both below \(\nu\).
+Bad edges have reduction zero. We fix the hierarchy, deterministic
+partitions and bundle choices before sampling.
+
+Let \(P\) be a polygon node, including the two-child triangle
+case. Use \(a_1,\ldots,a_k\) for its ordered non-root children and
+\(a_0=V\setminus P\). Between different children all edges
+have the same polygon reduction indicator \(R_P\), so
+\(r_e=\beta x_eR_P\) there. For
+\[
+ A=E(a_1,a_0),\quad B=E(a_k,a_0),\quad
+ C=\de P\setminus(A\cup B),
+\]
+the event \(R_P=1\) requires \(\tr_P\) and \(N_C=0\).
+For triangles \(C\) is empty. We use \(E(U,W)\) for edges between
+disjoint sets.
+
+\begin{lemma}\label{product}
+Conditionally on \(\tr_P\), the internal tree \(T[P]\) is
+independent of the entire vector of reductions on \(\de P\)
+and between the children of \(P\).
+\end{lemma}
+\begin{proof}
+Given \(\tr_P\), any internal tree and any tree of the contracted
+graph combine to a spanning tree. The conditional law is a product.
+For a direct proof even on a face, replace the conditional law by
+the product of its two marginals, leaving the complementary event
+untouched. This preserves every edge mean and the probability of
+\(\tr_P\). Unless the factors were independent it would strictly
+increase entropy.
+
+It remains to check measurability. At \(P\) the max-flow event
+tests \(\tr_P\), the remainder count, the chosen boundary pair and
+an auxiliary coin \cite[Definition 5.8]{algorithm},
+\cite[Lemmas 4.30--4.31]{song}. Thus on \(\tr_P\) it uses only the
+outside configuration and independent coins. For an edge of
+\(\de P\), its reduction is zero or is determined at a strict
+ancestor of \(P\). Each tested child there is disjoint from or
+contains \(P\). Counts on its boundary, including counts on fixed
+parts of that boundary, do not use edges internal to \(P\).
+The test that such a set induces a tree is invariant under
+replacing one tree on \(P\) by another. This follows directly by
+counting internal edges in the forest. These are all the tests
+in the \(2\)-\(2\), \(2\)-\(1\)-\(1\) and paired \(2\)-\(2\)-\(2\)
+events \cite[Definitions 5.19 and 5.26, Section 7]{algorithm}.
+The same argument applies to an ancestor polygon. The independent
+thinning of \cite[Lemma 4.43]{song} may use the same coin for a
+synchronized pair. None of these coins reads \(T[P]\).
+This proves the assertion about reductions. No independence of
+the increases \(I\) is used.
+\end{proof}
+
+\section{A shared repair on a polygon}
+
+For each polygon \(P\), consider the relevant small intervals
+\(S\) of its children, as in \cite[Definition A.7]{gap}, including
+relevant single children. These are proper nonempty intervals of
+\(a_1,\ldots,a_k\). For triangles use the relevant children.
+A boundary interval touches one end of the order, an interior
+interval neither. Put
+\[
+ F=E(S,P\setminus S),\qquad G=E(S,a_0),\qquad
+ h=\begin{cases}1&\text{boundary},\\2&\text{interior}.\end{cases}
+\]
+Exactly \(h\) consecutive internal bundles \(E(a_i,a_{i+1})\)
+cross this interval. Assign it to one of them so that each
+bundle has at most four assignments, following the approach in
+\cite[Lemma A.8]{gap}. Here is a direct justification. Index the
+\(k+1\) positions between children, including the two ends.
+Draw each relevant interval as an edge between its end positions.
+The two one-sided families are noncrossing separately, since
+in a crossing pair one interval is crossed on the left and the
+other on the right. Draw them on opposite sides of a line.
+Single children give consecutive pairs along the line. The graph
+is simple since there are no inside atoms. For any \(j\ge1\)
+internal positions the induced graph on them and the two ends
+has at most \(3j\) edges by planarity. No interval uses only
+the two ends. Hall's theorem with three copies of each internal
+position therefore suffices. The two-child case needs at most
+two assignments. We retain the looser bound four. The bundles have mass at least \(1-7u\) and the
+children and \(P\) have excess at most \(7u\), by
+\cite[Theorem A.3]{gap} and Section~\ref{geometry}.
+For a triangle use the cut identity for its two children.
+All bounds use geometric error \(7u\), including for the union
+of the non-root children, which is complementary to the root atom.
+
+\begin{lemma}\label{defect}
+For each relevant interval, \(x(G)\le 1+8u\), and for an
+interior interval \(x(G)\le15u\). Moreover
+\[
+                     \PP(N_F\ne h)\le57u .
+\]
+\end{lemma}
+\begin{proof}
+A boundary interval contains the first or last child, so
+\(x(G)\ge1-7u\) by root adjacency. For a triangle the same
+bound follows from the three cut masses. In both cases the
+total mass of \(F\) outside its \(h\) consecutive bundles is
+at most \(2+u-2(1-7u)=15u\). Subtracting the consecutive
+bundles alone gives the claimed upper bounds on \(G\).
+
+For a consecutive pair \(X,Y\), the excess of \(X\cup Y\)
+is at most \(28u\), by subtracting twice the bundle mass from
+the sum of the child cuts. If \(X,Y,X\cup Y\) all induce trees,
+exactly one bundle edge is selected. By \eqref{forest} the
+failure probability is at most \((7+7+28)u/2=21u\).
+A union bound over at most two bundles and Markov's inequality
+for the remaining internal edges give \(42u+15u=57u\).
+\end{proof}
+
+\begin{theorem}\label{repair}
+There is a nonnegative repair \(r^{(1)}\), supported on bottom
+edges, such that \(s^{\rm pay}+r^{(1)}\) has nonnegative sum on
+every relevant one-sided odd cut, and
+\[
+                   \E r^{(1)}_e\le3.54u\beta x_e .
+\]
+\end{theorem}
+\begin{proof}
+For now use the original payments for degree-parent cuts, as
+in \cite[Lemma 4.48(b)]{song}. Section~\ref{pricing} gives their
+replacement and checks that the present proof still applies. The hierarchy root is even almost
+surely. For the remaining cuts use the polygon classification
+of \cite[Appendix B]{gap}, as checked in Section~\ref{geometry}.
+
+On \(\tr_P^c\) pay \(\beta(1+8u)\) on \emph{each} internal
+consecutive bundle, distributing the amount in proportion to
+\(x_e\). This single payment per bundle covers all assigned
+intervals. Indeed \(R_P=0\), so all their reductions are on
+\(G\), of mass at most \(1+8u\). The expected payment per
+bundle from this case is at most \(7u\beta(1+8u)/2\).
+
+On \(\tr_P\), for each interval assigned to a bundle, pay on
+that bundle the amount
+\begin{equation}\label{pay}
+  {\bf1}_{N_F\ne h}\,r(\de S)
+    +{\bf1}_{h=2}{\bf1}_{N_G>0}\,\beta x(G).
+\end{equation}
+Again distribute the amount proportionally. The first term pays
+all reductions if \(N_F\ne h\). Otherwise, on an odd interior
+cut we have \(N_G>0\), hence \(R_P=0\) since \(G\subseteq C\).
+The second term suffices. On a left boundary cut with \(N_F=1\),
+oddness implies that the polygon is not left happy. In fact
+\(G=A\cup G'\) with \(G'\subseteq C\), and left happiness
+requires \(N_A\) odd and \(N_C=0\). The deterministic inequality
+of \cite[Lemma 4.48(a)]{song} applies to \(F\), since
+\(x(F)\ge1-d/2\), by \eqref{interface}, all its edges have parent \(P\), and
+the contribution of \(G'\) is bounded below by the sum of
+negative payments on \(C\). Thus the initial payment suffices.
+The right boundary follows by reversing the order.
+
+Let \(D=\{N_F\ne h\}\). This event uses only edges internal
+to \(P\). By Lemmas~\ref{product} and \ref{defect},
+\[
+ \E[{\bf1}_{\tr_P}{\bf1}_D r(\de S)]
+ =\PP(D\mid\tr_P)\E[{\bf1}_{\tr_P}r(\de S)]
+ \le \frac{57u}{1-7u/2}\nu\beta(2+u).
+\]
+For an interior interval the other term in \eqref{pay} costs at
+most \(\beta x(G)^2\le225u^2\beta\) in expectation. The parent
+of a bottom edge is unique. Using the four assignments per
+bundle and dividing by its mass gives the coefficient, in
+units of \(u\beta x_e\),
+\[
+ \frac{(7/2)(1+8u)+
+   4\bigl(57\nu(2+u)/(1-7u/2)+225u\bigr)}{1-7u}<3.54 .
+\]
+This bound is increasing up to \(H\). No independence has been
+used when the polygon fails to induce a tree.
+\end{proof}
+
+\section{Pricing all children of a degree cut}\label{pricing}
+
+From now on take \(\beta=1\). We give up the requirement
+that each edge have nonpositive expected payment. Costs are
+fixed before sampling. A child can therefore put its entire
+obligation onto its cheapest eligible edge. The following
+argument bounds the resulting total cost, including additional
+amounts needed on children with missing reductions.
+
+\subsection*{Inputs and notation}
+Use the full parameter tuples of \cite[Definition 4.2]{song}
+as follows. The target \(a\) here is our own number.
+\[
+\begin{array}{c|c|c|c}
+ u/\lambda &\text{row}& a/\lambda & B/\lambda\text{ exceeds}\\ \hline
+ (0,1.58] &1&20.14&40.33\\
+ (1.58,1.98]&3&19.83&45.13
+\end{array}
+\]
+For a row let \(t\) be the upper endpoint of its interval in
+the original units. Use the row parameters \(p,s,r,h,k_{\rm good}\),
+where \(r,h\) here denote scalars from the row. Reductions still
+carry a subscript or an edge-set argument. Define
+\begin{align*}
+ B&=p\big[s-(1+d)(7/4+h/2+3d/2)-2ds\big]-3.54t,\\
+ \alpha&=a/p,\qquad C_0=1-\alpha,\qquad J=1/2+h,\qquad
+ V_*=1/2+k_{\rm good}h,\\
+ \chi&=r\big[(1-r)(1-2r-2d)/(1+d)-\lambda\big],\qquad
+ \sigma=\chi+2\chi^2+d,\\
+ F_*&=1-\frac{2((k_{\rm good}+1)h+2dh)}{1+2k_{\rm good}h}
+                        -10^{-11},\\
+ f&=(1-\chi)F_*,\qquad g=1-\chi+\alpha\chi .
+\end{align*}
+Each bottom edge, after Theorem~\ref{repair}, has expected
+payment at most \(-Bx_e\) by \cite[Lemma 4.47]{song}. In
+particular \((1-d)B>2a\). Good top edges have mean reduction
+\(px_e\). The remaining edges, called bad, are never reduced.
+
+Fix a degree parent \(P\) with \(n\ge3\) children. Edges between
+children are horizontal. A child \(v\) is \emph{marked} if
+incident to a bad horizontal bundle. Denote the mass of these
+bad horizontal edges at \(v\) by \(J_v\). The bad bundles
+form a matching, \(J_v\le J\), and no child is marked for
+\(n=3\) \cite[Lemmas 4.22, 4.23 and 4.39]{song}.
+Write \(U_v\) for the mass on \(\de v\cap\de P\), the upward
+edges at \(v\). Split it into good top, bottom and bad parts,
+\[
+                 U_v=T_v+L_v+D_v .
+\]
+The last includes edges at the distinguished vertices.
+We have \(U_v\le1+d\) by the cut of \(P\setminus v\), and
+\(U_v\le V_*\) at a marked child.
+
+Let \(p b_v\) be the expectation of the actual obligation
+\[
+       X_v={\bf1}_{N_{\de v}\ {\rm odd}}\ r(\de v\cap\de P).
+\]
+The probability estimates we need from
+\cite[Lemma 4.45 and proof of Lemma 4.55]{song} are
+\begin{equation}\label{burden}
+\begin{aligned}
+ b_v&\le U_v-D_v &&\text{always},\\
+ b_v&\le (1-\chi)U_v &&\text{if }U_v\ge\sigma,\\
+ b_v&\le .92 T_v+fL_v &&\text{if marked and }U_v\ge .1.
+\end{aligned}
+\end{equation}
+Indeed the normalized obligation sums the conditional odd
+probabilities over top reductions, and \(s\) times the
+corresponding probabilities over bottom reductions, weighted
+by \(x\). The universal bottom bound is \(sq_0<1\). In the last
+line \(U_v\le V_*<.9\), so the fractional case gives the top
+bound \(.92\) and the bottom bound \(sq_{\rm bad}\le f\).
+These are estimates before distributing any increases.
+
+\subsection*{A subset inequality}
+Assign each child a nonnegative extra amount in units of \(p\),
+\[
+ q_v=\max\{0,\ \alpha(J_v+D_v)-(B/p-\alpha)L_v\},
+ \qquad m_v=b_v+q_v .
+\]
+This adds precisely what may be missing from a credit of \(a\)
+per unit of cut mass, after accounting for the larger bottom
+credit. Let \(I(W)\) be the good horizontal edges incident to
+at least one child in \(W\), counted once.
+
+\begin{lemma}\label{subset}
+Every set \(W\) of children satisfies
+\[
+                     \sum_{v\in W}m_v\le C_0 x(I(W)).
+\]
+Every child has a good horizontal edge.
+\end{lemma}
+\begin{proof}
+First consider an unmarked child. We have \(q_v\le\alpha D_v\).
+For \(U_v\ge\sigma\), the first two lines of \eqref{burden} give
+\(m_v\le gU_v\), by splitting at \(D_v=\chi U_v\). Otherwise
+\(m_v\le U_v\). For a marked child with \(U_v<.1\) we have
+\(m_v\le .1+\alpha J\). At a larger marked child use the last
+line of \eqref{burden}. If \(q_v=0\), then \(m_v\le fV_*\).
+Otherwise \(m_v\) is bounded by
+\[
+ \alpha J+.92 T_v+(f-B/p+\alpha)L_v+\alpha D_v .
+\]
+The three masses are nonnegative with sum at most \(V_*\).
+The following row comparisons, using \(\alpha<.003<.92<f\),
+therefore suffice:
+\begin{align*}
+ \max\{\sigma,g(1+d)\}&<C_0(1-d),\\
+ \max\{.1+\alpha J,fV_*,
+  \alpha J+V_*\max(.92,f-B/p+\alpha)\}&<C_0(1-J-d).
+\end{align*}
+All comparisons in this proof are checked by \texttt{verify.py}.
+The respective margins exceed \(2\cdot10^{-6}\) for both rows.
+
+Suppose \(W\) is nonempty and proper, with \(w\) children and
+\(j\) marked children. Write \(R\) for the union of the other
+children. Before discarding the bad edges, horizontal incidence
+has mass
+\[
+   \tfrac12\left(\sum_{v\in W} x(\de v)+x(\de R)-x(\de P)\right)
+                   \ge w-d/2 .
+\]
+Discarding bad edges costs at most \(jJ\), even if some have
+both ends in \(W\). The individual estimates give total demand
+at most \(C_0(w-wd-jJ)\), proving the result. Singleton
+incidence is positive since \(1-d/2-J>0\).
+
+For all children together the horizontal mass before discards
+is at least \(n-1-d/2\). Also \(\sum_v U_v=x(\de P)\le2+d\)
+and \(m_v\le U_v+\alpha J_v\). The following cases finish
+the proof.
+\begin{itemize}
+\item For three children at most one has \(U_v<\sigma\), since
+\(1+d+2\sigma<2\). Thus the total demand is bounded by
+\(g(2+d)+\chi\sigma<C_0(2-d/2)\).
+\item For four children with at most one bad bundle, use
+\(2+d+4\alpha J<C_0(3-d/2-J)\). With two bad bundles all four
+children are marked, so use
+\(4C_0(1-J-d)<C_0(3-d/2-2J)\).
+\item For \(n\ge5\), use
+\(2+d+n\alpha J<C_0(n-1-d/2-nJ/2)\).
+It holds at five and the right side has larger slope.
+\end{itemize}
+The empty set is immediate.
+\end{proof}
+
+\subsection*{Using the actual metric}
+For each child \(v\) let \(z_v\) denote the least cost of
+a good horizontal edge at \(v\). For a price level \(l\ge0\)
+apply Lemma~\ref{subset} to \(W_l=\{v:z_v>l\}\). Every edge of
+\(I(W_l)\) costs more than \(l\). Integration in \(l\) gives
+\begin{equation}\label{price}
+         \sum_v (b_v+q_v)z_v\le C_0
+         \sum_{e\ {\rm good\ horizontal}} x_ec_e .
+\end{equation}
+All terms refer to one parent. In particular, sharing a cheapest
+edge creates no multiplicity error.
+
+Replace all top increases by placing \(X_v\) on a cheapest
+good horizontal edge at \(v\), breaking ties deterministically.
+Keep the reductions, polygon increases and repair from
+Theorem~\ref{repair}. Denote the resulting signed vector by \(W\).
+It is bounded below coordinatewise by \(-x\).
+For an odd child of a degree parent the horizontal reductions
+vanish by the event definitions, and \(X_v\) covers all upward
+reductions. For the polygon inequality in
+\cite[Lemma 4.48(a)]{song}, the lower bounds on the two parts
+of the boundary use only the negative reductions on those parts.
+On the internal interface the polygon increase is unchanged,
+including its factor \(1+d\). The argument of
+Theorem~\ref{repair} therefore still gives \(W(\de S)\ge0\)
+on every one-sided small odd cut.
+
+\begin{theorem}\label{charge}
+Write \(Y_1\) for the sum of dual prices on one-sided small
+cuts in any feasible packing, possibly depending on \(T\). Then
+\[
+                         -\E[c\cdot W]\ge 2a\,\E Y_1 .
+\]
+\end{theorem}
+\begin{proof}
+For all degree parents sum \eqref{price} after multiplying by
+\(p\). The expected top reductions have value \(p\) times the
+cost of the good horizontal mass. The increases cost
+\(p\sum_v b_vz_v\) in expectation. Including bottom edges gives
+\[
+ -\E[c\cdot W]\ \ge\
+ a\sum_{e\ {\rm good\ top}}x_ec_e+
+ B\sum_{e\ {\rm bottom}}x_ec_e+p\sum_v q_vz_v .
+\]
+In the first two sums replace \(c_e\) by the load from
+one-sided small cuts. In the third replace \(z_v\) by \(y_v\)
+if \(v\) is such a cut and by zero otherwise. Both substitutions
+decrease the expression weakly, for every realization, since
+every eligible edge for \(v\) crosses the cut of \(v\).
+
+The coefficient of a child price \(y_v\) is now at least
+\[
+ a\big(x(\de v)-J_v-D_v\big)+(B-a)L_v+pq_v\ge 2a .
+\]
+For every other relevant cut the consecutive bottom bundle
+alone contributes at least \((1-d)B>2a\). The root is even.
+Taking expectations proves the result.
+\end{proof}
+
+\section{Integration and the general bound}
+
+For an optimal packing from Section~\ref{dual}, let \(\ell^1\)
+be its load from the one-sided small cuts alone. Write
+\(G_1=L-\E[x\cdot\ell^1]\). Since \(W\cdot\ell^1\ge0\)
+realization by realization and \(W\ge-x\),
+\[
+   G_1\ge-\E[c\cdot W]\ge 2a\,\E Y_1
+                   \ge \frac{2a}{2+u}(L-G_1).
+\]
+The second inequality is Theorem~\ref{charge}. The last uses
+the mass bound \(2+u\) on each cut.
+
+Let \(Y_2\) be the sum of prices on two-sided small cuts.
+By \cite[Lemma 4.52]{song} with amplitude one there is a
+nonnegative vector whose sum on each such odd cut is at least
+\(1-u\) and whose coordinate means are at most \(5ux_e\).
+Multiplying by prices and using the edge capacities yields
+\((1-u)\E Y_2\le 5uL\). Subtracting their load gives
+\begin{align}
+ \frac{G(u)}{L}
+ &\ge \frac{2a}{2+u+2a}-\frac{5u(2+u)}{1-u}\notag\\
+ &\ge \frac{2a}{2.0000001}-10.000001u>0 .\label{res}
+\end{align}
+This argument needs neither independence between the two types
+of cuts nor a joint choice of auxiliary randomness across \(u\).
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Write \(s_0=1.58\lambda\), \(a_1=20.14\lambda\),
+\(a_3=19.83\lambda\). Integrate \eqref{res} in
+Lemma~\ref{integral}, discarding the nonnegative tail:
+\begin{align*}
+ \frac12-\frac{\E\tau(T)}L
+ &\ge\frac1{(2+H)^2}
+  \left[\frac{2(a_1s_0+a_3(H-s_0))}{2.0000001}
+                       -10.000001\frac{H^2}{2}\right]\\
+ &> 5.0377\cdot 10^{-18}.
+\end{align*}
+The expected tree cost is \(L\). Adding the minimum join,
+taking an Euler tour and shortcutting proves the gap claim.
+For computation, use the approximation transfer of
+\cite[Lemmas 3.1--3.2 and proof of Theorem 4.1]{song}
+with loss at most \(10^{-21}L\). We only compute the tree
+and the join. This leaves the stated saving.
+\end{proof}
+
+\section{A different target at cut mass 2.5}\label{next}
+
+The numerical proof used only a very short interval. Even
+\(G(u)=L\) on that entire interval could contribute at most
+\(H/(2(2+H))<5\cdot10^{-10}\) to the relative saving.
+We give a separate test at a fixed positive scale. It does not
+use the event estimates, hierarchy or edge classifications.
+It applies to any spanning-tree distribution with marginals \(x\).
+
+For \(t>0\) write \(\mathcal C_t\) for all oriented shores of
+excess less than \(t\), excluding the always even root. For each tree maximize
+\[
+      P_t(T)=\max_y \sum_{S\in\mathcal C_t}(t-\epsilon_S)y_S
+\]
+over feasible odd-cut packings supported on \(\mathcal C_t\).
+For any full optimal packing, subtract its total load against
+\(x\) from \((2+t)\tau(T)\). Terms from outside the family
+are nonpositive. This gives the unrestricted inequality
+\begin{equation}\label{target}
+       \E \tau(T)\le\frac{L+\E P_t(T)}{2+t}.
+\end{equation}
+In particular \(\E P_{1/2}(T)\le .225 L\) would imply a
+\(1.49\) bound for the exact tree law. Transferring the numerical
+endpoint to an approximate sampler would require slack or an
+exact sampler.
+
+\subsection*{Finite tests using joint parities}
+Here is a relaxation of \(\E P_t\) which does not index variables
+by trees. Write \(O_S={\bf1}_{N_{\de S}\ {\rm odd}}\).
+Take any integer \(0\le k\le|\mathcal C_t|\). For each pattern
+\(A\) specifying values of at most \(k\) of these bits use
+nonnegative variables \(m_{S,A}\), intended to be
+\(\E[y_S{\bf1}_A]\). Include the empty pattern \(*\).
+Impose the following inequalities and identities:
+\begin{align*}
+ \sum_{S:e\in\de S}m_{S,A}&\le c_e\PP(A)
+                       &&\text{for every edge }e,\\
+ m_{S,A}&\le \min_{e\in\de S} c_e\,\PP(A,\ O_S=1)
+                       &&\text{for every }S,\\
+ m_{S,A}&=m_{S,A\cap\{O_R=0\}}+m_{S,A\cap\{O_R=1\}}
+                       &&\text{for every allowed split}.
+\end{align*}
+A split is allowed if \(R\) is unspecified and the new patterns
+have size at most \(k\). Maximize
+\(\sum_S(t-\epsilon_S)m_{S,*}\) and denote the value by \(M_k\).
+The upper bounds \(M_k\ge\E P_t\) decrease weakly in \(k\),
+by taking moments of an optimal packing and by projection.
+At full depth, divide each positive-probability complete
+pattern's variables by its probability. The result is a feasible
+packing on every tree of that pattern. The splitting identities
+recover the objective, so equality holds at full depth.
+
+For weighted spanning trees the needed pattern probabilities
+can be calculated without enumerating trees. If \(J\) is a set
+of tested cuts, multiply each edge weight by
+\((-1)^{|\{S\in J:e\in\de S\}|}\).
+The ratio of signed to original spanning-tree sums equals
+\(\E(-1)^{\sum_{S\in J}O_S}\) by expansion. Each sum is a
+Laplacian cofactor by the matrix-tree theorem. Expanding the
+product of bit indicators then gives the requested probability.
+The moment inequalities apply directly to the exact law even
+when finite positive weights cannot represent it.
+
+\subsection*{An additive bound from forbidden cuts}
+The next test uses only the capacity lost when certain cuts
+cannot carry price. It gives an additional term in
+Theorem~\ref{main} for every instance. It also works without
+any of the small-scale estimates.
+
+Choose families \(F_i\subseteq\mathcal C_t\) and let \(A_i\) be
+the event that every cut in \(F_i\) is even. Choose nonnegative
+edge vectors \(w^i\) with \(\sum_i w^i\le x\). Define the
+deterministic quantities
+\begin{align*}
+ d_i&= w^i\cdot c-
+  \max\left\{\sum_{S\in\mathcal C_t\setminus F_i}
+      w^i(\de S)y_S:\ y\ge0,\ \ell(y)\le c\right\},\\
+ D_t&=\sum_i\PP(A_i)d_i .
+\end{align*}
+Here the maximum allows prices on \emph{all} remaining cuts
+in the displayed family, ignoring parity. Thus \(d_i\ge0\).
+For fixed families the best \(D_t\) is an LP. For example, by
+duality replace each maximum by the minimum cost of a nonnegative
+edge vector \(z^i\) satisfying \(z^i(\de S)\ge w^i(\de S)\)
+on the remaining family. Maximize the resulting sum of
+\(\PP(A_i)c\cdot(w^i-z^i)\) subject to these constraints
+and the shared budget on the \(w^i\).
+
+\begin{theorem}\label{add}
+For any law of the sampled tree with marginals \(x\), and any
+such choices, the relative saving is at least
+\[
+          \frac12-\frac{\E\tau(T)}L
+           \ \ge\ \left(\frac12-\frac1{2+t}\right)\frac{D_t}L .
+\]
+For the exact law in Theorem~\ref{main} and \(t>H\), it is
+at least
+\[
+   5.0377\cdot10^{-18}
+      +\left(\frac1{2+H}-\frac1{2+t}\right)\frac{D_t}L .
+\]
+\end{theorem}
+\begin{proof}
+Let \(\ell^t\) be the load in the optimal packing from cuts
+of excess below \(t\). On \(A_i\), its restriction to these
+cuts is feasible for the maximum defining \(d_i\). Thus
+\(w^i\cdot(c-\ell^t)\ge{\bf1}_{A_i}d_i\) in every outcome.
+Sum, take expectations and use \(c-\ell^t\ge0\) to get
+\(G(t)\ge D_t\). Monotonicity gives the same bound throughout
+\((0,t]\). Integrate over that interval for the first claim.
+For the second use the proof of Theorem~\ref{main} up to
+\(H\) and integrate this bound only over \((H,t]\).
+\end{proof}
+
+We can also express the best choice of the vectors as a
+necessary condition on any instance violating the target.
+For fixed families \(F_i\) write \(\mathcal Y_i\) for the
+capacity-feasible packings on \(\mathcal C_t\setminus F_i\)
+with no parity requirement. Then
+\begin{equation}\label{minimax}
+  \max_{\sum_i w^i\le x,\ w^i\ge0}D_t
+   =\min_{y^i\in\mathcal Y_i}
+       \sum_e x_e\max_i\PP(A_i)\big(c_e-\ell_e(y^i)\big).
+\end{equation}
+Indeed the left side maximizes the minimum of
+\(\sum_i\PP(A_i)w^i\cdot(c-\ell(y^i))\).
+The two domains are nonempty compact polytopes, so finite
+minimax interchanges the extrema. The resulting maximization
+splits over edges and assigns each edge to a largest term.
+
+Consequently, if \(\E\tau(T)>.49L\), there must exist a
+\emph{single} vector \(b\ge0\) with \(x\cdot b<.1L\) such
+that for every family \(F\subseteq\mathcal C_{1/2}\) some
+packing on \(\mathcal C_{1/2}\setminus F\) satisfies
+\[
+    \PP(\text{all cuts in }F\text{ even})\,(c_e-\ell_e)\le b_e
+                 \qquad\text{for every edge }e.
+\]
+To see this take all families in \eqref{minimax} at once and
+let \(b_e\) be the displayed maximum there. Theorem~\ref{add}
+forces the strict bound on its cost. This condition is necessary
+only. Individual packings need not be consistent across families.
+
+In particular it would suffice to prove \(D_{1/2}\ge .1L\)
+universally. The bound holds simultaneously for overlapping
+events because only the edge vectors have to share a budget.
+No independence is assumed.
+
+\subsection*{Why separate odd probabilities are insufficient}
+Consider the unit metric on a center and \(m\ge5\) other
+cities, with the uniform optimum \(2/m\) per edge. Split the
+center, with mass \(1/m\) from each copy to each other city
+and the unit edge between the copies. The exact tree law on the
+remaining support consists of a uniform labeled tree on the
+\(m\) cities and two independent uniform leaf attachments.
+Indeed both copies must be leaves, and the uniform law on the
+resulting possibilities has the prescribed marginals, so it
+maximizes entropy. The LP cost is \(L=m+1\).
+
+For \(t=1/2\), only singletons occur in \(\mathcal C_t\),
+since a shore of size \(j\) has mass \(2j(m+1-j)/m\).
+Each singleton degree has law \(1+\operatorname{Bin}(m,1/m)\)
+by the Pr\"ufer sequence and the two attachments. Its odd
+probability is \((1+(1-2/m)^m)/2\ge1/2\). Setting
+\(m_{S,*}=1/2\) on each singleton is therefore feasible at
+depth zero and gives \(M_0\ge m/4>.225L\) for \(m>9\).
+Thus the
+first test can fail even for optimal points on a unit metric.
+
+In contrast, for each city \(v\) other than the center take
+\(F_v=\{\{v\}\}\), and take \(w^v=x/2\) on its incident edges,
+zero elsewhere. The total allocation respects the budget.
+Here \(w^v\cdot c=1\). When \(v\)'s price vanishes, each other
+singleton contributes its price times \(1/m\) to the maximum.
+The sum of those prices is at most \((m-1)/2\), by adding
+\(y_j+y_k\le1\) over all remaining pairs. Hence
+\[
+  d_v\ge\frac{m+1}{2m},\qquad
+  \frac{D_{1/2}}L\ge\frac{1-(1-2/m)^m}{4}
+            \ge\frac{1-e^{-2}}4>.21 .
+\]
+The example separates the two tests. It gives no universal
+lower bound on the additional term. The unresolved problem
+is to control either the packing objective or the lost
+capacity on arbitrary optimal points.
+
+\begin{thebibliography}{9}
+\bibitem{algorithm} A. R. Karlin, N. Klein and S. Oveis Gharan,
+\emph{A (slightly) improved approximation algorithm for metric
+TSP}, \ar{2007.01409v6}.
+\bibitem{gap} A. R. Karlin, N. Klein and S. Oveis Gharan,
+\emph{A (slightly) improved bound on the integrality gap of
+the subtour LP for TSP}, \ar{2105.10043v3}.
+\bibitem{song} Z. Song,
+\emph{A sharper explicit bound on the subtour-LP integrality gap
+for metric TSP}, \ar{2609.34600v1}.
+\end{thebibliography}
+\end{document}
