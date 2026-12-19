@@ -1,0 +1,9 @@
+3-0 75 vertices, slack in millionths rounded down 17222 55833 165833 317777
+12-0 642 vertices, slack in millionths rounded down 21018 23137 50853 86851
+12-1 642 vertices, slack in millionths rounded down 27191 61992 70360 89341
+21-0 642 vertices, slack in millionths rounded down 37746 66213 55659 71728
+21-1 642 vertices, slack in millionths rounded down 19320 31810 76409 113933
+111-0 4168 vertices, slack in millionths rounded down 10339 1978 1783 874
+111-1 4168 vertices, slack in millionths rounded down 14310 5764 15728 15897
+111-2 4168 vertices, slack in millionths rounded down 14115 6226 25326 26123
+32 bounds on 15147 states. All slacks exceed 1/2000.

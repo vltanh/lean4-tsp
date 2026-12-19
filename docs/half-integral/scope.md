@@ -1,11 +1,18 @@
-# How far the two bounds reach
+# How far the rounding arguments reach
 
-The [manuscript](main.pdf) gives two proposed guarantees relative to the cost of the supplied subtour point. To obtain an LP gap bound on a metric, we can apply the relevant guarantee to an optimum.
+The [manuscript](main.pdf) gives four proposed guarantees relative to the cost of the supplied subtour point. To obtain an LP gap bound on a metric, we can apply the relevant guarantee to an optimum.
 
 - **1.48862** applies when every entry belongs to $\{0,1/2,1\}$. Every tight cut then has exactly four labels after splitting unit edges.
 - **1.49** allows arbitrary rational entries subject to a cut condition. Whenever a cut with at least two cities on each side has value below three, its value must be two and its crossing entries must be half-integral. In particular, the degrees in the support graph can be unbounded. Section 10 gives a [54-city example](checks/quarters.py) with a unique optimal solution using quarters and arbitrarily large extensions.
 
-The cut condition has two roles. A cut of value at least three can be covered by assigning at least $x_e/3$ to the parity correction on each edge. At a proper tight cut, four half labels permit the pair choices that coordinate the two sides. More work is needed for cuts strictly between two and three and for proper tight cuts with other crossing entries.
+- **1.49** also applies to [third-integral cycle cuts and certain core expansions](thirds.tex). Section 11 uses a distribution of signed corrections on triples. The theorem requires a particular decomposition, which is available in the nine-city example below and in an [eleven-city example](checks/thirds_examples.py).
+- **10/9** applies to [Pritchard's Fibonacci extreme points](fibonacci.tex) with no bound on the denominator. Section 12 reduces the infinite family to eight lists of tours on at most sixteen cities. The factor is sharp across this family.
+
+## What remains for general metric TSP
+
+The cut condition in Theorem 1.2 has two roles. A cut of value at least three can be covered by assigning at least $x_e/3$ to the parity correction on each edge. At a proper tight cut, four half labels permit the pair choices that coordinate the two sides. Section 11 handles both types of exceptions simultaneously in its class. Its correction gives at least $3x_e/8$ on each edge, enough for cuts of value at least $8/3$. Arbitrary cores and general values between two and three remain outside this argument.
+
+For Pritchard's points there are cuts of value $2+2/F_t$, where $F_t$ is a Fibonacci number. Covering every nontight cut solely by a fixed lower bound $\lambda x_e$ would require $\lambda\ge 1/(2+2/F_t)$. When $F_t>49$ this exceeds $0.49$. With initial marginals $x$, this exceeds the entire expected correction budget on each edge. The limitation applies to this proof strategy. The tour lists show that the family itself admits a much stronger bound.
 
 The following metric also shows why changing the LP solution alone can cost too much. The [exact check](checks/scope.py) uses only integer and rational arithmetic.
 
@@ -26,7 +33,7 @@ $$
 c_e=5+\mathbf 1_{e\notin H}+\mathbf 1_{e\in\delta S}-\mathbf 1_{e\in U}.
 $$
 
-All off-diagonal costs are between 4 and 7, so the strict triangle inequalities hold. Take $x$ to be 1 on $U$, $1/3$ on $A$, $2/3$ on $B$ and zero elsewhere. The checker verifies the degrees and all 255 nontrivial cuts up to complementation. The proper cut of $S$ is tight and has four entries of $1/3$ and one entry of $2/3$ across it. Thus this optimum is outside both classes.
+All off-diagonal costs are between 4 and 7, so the strict triangle inequalities hold. Take $x$ to be 1 on $U$, $1/3$ on $A$, $2/3$ on $B$ and zero elsewhere. The checker verifies the degrees and all 255 nontrivial cuts up to complementation. The proper cut of $S$ is tight and has four entries of $1/3$ and one entry of $2/3$ across it. There are twelve cuts of value $8/3$. This optimum violates both conditions of Theorem 1.2 but satisfies Theorem 11.1. Start with a triangle on the blocks $067,28,1345$. Expand these to the paths $(6,0,7)$, $(2,8)$ and $(14,35)$, then split the two remaining pairs.
 
 ## Why the optimum is unique
 

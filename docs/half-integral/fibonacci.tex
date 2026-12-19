@@ -1,0 +1,130 @@
+\section{Cuts approaching two and a sharp bound for a family}\label{fib}
+
+The preceding two proofs use a fixed lower bound on the
+correction on each edge. We show why this feature does
+not extend directly, and give a different rounding argument
+for the family demonstrating the problem.
+
+\subsection{The points and the obstruction}
+Use Pritchard's extreme points \cite[Section~8.4, Theorem~8.4]{Prit}.
+Write \(F_1=F_2=1\), \(F_{i+2}=F_{i+1}+F_i\).
+For \(t\ge3\) use cities \(a_i=2i-1,b_i=2i\) for
+\(1\le i\le t\). Put \(z_i=F_{t-i}/F_t\) for
+\(0\le i<t\). In the order used by the certificates, the
+positive entries are as follows.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Indices & Edges & Values\\
+\midrule
+\(1\le i\le t\) & \(a_i b_i\) & 1\\
+\(2\le i<t\) & \(a_1 b_i\) & \(z_i\)\\
+& \(a_1 b_t\) & \(1/F_t\)\\
+\(3\le i\le t\) & \(a_{i-1}a_i,\ b_{i-2}a_i\) &
+      \(z_{i-1},\ 1-z_{i-2}\)\\
+& \(b_1a_2\) & \(z_1\)\\
+& \(b_{t-1}b_t\) & \(1-z_{t-1}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each indexed row enumerate in increasing order of \(i\),
+taking both entries of the fourth row before incrementing
+\(i\). Denote the point by \(x^{(t)}\).
+The pairs \(\{a_i,b_i\}\) have tight cuts. The cut of
+\(\{b_{t-1},b_t\}\) has value \(2+2/F_t\).
+These points can be made unique optima for strict metrics.
+As in Section~\ref{thirds}, penalize unsupported edges, add
+the tight cut indicators and shift all off-diagonal entries
+by a sufficiently large constant. Full rank follows from
+extremality and the degree equations.
+
+Suppose one samples with exact marginals \(x\) and tries
+to prove a coordinatewise guarantee by bounding the
+expected fractional correction by \(.49x\). If the proof
+covers every nontight cut by the floor \(y_e\ge\lambda x_e\)
+alone, it needs \(\lambda\ge1/(2+2/F_t)\) for this test
+cut. For \(F_t>49\) this exceeds \(.49\). The obstruction
+concerns a sufficient condition in the proof. A correction
+may instead exploit the realized parity or place more
+weight on selected edges of the cut.
+
+\subsection{A path replacement}
+\begin{theorem}\label{fibproof}
+For every \(t\ge3\) a distribution on at most 45 tours
+is dominated by \((10/9)x^{(t)}\). The constant is sharp
+over this family, including for the metric cost guarantee.
+\end{theorem}
+\begin{proof}
+For \(3\le t\le8\) use the supplied lists of tours.
+For \(t\ge9\) retain the first eight pairs. Replace the
+last position of the sixteen-city edge list by a virtual
+edge \(b_7 b_8\), and give this edge capacity \(1-z_7\).
+Use the original capacities on the other retained edges.
+In particular \(a_1 b_8\) now has capacity \(z_8\).
+The virtual edge represents the path with edge set
+\[
+  \{b_{i-2}a_i,a_i b_i:9\le i\le t\}\ \cup\
+  \{b_{t-1}b_t\}.
+\]
+These edges form two strands starting at \(b_7,b_8\),
+advancing the index by two, and joined at their far ends.
+They visit all omitted cities exactly once. The smallest
+capacity is \(1-z_7\), since the \(z_i\) are nonincreasing.
+
+Write \(v_t\) for this shorter vector. Each coordinate is
+affine in \(r_t=F_{t-1}/F_t\), by \(z_0=1,z_1=r_t\) and
+\(z_{i+2}=z_i-z_{i+1}\) on the required indices.
+The map \(r\mapsto1/(1+r)\) takes the interval with endpoints
+\(r_9=21/34\) and \(r_{10}=34/55\) into itself, and sends
+\(r_t\) to \(r_{t+1}\). Thus
+\[
+  v_t=\alpha v_9+(1-\alpha)v_{10},\qquad
+  \alpha=(r_t-r_{10})/(r_9-r_{10})\in[0,1].
+\]
+Mix the two endpoint lists with these probabilities. Every
+tour in them uses the virtual edge once. Replace it by its
+path. Connectedness and even degrees persist, each edge
+of the path has multiplicity one, and the omitted nonpath
+edges have zero multiplicity. The capacity bound on the
+virtual edge therefore suffices for every path edge.
+
+Here are the complete numerical checks required of the lists.
+The last two rows refer to the shorter vectors.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+\(t\)&Cities checked& Tours& Total weight & Largest ratio\\
+\midrule
+3&6&9&9&\(10/9\)\\
+4&8&12&19&\(21/19\)\\
+5&10&15&59&\(65/59\)\\
+6&12&20&188&\(52/47\)\\
+7&14&23&306&\(169/153\)\\
+8&16&26&418&\(21/19\)\\
+9&16&23&9564&\(884/797\)\\
+10&16&22&1288&\(715/644\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each key within the corresponding row of
+\texttt{fibonacci\_tours.json} is a string of multiplicities
+in the indicated order. Its positive integer value is the
+weight. The short verifier \texttt{fibonacci.py} tests
+connectedness and even degrees, and divides the weighted
+mean in each position by its capacity. It also checks the
+forced final digit in the last two lists. The interpolation
+argument, independent of any finite cutoff on \(t\), completes
+the upper bound.
+
+For sharpness at \(t=3\), group the cities by the three
+pairs \(a_i,b_i\) and by the two rows \(\{1,4,6\}\),
+\(\{2,3,5\}\). Charge two for changing pair and one for
+changing row, additively. This is a metric. Every edge
+costs at least one, plus at least one more if it changes
+pair. The three pair cuts imply that at least three units
+of LP mass change pair. Thus the LP value is at least nine,
+attained by \(x^{(3)}\). A Hamiltonian cycle attaining nine
+would use all three within-pair edges and only same-row
+edges between pairs. It would cross the row cut three times,
+which is impossible. The cycle \(1,2,3,5,6,4,1\) costs ten.
+\end{proof}

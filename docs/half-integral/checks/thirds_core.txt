@@ -1,0 +1,3 @@
+two-left 172 vertices, slack in millionths rounded down 57267 78344 43302 31172
+two-right 172 vertices, slack in millionths rounded down 40370 106249 45573 24184
+three 19 vertices, slack in millionths rounded down 55844 106125 39388 18000

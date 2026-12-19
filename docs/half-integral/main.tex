@@ -36,6 +36,11 @@ crossing entries. Both bounds allow arbitrary nesting of tight
 cuts and give polynomial-size distributions with coordinatewise
 guarantees. An example with a unique optimal solution using
 quarters separates the second class from mixtures of the first.
+A separate computer-assisted argument gives \(1.49\) for
+third-integral cycle cuts and certain expansions of a core.
+It handles cuts of value \(8/3\) and tight cuts with thirds.
+On Pritchard's Fibonacci family we obtain the sharp bound
+\(10/9\) by replacing a path and interpolating tour lists.
 A random 2-factor perturbs local spanning-tree marginals. Two
 key estimates concern the parity of adjacent stars and the
 overlap of payments at consecutive cycle nodes. We use
@@ -81,6 +86,17 @@ unit edges and arbitrary proper tight cuts. Finding a half-integral
 optimum when one exists is a separate question. The proof
 does not cover arbitrary fractional optima. The \(4/3\)
 conjecture remains open.
+
+Section~\ref{thirds} gives an independent extension.
+Theorem~\ref{thirdmain} proves \(1.49\) for third-integral
+points built from cycles or from certain supplied core
+distributions by repeated tight splits. It allows both kinds
+of cuts excluded by Theorem~\ref{general}. Its proof uses
+44 inequalities certified by exact rational computation.
+In Section~\ref{fib}, a family of extreme points with cut
+values tending to two shows a limitation of the fixed lower
+bound on parity corrections. Theorem~\ref{fibproof} handles
+this family separately.
 
 \para{Comparison}
 Karlin, Klein and Oveis Gharan \cite{KKO} obtained \(1.49993\)
@@ -1023,6 +1039,8 @@ choose a cheapest member and shortcut an Euler circuit.
 This proves Theorem~\ref{main}. \qed
 
 \input{fractional}
+\input{thirds}
+\input{fibonacci}
 
 \section{What prevents a direct proof of seven fifths?}
 The first obstruction already appears at a single cut.
@@ -1173,7 +1191,11 @@ the three quadratic maxima, all 41 vertices of the terminal
 allocation polytope, and the allocations with the new constants. For the 54-city example we verify the block
 cut inequalities and the full column rank of the 87 support
 variables under the exposing equalities.
-The general proof is independent of the enumeration.
+The proofs of Theorems~\ref{main} and~\ref{general}
+are independent of the enumeration. The separate proof of
+Theorem~\ref{thirdmain} uses the certificates described in
+Section~\ref{thirds}. Theorem~\ref{fibproof} uses eight
+finite tour lists.
 
 \begin{thebibliography}{9}
 \bibitem{GLS} M. Gr\"otschel, L. Lov\'asz and A. Schrijver,
@@ -1196,6 +1218,10 @@ for metric TSP}, \ar{2212.06296}.
 for half-integral TSP}, APPROX/RANDOM 2025, article 21,
 \href{https://doi.org/10.4230/LIPIcs.APPROX/RANDOM.2025.21}{doi:10.4230/LIPIcs.APPROX/RANDOM.2025.21}.
 Full version \ar{2507.17999}.
+\bibitem{Prit} D. A. G. Pritchard,
+\emph{Linear Programming Tools and Approximation Algorithms for
+Combinatorial Optimization}, Ph.D. thesis, University of Waterloo,
+2009, \href{https://dspacemainprd01.lib.uwaterloo.ca/server/api/core/bitstreams/2028eb4e-da24-441d-9677-b347eb48755e/content}{Section~8.4}.
 \bibitem{Sch} A. Schrijver, \emph{Combinatorial Optimization.
 Polyhedra and Efficiency}, Springer, 2003.
 \bibitem{Song} Z. Song, \emph{A sharper explicit bound on the
