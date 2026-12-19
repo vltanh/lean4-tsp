@@ -1,0 +1,5 @@
+order 3 labelled graphs 1 tight cuts 3
+order 4 labelled graphs 6 tight cuts 33
+order 5 labelled graphs 73 tight cuts 575
+order 6 labelled graphs 1500 tight cuts 14940
+order 7 labelled graphs 44925 tight cuts 529305

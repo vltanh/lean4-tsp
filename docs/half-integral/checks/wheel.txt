@@ -1,0 +1,2 @@
+octahedron cities 6 outcomes 270 cuts 31 tight 6 min noninitial reduction 2367/28400
+octahedron with two cycle children cities 8 outcomes 1776 cuts 127 tight 10 min noninitial reduction 2367/28400

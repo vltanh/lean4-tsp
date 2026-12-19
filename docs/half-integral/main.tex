@@ -1,0 +1,886 @@
+\documentclass[reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,needspace}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Two-factor perturbations for half-integral metric TSP},pdfauthor={The-Anh Vu-Le}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\de}{\delta}
+\newcommand{\ar}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\para}[1]{\par\smallskip\noindent\textit{#1.}\enspace}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\sg}{\sigma}
+\newcommand{\od}{\operatorname{odd}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\hor}{\mathcal H}
+\newcommand{\good}{\mathcal G}
+\allowdisplaybreaks[1]
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\title[Two-factor perturbations for half-integral TSP]{Two-factor perturbations for\\half-integral metric TSP}
+\author{The-Anh Vu-Le}
+\date{Research draft, December 18, 2026}
+\subjclass[2020]{Primary 90C27. Secondary 05C85, 05C45}
+\begin{document}
+\begin{abstract}
+We give a proposed coordinatewise bound of \(149/100\) for
+every half-integral point of the symmetric subtour relaxation.
+On a four-regular four-edge-connected multigraph the assertion
+is that the constant vector \(149/200\) dominates a convex
+combination of connected spanning even multigraphs.
+At each degree node of the minimum-cut hierarchy we use a random
+2-factor to perturb the tree marginals to one third and two
+thirds. Prescribed incidence pairs guide the perturbation.
+A separate estimate for two boundary vertices uses the
+correlations of the incoming edges to choose a pairing at the
+contracted exterior. We give rational bounds for redistributing
+the parity correction through arbitrary nested cuts. We also
+exhibit a limitation of the correction used here for reaching
+\(7/5\). The four-thirds conjecture remains open.
+\end{abstract}
+\maketitle
+
+\section{Result and strategy}
+The symmetric subtour polytope on at least three cities is
+given by \(x\ge0\), \(x(\de v)=2\) at every city and
+\(x(\de S)\ge2\) for every nonempty proper shore \(S\).
+A point is half-integral if its entries belong to
+\(\{0,1/2,1\}\). A tour on a support graph is a connected
+spanning multigraph of even degrees. A vector dominates a
+distribution of tours if it bounds the expected multiplicity
+of each edge separately.
+
+\begin{theorem}\label{main}
+For every feasible half-integral point \(x\), the vector
+\(1.49x\) dominates a distribution of tours.
+Consequently, for every nonnegative metric \(c\) there
+is a Hamiltonian cycle of cost at most \(1.49cx\).
+\end{theorem}
+The statement allows arbitrary support degrees compatible
+with the relaxation and arbitrary proper tight cuts, with no
+assumption of extremality or distribution on instances.
+We prove an existence bound. We do not analyze the running
+time of computing the tree laws to a specified accuracy.
+
+\para{Earlier work}
+Karlin, Klein and Oveis Gharan \cite{KKO} used a hierarchy of
+minimum cuts and local random trees to obtain \(1.49993\)
+for half-integral solutions. Gupta et al.\ \cite{G} used
+matroid rounding and matching perturbations to obtain
+\(1.4983\). Klein and Taziki \cite{KT} obtained \(1.49776\)
+by dual charging, with a stronger result under a restriction
+on minimum cuts. Jin, Klein and Williamson \cite{JKW}
+proved \(4/3\) for the cycle-cut class. The hierarchy, use
+of a random connected subgraph, and corrections paid for by
+even endpoints are inherited from this line of work.
+Our changes concern the distribution on a general degree node,
+the use of its exterior pairing, and the accounting at a
+transition from a degree node to a cycle node.
+
+\para{The certificate}
+Replace every positive edge by \(2x_e\) labelled copies.
+The resulting loopless multigraph \(G\) is four-regular and
+four-edge-connected. We work throughout with its individual
+edge labels. We will sample a connected spanning subgraph \(T\)
+with marginals \(1/2\). It will have one cycle. A cut is
+\emph{odd} if it meets \(T\) in an odd number of edges,
+and \emph{tight} if it has four edges in \(G\).
+
+We seek a random real vector \(d\), possibly negative, for which
+\begin{align}
+ d_e&\le1, & \E d_e&\ge t:=.06,\label{means}\\
+ d(\de S)&\le0 &&\text{on every odd tight cut}.\label{odd}
+\end{align}
+All finite decimals in the paper are exact rationals. Put
+\[
+                   y_e=\tfrac14-d_e/12 .
+\]
+An odd tight cut gets at least one under \(y\).
+All other odd cuts have at least six edges and each edge
+receives at least \(1/6\). The join polyhedron theorem
+\cite{Sch} gives, conditionally on the outcome, a distribution
+of joins for the odd-degree set of \(T\) dominated by \(y\).
+Adding the join to \(T\) produces a tour with edge means at most
+\[
+              \tfrac12+\tfrac14-.06/12=.745 .
+\]
+Merging the labels proves the dominance claim. Shortcutting an
+Euler circuit proves the metric claim. The rest of the proof
+constructs \(T\) and certifies \eqref{means}--\eqref{odd}.
+
+\para{Why perturb with a 2-factor?}
+The difficult quantity is the chance that two neighboring
+cuts are both even. If it is too small, reducing the join
+allowance on their common edge may force a compensating
+increase almost every time. A uniform marginal of one half
+on that edge makes the mean count on the six remaining
+incidences exactly three. A count concentrated at three
+would give opposite parities. The 2-factor perturbation moves
+this conditional mean to \(8/3\) or \(10/3\), while keeping
+the overall marginals unchanged. At a boundary of a piece
+we need a second safeguard, since the exterior edges have
+already been sampled. We put the most negatively correlated
+exterior pairs into the prescription of the 2-factor.
+Sections~\ref{boundary}--\ref{cycle} quantify these two
+safeguards and how their savings are spent.
+
+\section{The hierarchy and the sampled subgraph}\label{structure}
+We recall the minimum-cut structure in a form that allows any
+choice of a root city. We include the details to specify precisely
+which pairs may be prescribed. A proper cut has at least two
+vertices on each side.
+
+\begin{lemma}\label{hier}
+Start with a root city and a placeholder joined by four labelled
+edges. Expand placeholders, retaining the four incoming incidences
+at each expansion. Each expansion has one of the following forms.
+\begin{enumerate}
+\item A \emph{degree node} uses a simple four-regular graph \(B\)
+with no proper cut of size less than six. Delete its exterior
+vertex \(r\), attach the incoming edges in the four vacated
+positions, and take the vertices of \(K=B-r\) as the children.
+\item A \emph{cycle node} has a chain of at least two children.
+Consecutive children are joined by a pair of edges. The four
+incoming edges are in two groups of two, one at each end.
+\end{enumerate}
+Every \(G\) above has such a construction. When a cycle child
+of a cycle node is expanded, the two new groups each contain
+one incidence from each of the two old pairs.
+Every tight shore avoiding the root is a placeholder set
+(including singletons) or an interval of children at a cycle node.
+\end{lemma}
+
+\begin{proof}
+Split along a proper tight cut, contracting either side to a
+single marker vertex in the opposite piece, keeping the
+bijection of the four exposed incidences. Both contractions are
+four-regular and four-edge-connected and have fewer vertices.
+Continue until there is no proper tight cut. Equivalently this
+produces a tree of pieces, with each tree edge identifying
+two marker vertices to be deleted and their incidences matched.
+This description follows by induction, assigning an existing
+marker to the subpiece that contains it at each split.
+Each side of every interface contains original vertices.
+A terminal piece of order at least four must be simple, since
+two parallel edges give a proper cut of size at most four.
+At order three it is a doubled triangle. The order-two case
+is the initial four-edge bundle.
+
+View a doubled triangle as a doubled cycle. Whenever two
+adjacent doubled cycles identify the two incidence pairs
+at their markers without crossing them, merge them. Removing
+one vertex of each cycle and joining the two paths gives
+another doubled cycle. After all mergers adjacent cycle
+pieces have the stated crossing property. Root the tree at
+the piece containing the chosen city, using that city as
+the exterior of the first expansion.
+
+Here is a verification that no tight cuts are lost. In either
+shore of an interface, every nontrivial internal cut has size
+at least two, by adding the two corresponding cut bounds in
+\(G\) and subtracting the four exterior edges. Equality requires
+two exterior ends on each side. The same observation applies
+to any rooted subpiece with its four exterior ends.
+We claim an internal two-edge cut is possible only in a
+cycle node, and separates its two exterior groups intact.
+Prove this from the inside out, rooting the piece tree in
+either direction as needed. If no child is split the assertion
+follows from the doubled path, or from the absence of proper
+four-edge cuts in \(B\) (both shores need two exterior ends
+and each child has at most one in a degree node).
+If a child is split, it consumes both cut edges. By induction
+it is a cycle child separating its own groups. At a cycle
+parent this splits the two links to an adjacent intact child,
+which would give another crossing edge. At a degree parent
+all the other children remain connected upon removal of the
+split child \(v\). Indeed \(B-\{r,v\}\) is connected, since
+otherwise two components would use all eight available
+incidences, each giving a four-edge cut. Each would have
+to be a singleton, impossible by simplicity. Thus at least
+three incidences of the split child go to the same side,
+again impossible.
+
+If a tight cut crosses an interface, it uses two internal
+edges in each shore and no interface edge. The claim forces
+aligned incidence groups of two adjacent cycle pieces,
+contrary to the mergers. Hence any tight shore avoiding
+the root is a union of children of its smallest containing
+node, or is itself a node. The degree and cycle quotients
+now give the assertion.
+\end{proof}
+
+At the initial bundle select a uniform two-element subset.
+At each cycle node take one fair edge from each new pair,
+independently. At each degree node take a spanning tree of
+\(K\) with the law below. These local samples are independent
+across nodes. Parameters of a law may depend on previously
+specified \emph{distributions}, never on their realized samples.
+Replacing a placeholder by a connected tree preserves
+connectivity and the number of independent cycles, proving
+the assertion about \(T\). A newly introduced edge is called
+horizontal at its node. The terms incoming and horizontal
+always refer to the node currently being considered.
+
+\section{Tree laws at degree nodes}\label{law}
+At each vertex of \(B\) we can prescribe one partition of the
+four incidences into two pairs. At a child that is itself a
+cycle node use its two incoming groups. At \(r\) the choice
+will be made in Section~\ref{boundary}. Other prescriptions
+are arbitrary.
+
+\begin{lemma}\label{factor}
+There is a random 2-factor \(F\) of \(B\) with edge marginals
+\(1/2\), such that at every vertex the probability of selecting
+one edge from each prescribed pair is at least \(2/3\).
+\end{lemma}
+\begin{proof}
+Trace the circuits of the pairing, continuing along the paired
+incidence at each step. Make a multigraph with one vertex per
+circuit and one edge per original vertex joining its two visits,
+possibly a loop. It is connected and has no bridge. Indeed a
+bridge would disconnect \(B\) upon deleting the corresponding
+vertex, impossible since each remaining component needs at
+least four edges to that vertex. The degree of a circuit vertex
+is the length of its circuit. Let \(Q\) be the odd-degree set
+in this auxiliary graph. Every \(Q\)-odd cut is odd and hence
+has at least three edges. By the join theorem the constant
+third dominates a random \(Q\)-join. We may use subsets as
+joins by reducing multiplicities modulo two.
+
+Leave the original vertices of the join unsplit. Split all
+others according to their pairings. The resulting components
+are unions of circuits joined at the unsplit vertices, and
+each contains an even number of odd circuits by the join
+condition. Each therefore has an even number of edges.
+Color an Euler circuit alternately in each component, with
+a fair starting color. Selecting the first color gives a
+2-factor after undoing the splits, and every split vertex
+satisfies its prescription.
+\end{proof}
+
+Except for \(B=K_5\), choose \(F\) as in Lemma~\ref{factor}
+and on all of \(B\) put
+\[
+             w_e=(1+\ind_{e\in F})/3.
+\]
+Conditionally on \(F\) sample a determinantal spanning tree of
+\(K\) with marginals \(w\) on its edges. Indeed the weighted
+degree at each vertex of \(B\) is two, so the internal mass
+on \(K\) is \(|V(K)|-1\). On any subset \(U\subsetneq V(K)\)
+of size at least two the number of internal edges is at most
+\(2|U|-3\), at most \(|U|\) of them in \(F\). Thus the
+internal mass is at most \(|U|-1\) as required by the
+spanning-tree theorem \cite{Sch}. Averaging gives unconditional
+marginals \(1/2\). In the exception use the uniform tree of
+\(K_4\), also with marginals \(1/2\).
+
+For completeness, in the relative interior of the tree
+polytope the maximum entropy law at given marginals is
+proportional to a product of positive edge weights. A feasible
+positive law exists by mixing with a small uniform component,
+and the entropy derivative at zero forces the maximizer to
+be positive. Lagrange multipliers give the product form.
+For the reduced weighted incidence matrix \(W\), with columns
+scaled by square roots of those weights, the matrix-tree
+theorem gives the joint generating function
+\[
+ \E\prod_{e\in T\cap E(K)} z_e =
+ \det(I+(Z-I)P),\qquad
+ P=W^\top(WW^\top)^{-1}W,\qquad Z=\operatorname{diag}(z_e).
+\]
+This statement concerns the conditional tree law. At a
+boundary point take limits of interior marginals and a
+convergent subsequence of the projection matrices.
+For a subset \(J\) of horizontal edges the conditional count
+is thus a sum of independent Bernoulli variables with parameters
+the eigenvalues of \(P_J\), the principal submatrix. In particular
+the parity sign has expectation \(\det(I-2P_J)\).
+The joint inclusion probability of two distinct edges \(i,j\)
+is \(w_iw_j-P_{ij}^2\).
+
+\section{Parity estimates}\label{boundary}
+For any set of labels write
+\(\sg(J)=\E(-1)^{|J\cap T|}\), unconditionally unless indicated.
+In a degree node call a child a terminal if it has an incoming
+edge, and ordinary otherwise. There are exactly four terminals.
+Write \(E_v\) for the event that the full four-edge cut of
+child \(v\) is even in \(T\). At a child with prescribed pairs
+\(A,B'\), let \(G_v\) be the event that both have odd count
+and \(H_v\) the event that both have even count. These events
+partition \(E_v\). We use the constants
+\[
+                  b=7/27,\qquad h=13/54,\qquad L=.56 .
+\]
+
+\begin{lemma}\label{stars}
+At an ordinary child \(\pr(E_v)\ge13/27\).
+At a terminal \(\pr(E_v)=1/2\), and conditionally on all
+incoming choices its probability of being odd is at most
+\(23/36\). At any child \(\pr(G_v)\ge b\) and each prescribed
+pair has odd probability at least \(1/2\). At a terminal
+\(\pr(H_v)\le h\).
+\end{lemma}
+\begin{proof}
+For an ordinary star the conditional count has mean two and
+is positive. One Bernoulli parameter is one, and the other
+three sum to one. Its parity sign is at least \(-1/27\),
+since a negative product requires all three remaining
+parameters to be below a half and the arithmetic-geometric
+mean inequality applies. The incoming bit at a terminal is
+fair and independent of the local tree, giving sign zero.
+For its three horizontal incidences one parameter is one
+and the other two have sum \(s=1-w_{rv}\), equally likely
+\(1/3\) and \(2/3\). The conditional odd probability is between
+\(1-s\) and \(1-s+s^2/2\). Averaging gives the interval
+\([1/2,23/36]\), which proves the conditional assertion for
+either value of the incoming bit.
+
+For a prescribed pair of horizontal edges \(i,j\),
+\(\pr(i,j\in F)\le1/6\), by the half marginals and
+Lemma~\ref{factor}. Consequently
+\[
+ \sg(\{i,j\})\le
+ \E[(1-2w_i)(1-2w_j)]
+ =-1/9+(4/9)\pr(i,j\in F)\le-1/27.
+\]
+A mixed pair at a terminal has sign zero by independence.
+Thus one can guarantee only \(1/2\) on an arbitrary prescribed
+pair, a distinction used in \eqref{beta}.
+For an ordinary vertex expand the two odd indicators to get
+\(\pr(G_v)=(1-\sg(A)-\sg(B')+\sg(\de v))/4\ge b\).
+At a terminal the entirely horizontal pair has odd probability
+at least \(2b\), and, conditionally on the tree, the other
+pair has a fair parity. This gives \(\pr(G_v)\ge b\) and
+\(\pr(H_v)\le1/2-b=h\).
+For \(K_4\) there are 16 trees. The degree of a fixed vertex
+is one, two, three in respectively 9, 6, 1 trees, so its
+internal odd probability is \(5/8\). Two adjacent edges occur
+together in three trees and their pair is odd with probability
+\(5/8\). Thus \(\pr(G_v)=5/16\) and \(\pr(H_v)=3/16\).
+\end{proof}
+
+In the next estimate, let \(\lambda_i\) denote the eigenvalues
+of \(P_J\). For the real symmetric contraction \(I-2P_J\), if exactly
+\(j\) eigenvalues of \(P_J\) exceed \(1/2\), the absolute
+determinant is the product of \(1-2a_i\), where
+\(a_i=\min(\lambda_i,1-\lambda_i)\).
+If the trace exceeds \(j\), the sum of \(a_i\) among the
+\(|J|-j\) lower parameters is at least the excess.
+If smaller, the sum among the \(j\) upper parameters is at
+least the deficit. Applying the arithmetic-geometric mean
+inequality on that group gives the bounds below.
+
+\begin{lemma}\label{pairs}
+For a horizontal edge \(uv\), the probability of \(E_u E_v\)
+is at least
+\begin{enumerate}
+\item \(.09\) for two ordinary children,
+\item \(h\) for one ordinary child and one terminal,
+\item \(.0925\) for two terminals with the exterior prescription
+specified below. If their incoming bits are independent,
+the probability in the third case is \(1/4\).
+\end{enumerate}
+In the \(K_5\) exception the probability is always \(1/4\).
+\end{lemma}
+\begin{proof}
+For two ordinary children, remove \(uv\) from the two stars.
+The remaining six edges have conditional mean \(4-2w_{uv}\),
+either \(8/3\) or \(10/3\). Their sign is at least
+\(-(7/9)^3\). Indeed a negative determinant requires one,
+three or five upper parameters. For three use the deficit
+or excess of \(1/3\) on a group of three. For one or five
+the discrepancy is at least \(5/3\) on a group of five,
+giving at most \((1/3)^5\) in absolute value.
+Expanding the two even indicators gives the lower bound
+\((1-2/27-(7/9)^3)/4>.09\). With one terminal the fresh
+incoming bit, independent of the tree, gives exactly half
+the ordinary even probability.
+
+For two terminals let \(a,c\) be the incoming labels and
+\(J\) the four horizontal edges left on removing \(uv\)
+from their two horizontal stars. Then
+\begin{equation}\label{two}
+             \pr(E_u E_v)=
+              (1+\sg(\{a,c\})\sg(J))/4 .
+\end{equation}
+We call an incoming pair exceptional when its sign is less
+than \(-.63\). All incoming pair signs are at most \(1/9\),
+and the exceptional pairs form a matching. To verify this,
+labels from different sampling nodes are independent.
+The initial two-of-four choice gives pair sign \(-1/3\).
+In a cycle node only companions have a nonzero pair sign,
+namely \(-1\), and in \(K_4\) the off-diagonal correlations
+have nonpositive sign by the determinantal formula for
+parity on a pair. For any fixed label \(i\) from another degree
+node, its pair sign with a second such label \(j\) from that
+node is
+\[
+ \E[(1-2w_i)(1-2w_j)-4P_{ij}^2]\le1/9 .
+\]
+Over at most three other labels the sum of the negative parts
+is at most \(3/9+8/9=11/9\) by the projection identity
+\(\sum_{j\ne i}P_{ij}^2=w_i(1-w_i)=2/9\).
+This is less than \(2(.63)\). In \(K_4\) the analogous sum
+is at most one. This proves the assertion on incoming pairs.
+
+At \(r\) prescribe a partition including all exceptional pairs,
+completing it arbitrarily. This is possible by the matching
+property. The choice depends only on laws of earlier nodes,
+so there is no conditioning of the tree on realized incoming
+bits. For a nonexceptional pair, \eqref{two} already gives
+\((1-.63)/4=.0925\). For an exceptional pair the two
+corresponding root edges have different \(F\)-indicators with
+probability at least \(2/3\). On that event the conditional
+mean of the count on \(J\) is
+\[
+          4-w_{ru}-w_{rv}-2w_{uv}\in\{5/3,7/3\}.
+\]
+The conditional sign is at most \(4/9\). Indeed with two
+upper parameters use the discrepancy \(1/3\) on a group of
+two. With zero or four use a discrepancy at least \(5/3\)
+on a group of four, and a negative sign needs no bound.
+Hence \(\sg(J)\le1/3+(2/3)(4/9)=17/27\).
+Equation~\eqref{two} now gives \(5/54>.0925\).
+For the uniform tree of \(K_4\), the two internal degrees have
+the same parity in eight of the sixteen trees, giving
+\(\sg(J)=0\). This finishes the proof.
+\end{proof}
+
+\section{Assigning the reductions}\label{red}
+Write \(D\) for a label introduced at a degree node or at
+the initial bundle and \(C\) for one introduced at a cycle
+node. A terminal has type \(D\) or \(C\) according to its
+unique incoming label. Companions are the two labels in a
+single new link pair of a cycle node, even if their ends
+have subsequently been expanded.
+
+We specify a preliminary reduction \(R_e\in[0,1]\) when
+each label is introduced. The final value \(d_e\) is this
+reduction minus payments made at its own node. Every later
+calculation of payments uses the preliminary values on incoming
+labels, so negative adjustments never create new obligations.
+The four initial labels have \(d_e=R_e=t\).
+
+\para{Degree nodes}
+For each horizontal edge choose \(R_e\) supported on
+\(E_u E_v\) with the following exact means.
+The \(K_5\) row takes precedence.
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+Endpoints or case & \(\E R_e\)\\
+\midrule
+\(K_5\) & .147\\
+Two ordinary & .09\\
+One ordinary and one terminal & .134\\
+Two terminals, both type \(D\) & .0925\\
+Two terminals with companion incoming labels & .0925\\
+Remaining two-terminal edges & .14\\
+\bottomrule
+\end{tabular}
+\end{center}
+Except for the mixed ordinary-terminal row take a constant
+multiple of the indicated event. Lemma~\ref{pairs} makes
+these choices possible. In the last row one incoming label
+is of type \(C\), and its fair coin is independent of the
+other incoming bit. Thus \(R_e\le L\) in that row.
+In \(K_5\) we have \(R_e\le.588\).
+
+For an ordinary child \(u\) adjacent to a terminal \(v\)
+also require
+\begin{equation}\label{prioritize}
+ R_e\le L,\qquad \E[R_e\ind_{H_u}]\le .09 .
+\end{equation}
+Fill the target mean first on \(G_u E_v\) up to the cap
+\(L\), then on \(H_u E_v\) up to the same cap, using constants
+on these two events. The total capacity is at least
+\(Lh>.134\), and the first event offers at least
+\(Lb/2\), by independence of the incoming bit. This leaves
+at most \(.134-Lb/2<.09\) for the second event.
+
+\para{Cycle nodes}
+Denote the incoming groups by \(A,B'\), and let \(G_*\)
+be the event that both have odd count. For each cycle node
+let \(j\) be the number of consecutive cycle ancestors
+immediately above it, stopping at the first degree node or
+the initial bundle. Define
+\begin{equation}\label{beta}
+ \beta_0=b,\qquad \beta_1=.24,\qquad
+ \beta_j=.25\quad(j\ge2).
+\end{equation}
+Choose a common zero-one reduction \(U\) for every horizontal
+edge of the chain, by thinning \(G_*\) to probability
+\(\beta_j\) with an independent coin. In particular this
+value is independent of all new link choices at its own node.
+
+We verify that the thinning is possible. At \(j=0\) use
+Lemma~\ref{stars}, or probability \(2/3\) at the initial
+bundle. At an interior child of a cycle node the two old
+link pairs are independent and each has one chosen edge.
+The crossing rule gives probability \(1/2\) for \(G_*\).
+At an end child one old pair is a fresh link pair and the
+other is an incoming group of its parent. Thus the probability
+is half the odd probability of that incoming group. Every
+such group has odd probability at least \(1/2\). This follows
+first from Lemma~\ref{stars} or the initial bundle and then
+from the crossing rule, since each crossed group includes
+a fresh fair bit independent of its other bit.
+In particular we only use \(1/4\) as the general lower
+bound below the first cycle node.
+
+\section{Paying at degree nodes}\label{pay}
+An ordinary child needs no payment since every incident
+horizontal reduction is zero if its cut is odd.
+For a terminal \(v\) with incoming edge \(i\), set
+\[
+                         M_v=R_i\ind_{E_v^c}.
+\]
+Distribute this amount in fixed nonnegative proportions
+among its three horizontal edges. Subtract both endpoint
+payments from each horizontal \(R_e\) to obtain \(d_e\).
+This gives \eqref{odd} at every odd child, since \(d_i\le R_i\).
+We prove that the distribution can be made with
+\(\E d_e\ge t\) on every horizontal edge.
+
+For type \(D\), Lemma~\ref{stars} gives
+\[
+              \E M_v\le (.147)(23/36)<.094 .
+\]
+For type \(C\), \(R_i\) is independent of the fair bit of
+\(i\) and of the horizontal tree. Thus
+\(\E M_v\le b/2=7/54\).
+Reserve \(t\) from each horizontal mean in the table.
+We can allocate the remainder as follows. A terminal can
+use .074 on each edge to an ordinary child. On a
+terminal-terminal edge the two ends can each use half the
+remainder, namely .01625 or .04 outside \(K_5\).
+
+\begin{itemize}
+\item In \(K_5\), divide each payment equally among the
+three edges. The two ends together use at most \(b/3\),
+and \(.147-b/3>t\).
+\item A terminal with at most one terminal neighbor can use
+only its ordinary neighbors, since \(2(.074)>b/2\).
+\item With exactly two terminal neighbors, a type \(D\)
+terminal has capacity at least \(.074+2(.01625)>.094\).
+A type \(C\) terminal has at most one companion neighbor.
+Its capacity is at least \(.074+.01625+.04>b/2\).
+\item Outside \(K_5\) the four terminals induce no triangle.
+Three mutually adjacent terminals together with the root
+would give four edges leaving four vertices, impossible unless
+there is only one other vertex. Hence if a terminal has
+three terminal neighbors they have no other terminal neighbor
+and need none of their shared edges. Use the full remainders
+there. For type \(D\) this gives at least \(3(.0325)>.094\),
+and for type \(C\) at least \(.0325+2(.08)>b/2\).
+\end{itemize}
+The allocations are simultaneous, since every shared edge is
+either divided equally or given to a single end with the
+other end using none. Choose proportions proportional to
+the allocated capacities, ignoring unused capacity.
+This proves \eqref{means} at degree nodes.
+
+\section{Paying at cycle nodes}\label{cycle}
+At a cycle node let \(A,B'\) denote its incoming pairs as
+above. Call a pair even or odd according to its count in
+\(T\). Put
+\[
+ M=\max\{R(A)\ind_{A\text{ even}},
+                 R(B')\ind_{B'\text{ even}}\},\qquad
+                    d_e=U-M/2
+\]
+on every horizontal edge of that chain.
+An interval with a fresh link pair at each end is even.
+A proper interval with an incoming group at one end is odd
+exactly when that group is even. In this case \(U=0\), and
+the payment on the fresh pair covers the entire incoming
+reduction. The cut of the whole node was treated when it
+was introduced. This proves \eqref{odd} at all remaining
+tight cuts by Lemma~\ref{hier}. It remains to prove
+\begin{equation}\label{target}
+                     \beta_j-\E M/2\ge t .
+\end{equation}
+
+\subsection{First cycle below a degree node}
+Here \(j=0\). At the initial bundle \(M/2\le t\), which
+suffices. If the placeholder was an ordinary child, all four
+incoming reductions vanish unless its cut was even. Hence
+a loss is possible only on \(H_v\). By \eqref{prioritize}
+and the ordinary-ordinary row, \(\E M/2\le 2(.09)\).
+
+For a terminal \(v\) write its incoming groups at the cycle
+expansion as
+\[
+                       (i,f),\qquad (g,k).
+\]
+Here \(i\) is the older label coming into the degree node,
+and \(f,g,k\) are horizontal there. Write \(V=R_i\).
+The bit of \(f\) is fair and independent of the earlier
+choices, so
+\begin{equation}\label{old}
+      \E[V\ind_{(i,f)\text{ even}}]=\E V/2 .
+\end{equation}
+Each of the three horizontal reductions is zero
+unless \(E_v\) occurs. They therefore contribute to \(M\)
+only on \(H_v\).
+
+In the \(K_5\) exception each horizontal reduction is at most
+.588. By \eqref{old} and Lemma~\ref{stars},
+\[
+             \E M/2\le b/4+.588(3/16)< b-t.
+\]
+
+\para{A type D terminal outside the exception}
+Here \(\E V\le.147\).
+If at least two of \(f,g,k\) go to type \(D\) terminals,
+use the sum of their means and the largest remaining mean.
+By \eqref{old},
+\[
+ \E M/2\le .147/4+(2(.0925)+.14)/2=.19925
+            < b-t .
+\]
+Otherwise at most one horizontal reduction can exceed \(L\).
+For that edge \(w\), the excess above \(L\) is bounded by
+\((1-L)R_w\) with \(\E R_w=.0925\). Use zero excess
+if there is no such edge. After capping, either pair contains
+at most \(2L\) in horizontal reductions on \(H_v\).
+Thus
+\[
+       \E M/2\le .147/4+Lh+(1-L)(.0925)/2 < b-t .
+\]
+
+\para{A type C terminal outside the exception}
+Write \(u=\E V\le b\). The older reduction \(V\) is a
+zero-one variable independent of the bit on \(i\) and of the
+current horizontal tree. There is at most one exceptional
+horizontal reduction \(R_w\) exceeding the cap \(L\), namely
+on an edge to the terminal with the companion of \(i\).
+Such a reduction, if present, is a constant times the
+indicator that both terminal cuts are even. Thus it depends
+only on the horizontal tree and the fair choice in the
+companion pair. In particular \(R_w\) is independent of
+\(V\). This assertion is not needed for the other horizontal
+reductions.
+
+Cap the three horizontal reductions at \(L\). On \(H_v\)
+the resulting maximum is at most \(2L\) if \(V=0\)
+and at most \(1+L\) if \(V=1\). Off \(H_v\) only the
+older label can contribute. Hence the capped maximum is
+bounded everywhere by
+\[
+       V\ind_{(i,f)\text{ even}}+
+                       (2L-LV)\ind_{H_v}.
+\]
+If \(w=f\), restoring its excess requires an additional
+term only for \(V=1\), since \(1\le2L\).
+If \(w\) belongs to the other pair, this requires a term
+only for \(V=0\), since \(1+L\) already covers that pair
+when \(V=1\). In either case bound the extra term by
+\((1-L)R_w\) on the indicated event. Independence,
+\(u<1/2\) and \eqref{old} give
+\[
+ \E M/2\le u/4+Lh(1-u/2)+(1-L)(1-u)(.0925)/2 .
+\]
+The right side is increasing in \(u\). At \(u=b\),
+subtracting it from \(b\) gives \(45221/729000>.06\).
+This proves \eqref{target} for every first cycle.
+
+\subsection{Consecutive cycle nodes}
+Let \(j\ge1\). At an interior child of the previous chain
+there are two fresh pairs of independent choices, each with
+exactly one selected edge. The two new groups have the same
+parity. Both are even with probability \(1/2\), independently
+of the previous common reduction. Consequently
+\(\E M/2=\beta_{j-1}/2\), which suffices.
+
+At an end child the new groups have the form
+\((a,f),(c,g)\), where \((f,g)\) is a fresh companion pair
+of the previous node and \((a,c)\) one of its incoming groups.
+The common reduction on \(f,g\) can be positive only when
+\((a,c)\) is odd, in which case the two new parities are equal.
+Condition on the choices above the previous node and its
+reduction coin. The fair choice of \(f\) or \(g\) remains
+independent. Thus the common reduction contributes at most
+\(\beta_{j-1}/2\) in expectation to the maximum, counting it
+only once. Each of \(R_a,R_c\) can contribute only with
+conditional probability \(1/2\). It follows that
+\[
+           \E M/2\le(\beta_{j-1}+\E R_a+\E R_c)/4 .
+\]
+When \(j=1\) at least one of \(a,c\) was introduced at a
+degree node or the initial bundle. When \(j\ge3\) at least
+one was introduced at the cycle node two steps above.
+The following bounds prove \eqref{target}.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+\(j\)&\(\beta_j\)&Upper bound for \(\E M/2\)\\
+\midrule
+1& .24 & \((2b+.147)/4\)\\
+2& .25 & \((.24+2b)/4\)\\
+\(\ge3\)& .25 & \((.25+.25+b)/4\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus \eqref{means} and \eqref{odd} hold throughout the
+hierarchy. This finishes the proof of Theorem~\ref{main}. \qed
+
+\section{What prevents a direct proof of seven fifths?}
+The first obstruction already appears at a single cut.
+
+\begin{proposition}\label{limit}
+Suppose a four-edge cut has mean two in a sampled connected
+subgraph and is odd with probability \(p\). If a fractional
+parity correction is required to be at least \(1/6\) on
+every labelled edge in every outcome, the expected sum
+of the subgraph and correction across this cut is at least
+\(2+2/3+p/3\). Thus a certificate of this form with a uniform
+ratio \(\rho\) requires \(\rho\ge4/3+p/6\).
+\end{proposition}
+\begin{proof}
+The correction must pay one on odd outcomes and at least
+\(4/6\) otherwise. The original fractional cut has value two.
+\end{proof}
+
+At each terminal of a degree node in the construction the odd
+probability is exactly \(1/2\), giving \(17/12>7/5\).
+Such a node already occurs for \(K_5\) with all values one
+half. Even summing over all edges of a cut cannot overcome
+this limitation of the fixed lower bound. This is not a
+lower bound on the cost of a minimum join, on the cost
+after shortcutting, or on the integrality gap.
+
+\subsection{An exact obstruction even after separating six-edge cuts}
+Reducing the floor to \(1/8\) would permit one to check only
+cuts of size four and six. The next example rules out this
+strategy for \(7/5\) with the present sampling law. It also
+rules out every fixed positive floor for \(4/3\) with that law.
+
+\begin{proposition}\label{ex}
+For the specified rooted hierarchy of an eight-city instance
+there is a set of twelve labels of price one, the rest of
+price zero, for which the minimum expected price of \(T+y\)
+divided by the fractional price equals
+\[
+                         \frac43+\frac{2f}{3}
+\]
+for every \(0\le f\le1/4\). Here \(y\) may depend arbitrarily
+on the outcome and is required only to cover all odd cuts and
+to satisfy \(y_e\ge f\). In particular a coordinatewise proof
+of \(7/5\) using this law requires \(f\le1/10\).
+\end{proposition}
+\begin{proof}
+Start with labels \(0,1,2,3\) between the root and \(X\).
+In the table replace each named placeholder \(S\) by children
+\(S0,S1\), in the indicated order, with the displayed incoming
+groups and new links.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+\(S\)&to \(S0\)&to \(S1\)&new links\\
+\midrule
+\(X\)&0,1&2,3&4,5\\
+\(X0\)&0,4&1,5&6,7\\
+\(X00\)&0,7&4,6&8,9\\
+\(X000\)&0,8&7,9&10,11\\
+\(X0000\)&0,10&8,11&12,13\\
+\(X0001\)&7,11&9,10&14,15\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are crossed expansions. Each preserves four-edge
+connectivity. Indeed a cut separating the two new children
+pays two on the new links. If the rest is split it pays at
+least two more by the internal cut bound in
+Lemma~\ref{hier}, and otherwise it pays the two incoming
+edges at one child.
+
+Give labels \(1,2,3,5\) price zero and contract them for
+the price calculation. They connect the root, \(X1\) and
+\(X01\) into one vertex \(W\). Put
+\[
+ (A,B,C,D,V)=(X00000,X00001,X00010,X00011,X001).
+\]
+The priced quotient is a complete bipartite graph with parts
+\(\{A,C,V\}\) and \(\{B,D,W\}\), with the matching
+\(AB,CD,VW\) doubled. Its fractional price is six.
+
+Let \(l,r'\) count vertices of odd sampled degree in the
+two parts, taking the cut of the entire block for \(W\).
+Their joint probabilities, indexed from zero to three, are
+\[
+ \frac1{32}\begin{pmatrix}
+ 2&0&2&0\\
+ 0&6&0&6\\
+ 6&0&6&0\\
+ 0&2&0&2
+ \end{pmatrix}.
+\]
+To verify, use the five independent fair indicators
+\(x,y,z,u,v\) on labels \(0,4,6,8,10\). Each doubled pair
+\(AB,CD\) supplies one chosen edge. In the order
+\(A,C,V,B,D,W\) the degree parities are the following
+expressions reduced modulo two.
+\[
+ (1+x+v,\ 3-z-v,\ 1+y+z,\quad
+           2+u-v,\ 2-u+v,\ 1+x+y).
+\]
+Summing over the 32 words gives \(\E\max(l,r')=2\).
+
+After reserving \(f\) per label, every odd vertex cut of
+the quotient requires \(1-4f\) more. The cuts in each part
+are edge-disjoint. Thus the price of the correction is at least
+\(12f+(1-4f)\max(l,r')\). Equality is possible. Match odd
+vertices on opposite sides, then pair any remaining odd
+vertices on the same side using paths of length two. This
+is a join of size \(\max(l,r')\). Put \(1-4f\) times
+this join above the floor on the priced labels. Every odd
+cut of whole blocks has at least four edges and the join
+crosses it. Give each free label value one to cover cuts
+inside \(W\). Adding the mean sampled price six and dividing
+by six gives the stated result.
+\end{proof}
+
+These prices are a separating test for the coordinatewise
+certificate. They give no lower bound of this size on a
+metric integrality gap. In fact the quotient has a Hamiltonian
+cycle of price six. A proof aiming for \(7/5\) can change the
+sampling law or allow nonuniform corrections that also take
+account of eight-edge cuts.
+
+\section{Checks on the argument}
+All displayed estimates are proved above. The accompanying
+scripts check rational inequalities and finite examples.
+The smallest slack in the first-cycle calculation is
+\(1/108000\), in the type \(D\) case with at least two
+type \(D\) neighbors. The terminal allocation check includes
+all triangle-free graphs on the four terminals and all choices
+of types and companion matchings. Additional tests enumerate
+complete sampling outcomes and cuts of small instances, including
+a nonuniform tree law on the octahedral degree piece.
+They are diagnostics and are not used to infer the theorem
+from a finite set of graph orders.
+
+\begin{thebibliography}{9}
+\bibitem{G} A. Gupta, E. Lee, J. Li, M. Mucha, H. Newman
+and S. Sarkar, \emph{Matroid-based TSP rounding for
+half-integral solutions}, Math. Program.,
+\href{https://doi.org/10.1007/s10107-024-02065-4}{doi:10.1007/s10107-024-02065-4}.
+\bibitem{JKW} B. Jin, N. Klein and D. P. Williamson,
+\emph{A \(4/3\)-approximation algorithm for half-integral
+cycle cut instances of the TSP}, \ar{2211.04639}.
+\bibitem{KKO} A. R. Karlin, N. Klein and S. Oveis Gharan,
+\emph{An improved approximation algorithm for TSP in the
+half integral case}, \ar{1908.00227}.
+\bibitem{KT} N. Klein and M. Taziki, \emph{Dual charging
+for half-integral TSP}, APPROX/RANDOM 2025, article 21,
+\ar{2507.17999}.
+\bibitem{Sch} A. Schrijver, \emph{Combinatorial Optimization.
+Polyhedra and Efficiency}, Springer, 2003.
+\end{thebibliography}
+\end{document}
