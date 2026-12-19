@@ -1,0 +1,55 @@
+# Why the half-integral assumption matters
+
+The theorem quantifies over all feasible **half-integral** subtour points. The metric and the pattern of tight cuts are arbitrary. For an LP gap bound on a given metric, one needs control relative to the optimal LP value.
+
+There are two obstacles to applying this proof to a general optimum.
+
+1. The proof creates $2x_e$ labelled copies of each edge. This gives degree four and exactly four labels on each tight cut. A coordinate of $1/3$ would call for $2/3$ of a copy. Clearing a larger denominator changes the degree, the sizes of the minimum cuts and the local probability estimates.
+2. Changing the LP solution can increase its cost. Even replacing an optimum by a mixture of feasible half-integral points can lose more than the improvement from $1.49$ to $1.48996$.
+
+The following small metric makes the second issue explicit. The [exact check](checks/scope.py) uses only integer and rational arithmetic.
+
+## Nine cities
+
+Use vertices 0 through 8. Write 06 for the undirected edge between 0 and 6. Set
+
+| Set | Edges or vertices |
+| --- | --- |
+| $U$ | 06, 07, 14, 28, 35 |
+| $A$ | 12, 13, 17, 46, 56, 68 |
+| $B$ | 27, 38, 45 |
+| $S$ | vertices 1, 3, 4, 5 |
+
+Let $H=U\cup A\cup B$. On the complete graph set
+
+$$
+c_e=5+\mathbf 1_{e\notin H}+\mathbf 1_{e\in\delta S}-\mathbf 1_{e\in U}.
+$$
+
+All off-diagonal costs are between 4 and 7, so the strict triangle inequalities hold. Take $x$ to be 1 on $U$, $1/3$ on $A$, $2/3$ on $B$ and zero elsewhere. The checker verifies the degrees and all 255 nontrivial cuts up to complementation.
+
+## Why the optimum is unique
+
+Any feasible $z$ has total mass 9, all entries at most 1 by the two-vertex cuts, and $z(\delta S)\ge 2$. Hence
+
+$$
+c\cdot z=45+z(E\setminus H)+z(\delta S)-z(U)\ge 45+2-5=42.
+$$
+
+The point $x$ attains 42. Equality forces all entries outside $H$ to vanish, all entries on $U$ to be 1, and the cut of $S$ to be tight. Put $t=z_{12}$. The degree equations successively at 2, 7, 1, 3, 8 and 6, followed by 4 and 5, give
+
+$$
+z_{17}=z_{46}=z_{56}=t,\qquad z_{27}=z_{45}=1-t,
+$$
+
+$$
+z_{13}=z_{68}=1-2t,\qquad z_{38}=2t.
+$$
+
+The cut of $S$ now has value $6t$, forcing $t=1/3$. This proves uniqueness. In particular $x$ cannot be an average of feasible half-integral points, since every term of positive weight would have to be optimal.
+
+## The cost of switching solutions
+
+Costs are integral, so the objective of a half-integral point is a multiple of $1/2$. The best such objective is at least $42.5$ by uniqueness. Equality is attained by putting 1 on $U$, half on 13, 17, 25, 27, 38, 45, 46, 68 and zero elsewhere. The checker verifies all cuts for this point too.
+
+The bound obtained by substituting the cheapest half-integral point is $1.48996\cdot42.5=63.3233$. The desired general guarantee here is $1.49\cdot42=62.58$. The substitution alone therefore does not prove the desired guarantee. The actual tour 0–6–1–4–5–3–8–2–7–0 costs 43, which is optimal by integrality and uniqueness of the fractional optimum. This instance only rules out that transfer argument. It easily satisfies the proposed general bound.

@@ -1,36 +1,50 @@
 # Two-factor perturbations for half-integral metric TSP
 
-Research draft dated December 18, 2026. See main.pdf or main.tex.
+[Manuscript](main.pdf) · [LaTeX source](main.tex) · [Nine-city example](scope.md) · [Exact checks](checks/)
 
-## Claim and limitations
+**Question.** Can one round every half-integral subtour point below 1.49, even with arbitrary nesting of tight cuts?
 
-Theorem 1.1 proposes a coordinatewise tour bound of 149/100 for every feasible half-integral subtour solution of the symmetric metric TSP. It applies at every order with arbitrary nesting of tight cuts. It is an existence proof. The sampling in the proof is internal to the construction, with no probability law on input instances. The draft has not been independently peer reviewed or checked in Lean. No claim of priority is made.
+**Proposed answer.** For a supplied feasible point $x$ with entries in $\{0,1/2,1\}$, Theorem 1.1 constructs a polynomial-size distribution of connected spanning even multigraphs with expected multiplicities at most $1.48996x$. Choosing a cheapest member and shortcutting gives a deterministic polynomial-time rounding guarantee for rational metric costs.
 
-The targets 7/5 and 4/3 are open in this work. Section 8 isolates a limitation of a specific proof technique. Proposition 8.2 gives the exact price 4/3 + 2f/3 for one correction problem with a uniform floor f under the specified law. This is not a lower bound on the TSP integrality gap.
+The manuscript is a research draft. The general proof awaits independent review and has no Lean formalization. The scripts check constants and examples. They do not implement the full polynomial-time algorithm.
 
-## Reading and auditing
+## What changed
 
-1. Sections 1 and 2 reduce the problem to expected reductions on labelled edges and cover every tight cut by a local hierarchy.
-2. Sections 3 and 4 put a random 2-factor into the tree marginals. The prescription at the exterior uses only the distribution of the incoming choices. The random samples at different nodes must remain independent.
-3. Section 5 specifies which reductions are assigned, including the three different probabilities for runs of cycle nodes. A prescribed pair that includes an incoming edge has odd probability one half at a terminal.
-4. Sections 6 and 7 check the payments. Reductions used to compute later obligations are the original preliminary reductions. The final edge values may be negative. Section 7.1 uses independence for a companion edge only. In the type D case with at least two type D neighbors the rational slack is 1/108000.
-5. Section 8 distinguishes limitations of a fractional certificate from limitations of actual tours.
+| Result | Factor | Scope |
+| --- | ---: | --- |
+| [Klein and Taziki, Theorem 1](https://doi.org/10.4230/LIPIcs.APPROX/RANDOM.2025.21) | 1.49776 | Expected cost of maximum-entropy rounding on a half-integral optimum |
+| [Original draft](https://github.com/vltanh/lean4-tsp/blob/c4be6a59e2ea477835ef31b981498238994b6953/docs/half-integral/main.pdf) | 1.49000 | Existence of a distribution for every feasible half-integral point |
+| Current draft | 1.48996 | Same class, with a deterministic construction of the distribution |
+
+The factor decreases by 0.00004 from the first draft. The main new argument is constructive. It computes local tree laws with exact rational marginals, then preserves the expected cost certificate separately on every label while shrinking the list of outcomes. The running-time proof makes no practical performance claim.
+
+The result gives an integrality-gap bound when there is a half-integral optimum. It leaves the 1.49 question for arbitrary fractional optima open. The [nine-city metric](scope.md) has LP value 42 and best half-integral value 42.5. Even the small margin below 1.49 is insufficient to justify switching to that point.
+
+## Reading the proof
+
+| Sections | What to check |
+| --- | --- |
+| 1–2 | Doubling the entries gives a four-regular multigraph. Every tight cut is represented by a node or an interval of a chain. |
+| 3–4 | A random 2-factor changes conditional tree marginals. The exterior pairing depends on the laws of earlier choices. Realized choices stay independent across nodes. |
+| 5–7 | The preliminary reductions determine all later obligations. The two smallest cycle margins are $1/100000$, and the smallest terminal capacity margin is $1/50000$. |
+| 8 | Work on the smallest face of the tree polytope containing the target. Correct the approximate law by a small residual mixture. Retain at most $|E(G)|+1$ prefixes before decomposing parity corrections into joins. |
+| 9–10 | An eight-city example limits the chosen correction with a uniform floor. It supplies no lower bound on the general integrality gap. |
 
 ## Reproduce
 
-Use Bash, Python 3.10 or later, and a TeX Live installation providing pdflatex, amsart, amssymb, lmodern, mathtools, microtype, needspace, booktabs and hyperref. The PDF build uses pdftotext from Poppler. No third-party Python packages are required.
+Use Python 3.10 or newer, Bash and diff. The Python scripts use only the standard library. Building the PDF separately requires TeX Live with pdfLaTeX, the AMS classes and fonts, Latin Modern, mathtools, booktabs, needspace, microtype and hyperref. From this directory run
 
-```bash
-bash build.sh
+```sh
 bash test.sh
+bash build.sh
 ```
 
-The check programs do not depend on a numerical LP solver. The accompanying text files in checks/ are expected outputs. Each diagnostic checks only the properties described below.
+Each check compares its output with the corresponding text file under [checks](checks/).
 
-- check.py uses rational arithmetic for the spectral envelopes, the K4 enumeration, 1,763 terminal cases, pointwise payment bounds and the repeated cycle calculation.
-- hierarchy.py enumerates all four-regular loopless multigraphs on labelled vertices at orders 3 through 7 that pass the connectivity test. Multiplicity above two is impossible at these orders by the cut of the two endpoints. It computes all tight sets on the side away from vertex 0 and checks the representation by uncrossed sets and intervals.
-- outcomes.py explicitly constructs small hierarchies of degree pieces based on K5 and chains. It enumerates local trees and coins, checks connectivity and expected edge bounds and evaluates every odd tight cut on each outcome. Non-tight cuts are checked by the size bound and the correction floor.
-- wheel.py gives two additional examples based on the octahedral graph. For each adjacent pair of rim vertices, the 2-factor consists of that pair with the exterior vertex as a triangle and the opposite pair with the centre as another triangle. A uniformly sampled pair gives half marginals. The prescribed pairs are opposite at the centre and exterior, and group the spoke with the exterior edge at each rim vertex. Conditional on this factor, the inner triangle must be spanned by two tree edges. Use a uniform tree of that triangle. After its contraction, choose a uniform tree on the three remaining vertices and choose labels uniformly in each selected bundle. This is a limiting product-weight tree law, obtained by giving the inner triangle diverging weights and each remaining edge the reciprocal of its bundle size. The tests check its conditional marginals and then the joint certificate.
-- obstruction.py reconstructs the eight-city instance, verifies the cut data and recomputes the exact parity distribution and the price formula on representative floors.
-
-The scripts are supplementary checks. The proof of the general assertion is the argument in the manuscript.
+- [Constants](checks/check.py) checks the spectral errors, the 16 trees of the four-vertex clique, 1,763 terminal cases and the cycle inequalities with exact fractions.
+- [Hierarchy](checks/hierarchy.py) enumerates all 46,505 labelled four-regular, four-edge-connected loopless multigraphs of orders 3 through 7. It checks the representation of all tight cuts.
+- [Outcomes](checks/outcomes.py) enumerates five small hierarchies, testing connectivity, marginal probabilities, reductions and odd tight cuts.
+- [Octahedron](checks/wheel.py) tests two more hierarchies and a nonzero marginal repair on the face containing 24 of the 45 spanning trees. It uses explicit enumeration and perturbed weights to test the repair step.
+- [Obstruction](checks/obstruction.py) checks all 384 outcomes on the eight-city example of Section 9.
+- [Construction](checks/construction.py) compresses 840 outcomes to 13 and packs joins to produce 92 distinct labelled tours on seven cities. It checks all 14 edge bounds. Enumeration substitutes for the general probability and join oracles in this small test.
+- [Scope](checks/scope.py) checks both feasible witnesses, uniqueness and the optimal tour in the nine-city example.

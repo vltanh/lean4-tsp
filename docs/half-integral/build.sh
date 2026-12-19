@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
-set -eu
+set -euo pipefail
 cd "$(dirname "$0")"
-for i in 1 2 3; do
-  pdflatex -interaction=nonstopmode -halt-on-error main.tex >main.build || { tail -35 main.build; exit 1; }
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+for pass in 1 2 3; do
+  pdflatex -interaction=nonstopmode -halt-on-error -output-directory="$work" main.tex >"$work/build.txt" || { tail -40 "$work/build.txt"; exit 1; }
 done
-grep -E 'Overfull|Underfull|Warning|warning|Output written' main.build || true
-pdftotext -layout main.pdf main.layout
+grep -E 'Overfull|Underfull|Warning|warning|Output written' "$work/build.txt" || true
+cp "$work/main.pdf" main.pdf

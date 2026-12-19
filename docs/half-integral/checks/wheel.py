@@ -5,7 +5,8 @@ from itertools import combinations,product
 from collections import defaultdict
 from fractions import Fraction as Q
 from outcomes import init,validate,mask,split,chain,stars,check
-from check import t,mixed,weak,L,h
+from check import t,mixed,weak,L,eps
+from math import prod
 
 def conditional(a):
     # The rim is 0..3 and the centre is 4. Edges 0..3 are the rim in
@@ -17,6 +18,49 @@ def conditional(a):
         for x,y in combinations(bundles,2):
             for u,v in product(x,y):
                 yield Q(1,9*len(x)*len(y)),mask([*pair,u,v])
+def repair():
+    """Test the face and exact repair on one factor. Enumerate for this test."""
+    edges = [(i,(i+1)%4) for i in range(4)]+[(i,4) for i in range(4)]
+    m = len(edges)
+    w = [Q(1+(i in (0,2,6,7)),3) for i in range(m)]
+    sets = []
+    for size in range(2,5):
+        for vertices in combinations(range(5),size):
+            inside = [i for i,(u,v) in enumerate(edges) if u in vertices and v in vertices]
+            check(sum(w[i] for i in inside)<=size-1)
+            if sum(w[i] for i in inside)==size-1:
+                sets.append(inside)
+    score = [sum(i in A for A in sets) for i in range(m)]
+    check(sets==[[2,6,7]])
+    trees = {}
+    for T in combinations(range(m),4):
+        seen = {4}
+        for _ in range(4):
+            for i in T:
+                if seen.intersection(edges[i]):
+                    seen.update(edges[i])
+        if len(seen)==5:
+            trees[mask(T)] = sum(score[i] for i in T)
+    face = [s for s,x in trees.items() if x==max(trees.values())]
+    exact = {s:p for p,s in conditional(0)}
+    check(set(face)==set(exact))
+    # On this face weights (2,1,...,1) give the exact target. Exercise
+    # nonzero final error by perturbing one weight within the stopping rule.
+    eta = eps/(6*m*m)
+    weights = [2+eta]+[Q(1)]*(m-1)
+    z = {s:prod(lam for i,lam in enumerate(weights) if s>>i&1) for s in face}
+    main = {s:x/sum(z.values()) for s,x in z.items()}
+    # Here an explicit residual distribution is available.
+    residual = {s:(exact[s]-(1-eps)*main[s])/eps for s in face}
+    check(sum(residual.values())==1 and min(residual.values())>=0)
+    def marginals(law):
+        return [sum(p for s,p in law.items() if s>>i&1) for i in range(m)]
+    q = marginals(main)
+    check(all(x<=y+eta for x,y in zip(q,w)))
+    check(0<sum(abs(x-y) for x,y in zip(q,w))<=eps/3)
+    check([(1-eps)*x+eps*y for x,y in zip(q,marginals(residual))]==w)
+    print("Face repair passed for",len(face),"maximizing trees out of",len(trees))
+
 def audit():
     E,O=init()
     split(E,'X',[[i] for i in range(4)])
@@ -68,4 +112,6 @@ def audit():
     out=chain(E,out,'X4',0,([8,10],[9,11]))
     out=chain(E,out,'X0',0,([0,8],[4,7]))
     validate(E,out,'octahedron with two cycle children')
-if __name__=='__main__':audit()
+if __name__=='__main__':
+    repair()
+    audit()

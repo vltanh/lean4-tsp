@@ -1,21 +1,21 @@
-Parity sign envelopes, tree probabilities and edge caps passed
+Parity envelopes with rational tree repair, error 1/1000000 passed
 All 16 spanning trees of K4 passed
-Terminal graphs, types and companion matchings 1763 minimum capacity slack 67/108000
+Terminal graphs, types and companion matchings 1763 minimum capacity slack 1/50000
 Pointwise type C maximum checks 88
 Consecutive cycle endpoint cases 24
-Net reduction initial 269/1350 margin 94/675
-Net reduction ordinary 107/1350 margin 13/675
-Net reduction K5 3031/36000 margin 871/36000
-Net reduction D at least two 6481/108000 margin 1/108000
-Net reduction D at most one 6061/90000 margin 661/90000
-Net reduction interior 149/1350 margin 34/675
-Net reduction C at 0 18737/180000 margin 7937/180000
-Net reduction C at 6/25 293203/4500000 margin 23203/4500000
-Net reduction C at 1/4 137233/2160000 margin 7633/2160000
-Net reduction C at 7/27 45221/729000 margin 1481/729000
-Net reduction end depth 1 7951/108000 margin 1471/108000
-Net reduction end depth 2 163/2700 margin 1/2700
-Net reduction end depth 3 677/10800 margin 29/10800
-Net reduction end depth 4 13/216 margin 1/5400
-Net reduction end depth 5 13/216 margin 1/5400
-All inequalities passed. Minimum cycle slack 1/108000
+Net reduction initial 4969/25000 margin 3463/25000
+Net reduction ordinary 79/1000 margin 469/25000
+Net reduction K5 21/250 margin 297/12500
+Net reduction D at least two 241/4000 margin 1/100000
+Net reduction D at most one 1341/20000 margin 681/100000
+Net reduction interior 221/2000 margin 2513/50000
+Net reduction C at 0 519/5000 margin 1089/25000
+Net reduction C at 6/25 40533/625000 margin 2883/625000
+Net reduction C at 1/4 6323/100000 margin 299/100000
+Net reduction C at 259/1000 1544237/25000000 margin 38237/25000000
+Net reduction end depth 1 59/800 margin 1351/100000
+Net reduction end depth 2 121/2000 margin 13/50000
+Net reduction end depth 3 251/4000 margin 251/100000
+Net reduction end depth 4 241/4000 margin 1/100000
+Net reduction end depth 5 241/4000 margin 1/100000
+All inequalities passed. Minimum cycle slack 1/100000

@@ -4,39 +4,51 @@ Only the standard library is needed. These checks do not prove the general theor
 from fractions import Fraction as Q
 from itertools import combinations,product
 from collections import Counter
-from math import prod
 
 def check(test):
     if not test:
         raise ArithmeticError("failed certificate check")
 
-t=Q(".06"); b=Q(7,27); h=Q(13,54); L=Q(".56")
-weak=Q(".0925"); strong=Q(".14"); special=Q(".147")
+t=Q(".06024"); b=Q(".259"); h=Q(".241"); L=Q(".56")
+weak=Q(".092"); strong=Q(".14"); special=Q(".147")
 mixed=Q(".134"); ordinary=Q(".09")
-mD=special*Q(23,36); mC=b/2
+mD=special*Q(".639"); mC=b/2
+eps=Q(1,10**6)
+
 def spectrum(n,trace,parity):
+    # Allow total trace error n*eps. Use the smallest possible
+    # discrepancy for each number of upper eigenvalues.
     res=[]
     for j in range(parity,n+1,2):
         size = n-j if trace>j else j
-        delta=abs(trace-j)
+        delta=max(Q(0),abs(trace-j)-n*eps)
         if 2*delta>size:continue
         res.append((1-2*delta/size)**size if size else Q(1))
-    return max(res,default=0)
+    return max(res,default=0)+2*eps
+
 def spectral():
-    for m in (Q(8,3),Q(10,3)):
-        z=spectrum(6,m,1)
-        check(z<=Q(7,9)**3 and (1-Q(2,27)-z)/4>ordinary)
-    for m in (Q(5,3),Q(7,3)):
-        check(spectrum(4,m,0)<=Q(4,9))
-    check((1-Q(17,27))/4>=weak)
-    check((1-Q(".63"))/4==weak and Q(11,9)<2*Q(".63"))
-    check((1-Q(1,9))/4>=weak)
-    check((1+Q(2,27)-Q(1,27))/4==b)
-    check((1+Q(1,27))/4==b and Q(1,2)-b==h)
+    star=Q(".0371")
+    check(max((Q(1,3)+8*eps/3)**3,(8*eps)**2)+2*eps<star)
+    check((1-star)/4>=Q(".24"))
+    check(Q(1,2)-4*eps>1-Q(".639"))
     check(sum(1-s+s*s/2 for s in (Q(1,3),Q(2,3)))/2==Q(23,36))
-    check(L*h>mixed and mixed-L*b/2<ordinary)
-    check(4*strong==L)
-    print("Parity sign envelopes, tree probabilities and edge caps passed")
+    check(Q(23,36)+4*eps<Q(".639"))
+    check(-Q(1,27)+6*eps<-Q(".037"))
+    check(Q(1,9)+6*eps<Q(".112"))
+    check(1+Q(".112")<2*Q(".63"))
+    check((1+Q(".074")-star)/4>b)
+    check((1+Q(".037"))/4>b and Q(1,2)-b==h)
+    for m in (Q(8,3),Q(10,3)):
+        check(spectrum(6,m,1)<Q(".471"))
+    check((1-2*star-Q(".471"))/4>ordinary)
+    for m in (Q(5,3),Q(7,3)):
+        check(spectrum(4,m,0)<Q(".445"))
+    check((1+2*Q(".445"))/3==Q(".63"))
+    check((1-Q(".63"))/4>weak)
+    check(L*Q(".24")>mixed and mixed-L*b/2<ordinary)
+    check(4*strong==L and mD<Q(".094")<mC)
+    print("Parity envelopes with rational tree repair, error",eps,"passed")
+
 def kfour():
     E=list(combinations(range(4),2));deg=[]
     for edges in combinations(E,3):
@@ -105,7 +117,7 @@ def cycles():
     for u in (Q(0),Q(".24"),Q(".25"),b):
         z=b-u/4-L*h*(1-u/2)-(1-L)*(1-u)*weak/2
         margins['C at '+str(u)]=z
-    check(margins['C at '+str(b)]==Q(45221,729000))
+    check(margins['C at '+str(b)]==Q(1544237,25000000))
     check(Q(1,4)-L*h/2-(1-L)*weak/2>0)
     def beta(j):return (b,Q(".24"),Q(".25"))[min(j,2)]
     for j in range(1,6):
@@ -114,7 +126,8 @@ def cycles():
     for case,val in margins.items():
         check(val>=t)
         print("Net reduction",case,val,"margin",val-t)
-    check(Q(3,2)-t/6==Q(149,100))
+    check(Q(3,2)-t/6==Q("1.48996"))
+    check(min(margins.values())-t==Q(1,100000))
     print("All inequalities passed. Minimum cycle slack",min(margins.values())-t)
 def consecutive():
     # a,c are the older bits, U the preceding common reduction.

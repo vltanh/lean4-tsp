@@ -1,0 +1,2 @@
+Strict metric, 255 cuts per witness, rank 9 on 9 free variables
+LP optimum 42, best half-integral point 85/2, optimal tour 43
