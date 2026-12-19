@@ -1,6 +1,6 @@
 # How far the rounding arguments reach
 
-The [general note](general/general.pdf) proposes a bound of $3/2-2.96\cdot10^{-18}$ without instance restrictions, using upstream estimates from Song's preprint. The two parameter choices and centering in that note cannot certify a saving as large as $5.6\cdot10^{-18}$ even if all repair costs were zero. Reaching a saving of $0.01$ calls for a different argument.
+The [general note](general/general.pdf) proposes a bound of $3/2-5.03\cdot10^{-18}$ without instance restrictions, using upstream estimates from Song's preprint. The numerical proof integrates only up to cut excess $1.98\cdot10^{-9}$. Even the maximum possible contribution from that interval is less than $5\cdot10^{-10}$. Section 7 gives two tests at excess $1/2$. A universal estimate strong enough for 1.49 remains open.
 
 The [manuscript](main.pdf) gives proposed guarantees relative to the cost of the supplied subtour point. To obtain an LP gap bound on a metric, we can apply the relevant guarantee to an optimum.
 

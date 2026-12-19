@@ -4,11 +4,11 @@
 
 ## General metric TSP
 
-The separate six-page [research note](general/general.pdf) proposes an expected approximation factor and subtour gap bound of $3/2-2.96\cdot10^{-18}$ for **all symmetric metric instances**. The argument uses specific hierarchy, payment and sampling estimates from [Song, arXiv:2609.34600v1](https://arxiv.org/abs/2609.34600v1). The proposed improvement over Song's explicit saving of approximately $2.7862108\cdot10^{-18}$ is small in absolute terms. **The general factor 1.49 remains open.**
+The [research note](general/general.pdf) proposes an expected approximation factor and subtour gap bound of $3/2-5.03\cdot10^{-18}$ for **all symmetric metric instances**. The previous draft gave $3/2-2.96\cdot10^{-18}$. The gain in the factor is only $2.07\cdot10^{-18}$. The proof uses probability estimates from [Song, arXiv:2609.34600v1](https://arxiv.org/abs/2609.34600v1), which gives an explicit saving of approximately $2.7862108\cdot10^{-18}$. **The general factor 1.49 remains open.**
 
-When the sampled tree connects the inside of a polygon, the internal tree is conditionally independent of the reductions on its boundary. The proof charges the actual reductions on defective intervals. When the inside is disconnected, a single payment on each interface handles every interval assigned there. This lowers the coefficient for repairing one-sided cuts from more than 24 to 3.54. The two-sided estimate is unchanged.
+The note expresses the saving as an integral of unused capacity in an odd-cut packing. It charges each child of a degree cut at its cheapest eligible edge, then bounds the combined cost by checking every subset of siblings. The proof retains the previous conditional repair of polygon cuts. Section 7 gives a separate sufficient condition for 1.49 using all cuts of mass below 2.5. It also shows why treating their odd probabilities separately can fail.
 
-[Proof source](general/general.tex) · [Exact arithmetic](general/verify.py) · [Expected output](general/verify.txt). The script checks the new scalar estimates, including the 10,000-layer sum. The probability arguments and the upstream preprint have not been independently verified. Review should focus first on Lemma 2.1 and Theorem 3.2 of the note.
+[Proof source](general/general.tex) · [Exact arithmetic](general/verify.py) · [Expected output](general/verify.txt). The script checks the new numerical inequalities and the integral, then compares 32 signed cofactors with enumeration of 3,125 trees. Independent review is needed for the probability inputs, the use of the hierarchy in Section 3, and the cost argument in Section 5. These checks do not certify the mathematical proof.
 
 ## Stronger bounds for restricted points
 
